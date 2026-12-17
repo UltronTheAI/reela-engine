@@ -1,5 +1,6 @@
 from __future__ import annotations
 import re
+import math
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont,ImageChops
 from .typography_registry import registry
@@ -123,40 +124,73 @@ class Typography:
             size=min(190,int(size*min(1.15,max(1.0,float(word.get('size_factor',1.0))))))
         return max(42,int(size*scale))
     def draw_rich(self,im,words,box=(70,500,850,480),layout='center',frame=0,default_start=0,default_end=1):
-        d=ImageDraw.Draw(im); x,y,w,h=box; scale_factor=1.0; lines=[]
-        # Resolve the complete layout once. Reveal timing never changes wrapping or x positions.
-        for _ in range(8):
+        d=ImageDraw.Draw(im); x,y,w,h=map(float,box); scale_factor=1.0
+        # Reserve the maximum configured decoration/rotation envelope inside the
+        # caller's caption region so transformed pixels remain within its bounds.
+        largest=max((self.effective_size(word,self.styles.get(word.get('style','serif-classic'),self.styles['serif-classic'])) for word in words),default=76)
+        rotation_ids=('tilted-text','ransom-note','retro-pop')
+        rotated=[word for word in words if word.get('style') in rotation_ids]
+        angle=max((abs(float(self.styles.get(word.get('style','serif-classic'),{}).get('rotation',0))) for word in rotated),default=0)
+        rotated_run=0.0; longest_rotated_run=0.0; previous_style=None
+        for word in words:
+            sid=word.get('style','serif-classic')
+            if sid in rotation_ids:
+                spec=self.styles.get(sid,self.styles['serif-classic'])
+                font=self.style_font(sid,self.effective_size(word,spec))
+                if sid!=previous_style: longest_rotated_run=max(longest_rotated_run,rotated_run); rotated_run=0.0
+                rotated_run+=d.textlength(word.get('text',''),font=font)+d.textlength(' ',font=font)
+                previous_style=sid
+            else:
+                longest_rotated_run=max(longest_rotated_run,rotated_run); rotated_run=0.0; previous_style=None
+        longest_rotated_run=max(longest_rotated_run,rotated_run)
+        base_margin=math.ceil(largest*.20)
+        margin_x=base_margin+math.ceil(largest*math.sin(math.radians(angle))/2)
+        margin_y=base_margin+math.ceil(longest_rotated_run*math.sin(math.radians(angle))/2)
+        x+=margin_x; y+=margin_y; w=max(1,w-2*margin_x); h=max(1,h-2*margin_y)
+        # Resolve the complete wrap and shared baselines before revealing anything.
+        for _ in range(28):
             runs=[]
             for word in words:
                 sid=word.get('style','serif-classic'); spec=self.styles.get(sid,self.styles['serif-classic'])
-                f=self.style_font(sid,self.effective_size(word,spec,scale_factor))
-                runs.append((word['text'],f,spec,word))
-            lines=[]; line=[]; width=0
+                font=self.style_font(sid,self.effective_size(word,spec,scale_factor))
+                runs.append((word['text'],font,spec,word))
+            lines=[]; line=[]; line_width=0.0
             for text,font,spec,word in runs:
                 advance=d.textlength(text,font=font)+d.textlength(' ',font=font)+float(spec.get('word_spacing',0))
-                if line and width+advance>w: lines.append(line); line=[]; width=0
-                line.append((text,font,spec,word)); width+=advance
+                if line and line_width+advance>w: lines.append(line); line=[]; line_width=0.0
+                line.append((text,font,spec,word)); line_width+=advance
             if line: lines.append(line)
-            line_heights=[]
-            for ln in lines:
-                ascent=max(f.getmetrics()[0] for _,f,_,_ in ln); descent=max(f.getmetrics()[1] for _,f,_,_ in ln)
-                line_heights.append(max(ascent+descent+8,max(f.size for _,f,_,_ in ln)*1.2))
-            if max((sum(line_heights),0))<=h and all(sum(d.textlength(t,font=f)+d.textlength(' ',font=f)+float(sp.get('word_spacing',0)) for t,f,sp,_ in ln)<=w for ln in lines): break
-            scale_factor*=.88
-        block_h=sum(line_heights); cy=y+max(0,(h-block_h)/2)
-        for line,line_h in zip(lines,line_heights):
-            total=sum(d.textlength(t,font=f)+d.textlength(' ',font=f)+float(sp.get('word_spacing',0)) for t,f,sp,_ in line)
+            metrics=[]; line_heights=[]
+            for current in lines:
+                ascent=max(font.getmetrics()[0] for _,font,_,_ in current)
+                descent=max(font.getmetrics()[1] for _,font,_,_ in current)
+                for text,font,spec,word in current:
+                    stroke=max(1,int(spec.get('outline_width',2))) if word.get('style')=='outlined-text' else 0
+                    left,top,right,bottom=d.textbbox((0,0),text,font=font,anchor='ls',stroke_width=stroke)
+                    ascent=max(ascent,-top); descent=max(descent,bottom)
+                metrics.append((ascent,descent))
+                line_heights.append(max(ascent+descent+8,max(font.size for _,font,_,_ in current)*1.2))
+            widths=[sum(d.textlength(text,font=font)+d.textlength(' ',font=font)+float(spec.get('word_spacing',0)) for text,font,spec,_ in current) for current in lines]
+            if sum(line_heights)<=h and all(value<=w for value in widths): break
+            scale_factor*=.90
+        else:
+            raise ValueError(f"caption does not fit allocated region {tuple(map(int,box))}; reflow or enlarge its region")
+
+        cy=y+(h-sum(line_heights))/2
+        for line,line_h,(ascent,descent) in zip(lines,line_heights,metrics):
+            total=sum(d.textlength(text,font=font)+d.textlength(' ',font=font)+float(spec.get('word_spacing',0)) for text,font,spec,_ in line)
             cx=x+(w-total)/2 if layout=='center' else x
-            ascent=max(f.getmetrics()[0] for _,f,_,_ in line); baseline=cy+(line_h-ascent-max(f.getmetrics()[1] for _,f,_,_ in line))/2+ascent
-            placed=[]
-            for t,f,spec,word in line:
-                left,top,right,bottom=d.textbbox((0,0),t,font=f)
-                item={'text':t,'font':f,'spec':spec,'word':word,'x':cx-left,'baseline':baseline,
-                      'glyph':(cx+left,baseline-ascent+top,cx+right,baseline-ascent+bottom),
-                      'advance':d.textlength(t,font=f)+d.textlength(' ',font=f)+float(spec.get('word_spacing',0)),
-                      'sid':word.get('style','serif-classic'),'decoration':_decoration(word.get('style','serif-classic'),spec)}
-                placed.append(item); cx+=item['advance']
-            # A contiguous highlighted phrase is rendered as one shared decoration and one animation group.
+            baseline=cy+(line_h-ascent-descent)/2+ascent; placed=[]
+            for text,font,spec,word in line:
+                stroke=max(1,int(spec.get('outline_width',2))) if word.get('style')=='outlined-text' else 0
+                left,top,right,bottom=d.textbbox((0,0),text,font=font,anchor='ls',stroke_width=stroke)
+                sid=word.get('style','serif-classic')
+                placed.append({'text':text,'font':font,'spec':spec,'word':word,'x':cx,'baseline':baseline,
+                    'glyph':(cx+left,baseline+top,cx+right,baseline+bottom),
+                    'advance':d.textlength(text,font=font)+d.textlength(' ',font=font)+float(spec.get('word_spacing',0)),
+                    'sid':sid,'decoration':_decoration(sid,spec)})
+                cx+=placed[-1]['advance']
+
             groups=[]
             for item in placed:
                 key=(item['sid'],item['decoration']) if item['decoration'] else (item['sid'],None,item['word'].get('start_frame',default_start))
@@ -164,103 +198,92 @@ class Typography:
                 else: groups.append({'key':key,'items':[item]})
             for group in groups:
                 items=group['items']; spec=items[0]['spec']; sid=items[0]['sid']; deco=items[0]['decoration']
-                # Same-style phrase enters together, so its shared fill never appears as disconnected buttons.
-                start=max(int(it['word'].get('start_frame',default_start)) for it in items) if deco else int(items[0]['word'].get('start_frame',default_start))
+                start=max(int(item['word'].get('start_frame',default_start)) for item in items) if deco else int(items[0]['word'].get('start_frame',default_start))
                 if frame<start: continue
-                glyph_boxes=[it['glyph'] for it in items]
-                gx0=min(b[0] for b in glyph_boxes); gy0=min(b[1] for b in glyph_boxes); gx1=max(b[2] for b in glyph_boxes); gy1=max(b[3] for b in glyph_boxes)
-                size=max(it['font'].size for it in items); pad_x=max(2,round(size*.18)); pad_y=max(2,round(size*.10))
-                region=(gx0-pad_x,gy0-pad_y,gx1-gx0+pad_x*2,gy1-gy0+pad_y*2)
+                boxes=[item['glyph'] for item in items]
+                gx0=min(value[0] for value in boxes); gy0=min(value[1] for value in boxes)
+                gx1=max(value[2] for value in boxes); gy1=max(value[3] for value in boxes)
+                size=max(item['font'].size for item in items); pad_x=max(2,round(size*.18)); pad_y=max(2,round(size*.10))
+                decoration_extra=max(3,round(size*.12)) if deco in ('underline','double-underline','circle','scribble') or spec.get('underline') else 0
                 fill_bg=_style_fill(sid,spec) if deco in ('marker','box','bubble','code') else None
-                word_color=items[0]['word'].get('resolved_color')
+                region=(gx0-pad_x,gy0-pad_y,gx1-gx0+2*pad_x,gy1-gy0+2*pad_y+decoration_extra)
                 role=items[0]['word'].get('color_role') or role_for(sid)
-                if fill_bg:
-                    color_info=_contrast_on_fill(im,region,fill_bg,role,4.5)
-                elif word_color:
-                    color_info=word_color
-                else:
-                    color_info=resolve_color(im,region,role,7.0 if not items[0]['word'].get('emphasis') else 4.5)
-                foreground=color_info['color']; local_x0=int(gx0-pad_x); local_y0=int(gy0-pad_y)
-                local_x1=int(gx1+pad_x); local_y1=int(gy1+pad_y)
-                layer=Image.new('RGBA',(max(1,local_x1-local_x0+4),max(1,local_y1-local_y0+4)),(0,0,0,0)); ld=ImageDraw.Draw(layer)
+                if fill_bg: color_info=_contrast_on_fill(im,region,fill_bg,role,4.5)
+                elif items[0]['word'].get('resolved_color'): color_info=items[0]['word']['resolved_color']
+                else: color_info=resolve_color(im,region,role,7.0 if not items[0]['word'].get('emphasis') else 4.5)
+                foreground=color_info['color']
+
+                # Extra transparent perimeter survives scale overshoot and arbitrary
+                # rotation before the transformed result is composited.
+                reserve=max(5,round(size*.16)); left=math.floor(gx0-pad_x-reserve)
+                top=math.floor(gy0-pad_y-reserve); right=math.ceil(gx1+pad_x+reserve)
+                bottom=math.ceil(gy1+pad_y+decoration_extra+reserve)
+                layer=Image.new('RGBA',(max(1,right-left),max(1,bottom-top)),(0,0,0,0))
+                glyph_layer=Image.new('RGBA',layer.size,(0,0,0,0)); ld=ImageDraw.Draw(glyph_layer)
                 deco_layer=Image.new('RGBA',layer.size,(0,0,0,0)); dd=ImageDraw.Draw(deco_layer)
-                ox=2-local_x0; oy=2-local_y0
+                ox=-left; oy=-top
+                rect=(gx0+ox-pad_x,gy0+oy-pad_y,gx1+ox+pad_x,gy1+oy+pad_y)
                 if fill_bg:
-                    rect=(gx0+ox-pad_x,gy0+oy-pad_y,gx1+ox+pad_x,gy1+oy+pad_y)
                     radius=max(2,round(size*.08))
                     if deco=='marker':
-                        # A restrained hand-drawn marker swash, with fixed asymmetry and no randomness.
                         rw=rect[2]-rect[0]; rh=rect[3]-rect[1]
-                        dd.polygon([(rect[0],rect[1]+rh*.20),(rect[0]+rw*.08,rect[1]+rh*.08),
-                                    (rect[0]+rw*.48,rect[1]+rh*.14),(rect[2]-rw*.06,rect[1]),
-                                    (rect[2],rect[1]+rh*.72),(rect[2]-rw*.12,rect[3]),
-                                    (rect[0]+rw*.36,rect[3]-rh*.05),(rect[0]+rw*.04,rect[3]-rh*.02)],fill=fill_bg)
-                    elif deco=='bubble':
-                        dd.rounded_rectangle(rect,radius=max(radius,round(size*.22)),fill=fill_bg)
-                    else:
-                        dd.rounded_rectangle(rect,radius=radius,fill=fill_bg)
+                        dd.polygon([(rect[0],rect[1]+rh*.2),(rect[0]+rw*.08,rect[1]+rh*.08),(rect[0]+rw*.48,rect[1]+rh*.14),(rect[2]-rw*.06,rect[1]),(rect[2],rect[1]+rh*.72),(rect[2]-rw*.12,rect[3]),(rect[0]+rw*.36,rect[3]-rh*.05),(rect[0]+rw*.04,rect[3]-rh*.02)],fill=fill_bg)
+                    elif deco=='bubble': dd.rounded_rectangle(rect,radius=max(radius,round(size*.22)),fill=fill_bg)
+                    else: dd.rounded_rectangle(rect,radius=radius,fill=fill_bg)
                 elif color_info.get('backing'):
-                    dd.rounded_rectangle((gx0+ox-pad_x,gy0+oy-pad_y,gx1+ox+pad_x,gy1+oy+pad_y),radius=max(3,round(size*.08)),fill=(248,246,239,242))
+                    dd.rounded_rectangle(rect,radius=max(3,round(size*.08)),fill=(248,246,239,242))
+
                 for item in items:
-                    font=item['font']; text=item['text']; tx=item['x']+ox; ty=item['baseline']-font.getmetrics()[0]+oy
-                    # Foreground is resolved after decoration selection, independently of scene color.
-                    stroke=max(1,int(spec.get('outline_width',2))) if sid=='outlined-text' else 0
-                    shadow=spec.get('shadow',{})
+                    stroke=max(1,int(item['spec'].get('outline_width',2))) if sid=='outlined-text' else 0
+                    tx=item['x']+ox; ty=item['baseline']+oy; text=item['text']; font=item['font']
+                    shadow=item['spec'].get('shadow',{})
                     if shadow.get('enabled'):
-                        off=shadow.get('offset',(2,2)); ld.text((tx+off[0],ty+off[1]),text,font=font,fill=(50,50,50,90))
-                    ld.text((tx,ty),text,font=font,fill=foreground,stroke_width=stroke,
-                            stroke_fill=spec.get('outline_color','#18181B') if stroke else None)
+                        dx,dy=shadow.get('offset',(2,2))
+                        ld.text((tx+dx,ty+dy),text,font=font,anchor='ls',fill=(50,50,50,90))
+                    ld.text((tx,ty),text,font=font,anchor='ls',fill=foreground,stroke_width=stroke,
+                            stroke_fill=item['spec'].get('outline_color','#18181B') if stroke else None)
+
+                uy=gy1+oy+max(2,round(size*.07)); x1=gx0+ox; x2=gx1+ox
                 if deco in ('underline','double-underline') or spec.get('underline'):
-                    uy=gy1+oy+max(2,round(size*.07)); x1=gx0+ox; x2=gx1+ox
-                    if deco=='underline':
-                        dd.line((x1,uy,x2,uy+max(1,round(size*.018))),fill=foreground,width=max(2,round(size*.035)))
-                    else:
+                    if deco=='double-underline':
                         dd.line((x1,uy,x2,uy),fill=foreground,width=max(2,round(size*.035)))
                         dd.line((x1,uy+max(3,round(size*.08)),x2,uy+max(3,round(size*.08))),fill=foreground,width=max(1,round(size*.022)))
-                elif deco=='circle':
-                    dd.ellipse((gx0+ox-pad_x,gy0+oy-pad_y,gx1+ox+pad_x,gy1+oy+pad_y),outline=foreground,width=max(2,round(size*.035)))
+                    else: dd.line((x1,uy,x2,uy+max(1,round(size*.018))),fill=foreground,width=max(2,round(size*.035)))
+                elif deco=='circle': dd.ellipse(rect,outline=foreground,width=max(2,round(size*.035)))
                 elif deco=='scribble':
-                    sy=gy1+oy+max(2,round(size*.08)); step=max(8,round(size*.16)); points=[]
-                    for px in range(round(gx0+ox),round(gx1+ox)+1,step):
-                        points.append((px,sy+(round(size*.035) if len(points)%2 else 0)))
+                    step=max(8,round(size*.16)); points=[]
+                    for px in range(round(x1),round(x2)+1,step): points.append((px,uy+(round(size*.035) if len(points)%2 else 0)))
                     if len(points)>1: dd.line(points,fill=foreground,width=max(2,round(size*.035)))
+
                 animation=items[0]['word'].get('animation') or spec.get('entrance_animation','fade-in')
                 if isinstance(animation,dict): animation=animation.get('type','fade-in')
-                if animation=='typewriter': animation='word-reveal' # Never expose partial glyphs.
+                if animation=='typewriter': animation='word-reveal'
                 duration=max(1,int(items[0]['word'].get('animation_duration_frames',8)))
-                progress=ease((frame-start)/duration,'smooth-out')
-                decor_swipe=False
+                progress=ease((frame-start)/duration,'smooth-out'); decor_swipe=False
                 if deco_layer.getchannel('A').getbbox():
                     combined=deco_layer.copy()
                     if animation in ('marker-swipe','underline-draw') and deco in ('marker','underline','double-underline'):
-                        decor_swipe=True
-                        reveal_mask=Image.new('L',deco_layer.size,0)
-                        ImageDraw.Draw(reveal_mask).rectangle((0,0,round(deco_layer.width*progress),deco_layer.height),fill=255)
-                        revealed=ImageChops.multiply(deco_layer.getchannel('A'),reveal_mask)
-                        combined.putalpha(revealed)
-                        text_progress=ease((progress-.58)/.42,'smooth-out')
-                        if text_progress:
-                            glyphs=layer.copy()
-                            glyphs.putalpha(glyphs.getchannel('A').point(lambda a:round(a*text_progress)))
-                            combined.alpha_composite(glyphs)
-                    else:
-                        combined.alpha_composite(layer)
+                        decor_swipe=True; mask=Image.new('L',deco_layer.size,0)
+                        ImageDraw.Draw(mask).rectangle((0,0,round(deco_layer.width*progress),deco_layer.height),fill=255)
+                        combined.putalpha(ImageChops.multiply(deco_layer.getchannel('A'),mask))
+                        glyph_progress=ease((progress-.58)/.42,'smooth-out')
+                        if glyph_progress:
+                            glyph_layer.putalpha(glyph_layer.getchannel('A').point(lambda alpha:round(alpha*glyph_progress)))
+                            combined.alpha_composite(glyph_layer)
+                    else: combined.alpha_composite(glyph_layer)
                     layer=combined
+                else: layer=glyph_layer
                 if animation in ('fade-in','word-reveal','character-reveal','marker-swipe','underline-draw','circle-draw','hard-cut'):
-                    opacity=255 if animation=='hard-cut' or decor_swipe else round(255*progress)
-                    sx=1.0
-                elif animation in ('pop','elastic-pop','bounce'):
-                    opacity=round(255*min(1.0,progress*1.4)); sx=.94+.06*progress
-                elif animation=='slide-up': opacity=round(255*progress); sx=1.0
+                    opacity=255 if animation=='hard-cut' or decor_swipe else round(255*progress); sx=1.0
+                elif animation in ('pop','elastic-pop','bounce'): opacity=round(255*min(1.0,progress*1.4)); sx=.94+.06*progress
                 else: opacity=round(255*progress); sx=.97+.03*progress
                 if animation in ('marker-swipe','underline-draw') and progress<.12: opacity=0
-                if opacity<255 or sx!=1.0:
-                    nw=max(1,round(layer.width*sx)); layer=layer.resize((nw,layer.height),Image.Resampling.LANCZOS)
-                    if opacity<255: layer.putalpha(layer.getchannel('A').point(lambda a:round(a*opacity/255)))
-                rot=float(items[0]['word'].get('rotation',spec.get('rotation',0) if sid in ('tilted-text','ransom-note','retro-pop') else 0))
-                if rot: layer=layer.rotate(rot,resample=Image.Resampling.BICUBIC,expand=True)
-                px=round(local_x0-(layer.width-(local_x1-local_x0+4))/2); py=round(local_y0-2)
-                im.alpha_composite(layer,(px,py))
+                if opacity<255: layer.putalpha(layer.getchannel('A').point(lambda alpha:round(alpha*opacity/255)))
+                if sx!=1.0: layer=layer.resize((max(1,round(layer.width*sx)),layer.height),Image.Resampling.LANCZOS)
+                rotation=float(items[0]['word'].get('rotation',spec.get('rotation',0) if sid in ('tilted-text','ransom-note','retro-pop') else 0))
+                if rotation: layer=layer.rotate(rotation,resample=Image.Resampling.BICUBIC,expand=True)
+                center_x=(gx0+gx1)/2; center_y=(gy0+gy1+decoration_extra)/2
+                im.alpha_composite(layer,(round(center_x-layer.width/2),round(center_y-layer.height/2)))
             cy+=line_h
         return im
 

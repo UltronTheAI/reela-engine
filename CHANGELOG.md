@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Fixed narration timing by decoding voice audio through PyAV before faster-whisper, avoiding the unsupported `metadata_errors` argument.
+- Replaced equal-duration scene allocation with monotonic script-to-transcript alignment and absolute word timestamps.
+- Added content-addressed transcription/alignment caches, strict alignment mode, frame-accurate scene boundaries, synchronization reports, and an optional timestamp diagnostic overlay.
+
 ## 0.2.0
 
 - Added local schema validation, deterministic scene planning, caption rendering, frame streaming, encoder detection, and CLI entry point.

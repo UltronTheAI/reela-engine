@@ -9,6 +9,7 @@ import uuid
 import warnings
 from pathlib import Path
 from PIL import Image
+from PIL import ImageDraw, ImageFont
 
 from .assets import AssetStore
 from .compositor import Compositor
@@ -19,6 +20,17 @@ from .blueprint import validate_blueprint
 
 class EncoderFailure(RuntimeError):
     pass
+
+
+def select_scene(scenes, frame):
+    for scene in scenes:
+        if scene['start_frame'] <= frame < scene['end_frame']:
+            return scene
+    if frame < scenes[0]['start_frame']:
+        return scenes[0]
+    if frame >= scenes[-1]['end_frame']:
+        return scenes[-1]
+    raise ValueError(f'frame {frame} falls in a gap between scene intervals')
 
 
 def _retry_file_operation(operation, *, attempts=6, initial_delay=0.04):
@@ -120,20 +132,35 @@ class Renderer:
         return self.store.image(self.config.root / str(relative).replace('\\','/'), size)
 
     def _scene_frame(self, blueprint, frame, comp, typo):
-        scenes=blueprint['scenes']; active=next((s for s in scenes if s['start_frame']<=frame<s['end_frame']),scenes[-1])
+        scenes=blueprint['scenes']; active=select_scene(scenes,frame)
         def render(s): return comp.render_scene(s,frame, self._asset, typo, (blueprint['video']['width'],blueprint['video']['height']),self.config.debug_layout)
         idx=scenes.index(active); transition=active.get('transitions',{}); duration=int(transition.get('duration_frames',0)); kind=transition.get('type','hard-cut')
         if idx and duration and kind!='hard-cut' and frame-active['start_frame']<duration:
-            previous=scenes[idx-1]; old=comp.render_scene(previous,previous['end_frame']-1,self._asset,typo,(blueprint['video']['width'],blueprint['video']['height']),self.config.debug_layout); new=render(active); p=(frame-active['start_frame'])/max(1,duration)
+            previous=scenes[idx-1]; old=comp.render_scene(previous,previous['end_frame']-1,self._asset,typo,(blueprint['video']['width'],blueprint['video']['height']),self.config.debug_layout); new=render(active); p=min(1.0,(frame-active['start_frame']+1)/max(1,duration))
             if kind=='white-flash':
-                out=ImageBlend(old,new,p); flash=max(0,1-abs(p-.5)*2); overlay=old.copy(); overlay.paste((255,255,255,255),(0,0,overlay.width,overlay.height)); return ImageBlend(out,overlay,flash*.55)
-            if kind in ('paper-slide','slide-left','slide-right'):
-                from PIL import ImageChops
+                out=ImageBlend(old,new,p); flash=max(0,1-abs(p-.5)*2); overlay=old.copy(); overlay.paste((255,255,255,255),(0,0,overlay.width,overlay.height)); result=ImageBlend(out,overlay,flash*.55)
+            elif kind in ('paper-slide','slide-left','slide-right'):
                 width,height=new.size; shift=round(width*(1-p))
                 if kind=='slide-right': shift=-shift
-                result=Image.new('RGBA',(width,height)); result.paste(old,(-shift,0)); result.paste(new,(shift if kind!='slide-right' else width-shift,0)); return result
-            return ImageBlend(old,new,p)
-        return render(active)
+                result=Image.new('RGBA',(width,height)); result.paste(old,(-shift,0)); result.paste(new,(shift if kind!='slide-right' else width-shift,0))
+            else:
+                result=ImageBlend(old,new,p)
+        else:
+            result=render(active)
+        if self.config.debug_sync:
+            result=self._draw_sync_overlay(result,blueprint,active,frame)
+        return result
+
+    def _draw_sync_overlay(self,image,blueprint,scene,frame):
+        fps=blueprint['video']['fps']; caption=next((c for c in scene.get('captions',[]) if c['start_frame']<=frame<c['end_frame']),None)
+        words=caption.get('words',[]) if caption else []
+        expected=next((w.get('text','') for w in words if w.get('start_frame',0)<=frame<w.get('end_frame',0)), '—')
+        confidence=scene.get('alignment_confidence')
+        lines=[f"t={frame/fps:.3f}s frame={frame}",f"scene={scene['id']}",f"caption={caption.get('text','-')[:90] if caption else '-'}",f"spoken word={expected} confidence={confidence if confidence is not None else 'n/a'}"]
+        draw=ImageDraw.Draw(image,'RGBA'); font=ImageFont.load_default(); widths=[draw.textbbox((0,0),line,font=font)[2] for line in lines]
+        height=14*len(lines)+14; draw.rounded_rectangle((12,12,max(widths,default=100)+28,height),radius=6,fill=(0,0,0,205))
+        for index,line in enumerate(lines): draw.text((22,18+index*14),line,font=font,fill=(255,255,255,255))
+        return image
 
     def _audio_inputs(self, cmd, blueprint, voice_path):
         inputs=[]; audio=blueprint.get('audio',{})
@@ -159,7 +186,7 @@ class Renderer:
                 if event.get('trim_duration') is not None: extra.append(f"atrim=duration={float(event['trim_duration'])}")
                 if event.get('fade_in') is not None: extra.append(f"afade=t=in:st=0:d={float(event['fade_in'])}")
                 if event.get('fade_out') is not None and event.get('trim_duration') is not None: extra.append(f"afade=t=out:st={max(0,float(event['trim_duration'])-float(event['fade_out']))}:d={float(event['fade_out'])}")
-                label_expr=f'[{source}]volume={float(gain)}'+(','+','.join(extra) if extra else '')+(f',adelay={delay}|{delay}' if delay else '')+f'[{label}]'; filters.append(label_expr); mix.append(f'[{label}]')
+                label_expr=f'[{source}]asetpts=PTS-STARTPTS,volume={float(gain)}'+(','+','.join(extra) if extra else '')+(f',adelay={delay}|{delay}' if delay else '')+f'[{label}]'; filters.append(label_expr); mix.append(f'[{label}]')
             filters.append(''.join(mix)+f'amix=inputs={len(mix)}:duration=first:dropout_transition=2:normalize=0,alimiter=limit=0.95[aout]')
         cmd += ['-map','0:v:0']
         if filters: cmd += ['-filter_complex',';'.join(filters),'-map','[aout]','-c:a','aac','-ar','48000','-ac','2']

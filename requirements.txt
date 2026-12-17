@@ -4,5 +4,7 @@ pytest>=8.0
 opencv-python>=4.8
 pydantic>=2.0
 rich>=13.0
-faster-whisper>=1.0
+faster-whisper==1.2.1
+av==19.0.2
+ctranslate2==4.9.0
 

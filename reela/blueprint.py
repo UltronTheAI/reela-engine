@@ -1,12 +1,12 @@
 from __future__ import annotations
-import hashlib,json,random,math
+import hashlib,random,math
 from pathlib import Path
 from .planner import semantics
-from .typography_registry import STYLE_IDS,registry
+from .typography_registry import registry
 from .animations import ANIMATION_NAMES
 from .contrast import resolve_color
 def _words(text,start,end,style,keywords,fps,word_times=None):
-    toks=text.split(); dur=max(.01,end-start); chosen=[style]*len(toks); occurrences={}
+    toks=text.split(); dur=max(.01,end-start); chosen=[style]*len(toks)
     for k in keywords:
         phrase=k.text.lower().split(); matches=[]
         for i in range(len(toks)-len(phrase)+1):
@@ -20,17 +20,33 @@ def _words(text,start,end,style,keywords,fps,word_times=None):
         a,b=(word_times[i] if word_times and i<len(word_times) else (start+dur*i/max(1,len(toks)),start+dur*(i+1)/max(1,len(toks))))
         out.append({'text':t,'start_frame':round(a*fps),'end_frame':max(round(a*fps)+1,round(b*fps)),'style':chosen[i] or style})
     return out
-def build_blueprint(doc,store,seed,duration,config,ending_padding=0.0,aligned_words=None,alignment_mode='approximate',alignment_warnings=None):
+def build_blueprint(doc,store,seed,duration,config,ending_padding=0.0,aligned_words=None,alignment_mode='approximate',alignment_warnings=None,sentence_timings=None):
     if duration <= 0: raise ValueError('narration duration must be positive')
     if ending_padding < 0: raise ValueError('ending_padding must be non-negative')
-    rng=random.Random(seed); captions=doc.normalized_captions(); scenes=[]; bgs=store.paths('background'); chars=store.paths('character'); stickers=store.paths('sticker'); memes=store.paths('meme'); styles=registry(); fps=config.fps
+    rng=random.Random(seed); captions=doc.normalized_captions(); scenes=[]; bgs=store.paths('background'); chars=store.paths('character'); styles=registry(); fps=config.fps
     if not bgs or not chars: raise ValueError('background and character assets are required')
     char_map={'intro':['portrait','standing-confident'],'coding':['coding-laptop','working-desktop'],'failure':['frustrated','facepalm'],'achievement':['celebrating','smiling'],'future':['walking','pointing-up'],'learning':['sitting','thinking'],'confusion':['confused','thinking']}
     meme_map={'failure':['broken-computer-reaction','frustrated-programmer'],'confusion':['confused-cat','thinking-cat'],'coding':['cat-laptop'],'achievement':['celebrating-programmer'],'unexpected':['shocked-cat']}
     last_char=None
     step=duration/max(1,len(captions)); prev_bg=None
+    timing_rows=[]
+    for index,caption in enumerate(captions):
+        row=(sentence_timings or {}).get(index)
+        if row is not None:
+            start=float(row['start']); end=float(row['end'])
+        elif caption.start is not None and caption.end is not None:
+            start=float(caption.start); end=float(caption.end)
+        elif alignment_mode.startswith('approximate'):
+            start=index*step; end=(index+1)*step
+        else:
+            raise ValueError(f'caption {index+1} has no reliable narration timestamps')
+        timing_rows.append((start,end,row))
+    scene_start_frames=[round(start*fps) for start,_,_ in timing_rows]
+    # Each visual scene holds through the following natural pause, then changes exactly
+    # at the next sentence's absolute timestamp. No scene duration is accumulated.
+    scene_end_frames=scene_start_frames[1:]+[math.ceil((duration+ending_padding)*fps)]
     for i,c in enumerate(captions):
-        start=float(c.start if c.start is not None else i*step); end=float(c.end if c.end is not None else (i+1)*step); sf=round(start*fps); ef=max(sf+1,round(end*fps)); tags=semantics(c.text)
+        start,end,timing_row=timing_rows[i]; sf=scene_start_frames[i]; scene_ef=max(sf+1,scene_end_frames[i]); ef=max(sf+1,min(scene_ef,round(end*fps))); tags=semantics(c.text)
         if start < 0 or end <= start or end > duration + ending_padding + (1.0 / fps):
             raise ValueError(f'caption timing for item {i} falls outside narration duration')
         text_lower=c.text.lower(); semantic='failure' if any(x in text_lower for x in ('crash','fail','error')) else 'achievement' if any(x in text_lower for x in ('followers','built','progress','success')) else 'future' if any(x in text_lower for x in ('next chapter','2027')) else 'coding' if any(x in text_lower for x in ('code','python','java','rust','programming','computer','database')) else 'learning' if any(x in text_lower for x in ('learn','tutorial','curiosity')) else 'intro' if i==0 else 'confusion' if 'curiosity' in text_lower else 'coding'
@@ -53,36 +69,38 @@ def build_blueprint(doc,store,seed,duration,config,ending_padding=0.0,aligned_wo
         layout_names=['headline-character-center','character-left-text-right','character-right-text-left','year-hero','technical-illustration','meme-reaction','keyword-hero','achievement','editorial','final-portrait']; layout=layout_names[i%len(layout_names)]
         char_x,caption_box=(540,[100,280,880,500]) if layout in ('headline-character-center','year-hero','keyword-hero','final-portrait') else ((300,[560,560,450,560]) if i%2 else (780,[70,560,450,560]))
         char_height=1080 if layout not in ('final-portrait',) else 980; char_y=1320
-        character={'id':f'character-{i+1:03d}','asset':Path(char_path).relative_to(store.root).as_posix(),'x':char_x,'y':char_y,'height':char_height,'anchor':'center','start_frame':sf,'end_frame':ef,'z_index':10,'animation':{'type':('slide-up' if i%3 else 'fade-in'),'duration_frames':max(7,round(.45*fps)),'intensity':.45},'idle_animation':'breathing'}
-        word_items=_words(c.text,start,end,style,kw,fps,(aligned_words or {}).get(i)); phrases=[]
+        character={'id':f'character-{i+1:03d}','asset':Path(char_path).relative_to(store.root).as_posix(),'x':char_x,'y':char_y,'height':char_height,'anchor':'center','start_frame':sf,'end_frame':scene_ef,'z_index':10,'animation':{'type':('slide-up' if i%3 else 'fade-in'),'duration_frames':max(7,round(.45*fps)),'intensity':.45},'idle_animation':'breathing'}
+        word_items=_words(c.text,start,end,style,kw,fps,(aligned_words or {}).get(i))
         color_roles={'handwritten-blue':'blue','handwritten-red':'red','error-red':'red','success-green':'green','terminal-green':'code','code-inline':'code','highlight-yellow':'yellow','handwritten-purple':'purple'}
         bg_im=store.image(bg,(108,192))
         for wi,word in enumerate(word_items):
-            word['start_frame']=max(sf,word['start_frame']+min(3,ef-sf-1)+wi*2); word['end_frame']=max(word['start_frame']+1,word['end_frame']); word['emphasis']=word['style']!=style; word['size_factor']=1.5 if word['emphasis'] else 1.0
+            word['start_frame']=max(sf,min(ef-1,word['start_frame'])); word['end_frame']=max(word['start_frame']+1,min(ef,word['end_frame'])); word['emphasis']=word['style']!=style; word['size_factor']=1.5 if word['emphasis'] else 1.0
             word['color_role']=color_roles.get(word['style'],'primary'); word['resolved_color']=resolve_color(bg_im,(int(caption_box[0]/10),int(caption_box[1]/10),int(caption_box[2]/10),int(caption_box[3]/10)),word['color_role'])
-        caption={'id':f'caption-{i+1:03d}','text':c.text,'style':style,'layout':'center','composition':layout,'box':caption_box,'start_frame':sf+min(3,ef-sf-1),'end_frame':ef,'animation':{'type':'word-reveal','duration_frames':9},'words':word_items}
-        sticker_objs=[{'id':f'sticker-{i+1:03d}-{j}','asset':Path(p).relative_to(store.root).as_posix(),'x':char_x+(-360 if char_x>540 else 360),'y':char_y-180+j*170,'width':260 if j==0 else 190,'anchor':'center','z_index':25,'start_frame':sf+round(.4*fps)+j*5,'end_frame':ef,'animation':{'type':'pop','duration_frames':10,'intensity':.3},'idle_animation':None} for j,p in enumerate(sticker_paths[:2])]
+        caption_start=min((word['start_frame'] for word in word_items),default=sf)
+        caption={'id':f'caption-{i+1:03d}','text':c.text,'style':style,'layout':'center','composition':layout,'box':caption_box,'start_frame':caption_start,'end_frame':ef,'animation':{'type':'word-reveal','duration_frames':9},'words':word_items}
+        sticker_objs=[{'id':f'sticker-{i+1:03d}-{j}','asset':Path(p).relative_to(store.root).as_posix(),'x':char_x+(-360 if char_x>540 else 360),'y':char_y-180+j*170,'width':260 if j==0 else 190,'anchor':'center','z_index':25,'start_frame':min(scene_ef-1,sf+round(.4*fps)+j*5),'end_frame':scene_ef,'animation':{'type':'pop','duration_frames':10,'intensity':.3},'idle_animation':None} for j,p in enumerate(sticker_paths[:2])]
         meme_objs=[]
         if use_meme and meme_path is not None:
-            meme_objs=[{'id':f'meme-{i+1:03d}','asset':meme_path.relative_to(store.root).as_posix(),'x':850,'y':850,'width':260,'anchor':'center','z_index':30,'start_frame':sf+int((ef-sf)*.35),'end_frame':min(ef,sf+int((ef-sf)*.75)),'animation':{'type':'elastic-pop','duration_frames':12}}]
+            meme_objs=[{'id':f'meme-{i+1:03d}','asset':meme_path.relative_to(store.root).as_posix(),'x':850,'y':850,'width':260,'anchor':'center','z_index':30,'start_frame':sf+int((scene_ef-sf)*.35),'end_frame':min(scene_ef,sf+int((scene_ef-sf)*.75)),'animation':{'type':'elastic-pop','duration_frames':12}}]
         sfx_name=getattr(c,'sfx',None) or ('bruh' if semantic=='failure' else 'play' if i==0 else 'pop' if sticker_objs else None)
         sfx_file=next((p for p in (store.root/'assets/sfx').glob('*.mp3') if sfx_name and p.stem.lower()==str(sfx_name).replace('.mp3','').lower()),None)
         sfx_obj=[]
         if sfx_file is not None:
             sfx_obj=[{'id':f'sfx-{i+1:03d}','asset':sfx_file.relative_to(store.root).as_posix(),'start_frame':sf+min(8,ef-sf-1),'gain':config.sfx_volume}]
-        scene={'id':f'scene-{i+1:03d}','layout':layout,'start_frame':sf,'end_frame':ef,'start_seconds':start,'end_seconds':end,'background':{'asset':Path(bg).relative_to(store.root).as_posix()},'characters':[character],'captions':[caption],'stickers':sticker_objs,'memes':meme_objs,'sound_effects':sfx_obj,'animation_tracks':[],'transitions':{'type':'hard-cut' if i==0 else ('crossfade' if i%2 else 'paper-slide'),'duration_frames':round(.27*fps)}}
+        scene={'id':f'scene-{i+1:03d}','layout':layout,'start_frame':sf,'end_frame':scene_ef,'start_seconds':start,'end_seconds':scene_ef/fps,'narration_start':start,'narration_end':end,'alignment_confidence':timing_row.get('confidence') if timing_row else None,'unmatched_words':timing_row.get('unmatched_words',[]) if timing_row else [],'background':{'asset':Path(bg).relative_to(store.root).as_posix()},'characters':[character],'captions':[caption],'stickers':sticker_objs,'memes':meme_objs,'sound_effects':sfx_obj,'animation_tracks':[],'transitions':{'type':'hard-cut' if i==0 else ('crossfade' if i%2 else 'paper-slide'),'duration_frames':round(.27*fps)}}
         scenes.append(scene)
     narration_duration=float(duration); final_duration=narration_duration+float(ending_padding); total=math.ceil(final_duration*fps)
-    if scenes and scenes[-1]['end_frame'] < total:
+    if scenes:
         scenes[-1]['end_frame']=total; scenes[-1]['end_seconds']=final_duration
-        if scenes[-1]['captions']: scenes[-1]['captions'][0]['end_frame']=total
+        if scenes[-1]['characters']: scenes[-1]['characters'][0]['end_frame']=total
+        if scenes[-1]['captions'] and scenes[-1]['captions'][0]['end_frame']>total: scenes[-1]['captions'][0]['end_frame']=total
     seconds=[]
     for sec in range((total+fps-1)//fps):
         a=sec*fps;b=min(total,(sec+1)*fps); active=[s for s in scenes if s['start_frame']<b and s['end_frame']>a]; seconds.append({'second':sec,'start_frame':a,'end_frame':b,'active_scenes':[s['id'] for s in active],'active_captions':[c['id'] for s in active for c in s['captions']],'active_characters':[x['id'] for s in active for x in s['characters']],'active_stickers':[x['id'] for s in active for x in s['stickers']],'active_memes':[x['id'] for s in active for x in s['memes']],'active_sound_effects':[x['id'] for s in active for x in s['sound_effects']]})
     manifest_hash=hashlib.sha256((store.root/'assets/manifest.json').read_bytes()).hexdigest()
     return {'schema_version':'1.0','title':doc.title,'seed':seed,'narration_duration':narration_duration,'ending_padding':float(ending_padding),'alignment':{'mode':alignment_mode,'warnings':alignment_warnings or []},'video':{'width':config.width if not config.preview else 720,'height':config.height if not config.preview else 1280,'fps':fps,'duration':final_duration,'total_frames':total},'asset_manifest_hash':manifest_hash,'audio':{'voice':{'file':'assets/voice/voice.mp3','volume':doc.voice_volume if doc.voice_volume is not None else config.voice_volume},'music':{'file':'assets/music/music.mp3','volume':doc.music_volume if doc.music_volume is not None else config.music_volume,'loop':True},'sfx_volume':doc.sfx_volume if doc.sfx_volume is not None else config.sfx_volume},'typography':{'registry':'typography.json','safe_areas':{'top':80,'right':160,'bottom':320,'left':70}},'scenes':scenes,'seconds':seconds,'rendering':{'encoder':config.encoder,'preview':config.preview,'no_music':config.no_music,'no_sfx':config.no_sfx}}
 def validate_blueprint(b, root=None):
-    v=b['video']; total=v['total_frames']; last=-1
+    v=b['video']; total=v['total_frames']
     if v['fps']<=0 or total<=0: raise ValueError('invalid video timing')
     if not b.get('scenes'): raise ValueError('blueprint has no scenes')
     known={'hard-cut','crossfade','paper-cut','paper-slide','slide-left','slide-right','slide-up','zoom','whip-pan','wipe','notebook-page-turn','white-flash'}
@@ -104,6 +122,12 @@ def validate_blueprint(b, root=None):
         for event in s.get('sound_effects',[]):
             if not 0<=event.get('start_frame',0)<total: raise ValueError('invalid sound effect timing')
             if not 0<=float(event.get('gain',.3))<=2: raise ValueError('invalid sound effect gain')
+    ordered=b['scenes']
+    if ordered[-1]['end_frame']!=total: raise ValueError('final scene must end at the blueprint frame limit')
+    for previous,current in zip(ordered,ordered[1:]):
+        if current['start_frame']<previous['start_frame']: raise ValueError('scenes are not ordered on the global frame timeline')
+        if current['start_frame']!=previous['end_frame']:
+            raise ValueError(f"scene boundary gap/overlap between {previous['id']} and {current['id']}")
     if root:
         root=Path(root)
         missing=[obj['asset'] for s in b['scenes'] for group in ('characters','stickers','memes') for obj in s.get(group,[]) if not (root/obj['asset']).exists()]

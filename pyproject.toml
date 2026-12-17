@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "reela-engine-assets"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["Pillow>=10.0", "numpy>=1.26", "opencv-python>=4.8", "pydantic>=2.0", "rich>=13.0", "faster-whisper>=1.0"]
+dependencies = ["Pillow>=10.0", "numpy>=1.26", "opencv-python>=4.8", "pydantic>=2.0", "rich>=13.0", "faster-whisper==1.2.1", "av==19.0.2", "ctranslate2==4.9.0"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

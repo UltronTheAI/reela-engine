@@ -13,7 +13,10 @@
 - Rendering must be deterministic for a fixed seed. Never use per-frame unseeded randomness or sleeps.
 - Keep frame memory bounded; do not write frame PNG sequences in normal operation.
 - Test pure functions with synthetic fixtures; do not depend on private photos or copyrighted media.
-- Narration duration is authoritative: obtain it with FFprobe, use ceil(duration * FPS), and apply no implicit padding.
+- Narration duration is authoritative: obtain it with FFprobe when available; if the binary is inaccessible, use the exact PyAV container time base and report the fallback. Use ceil(duration * FPS), and apply no implicit padding.
+- Production planning must use local word-level narration alignment and absolute timestamps. Equal-duration sentence timing is allowed only through the explicit `--approximate-timing` opt-in; `--strict-alignment` must reject missing or low-confidence words.
+- Transcription cache keys include audio content/model/settings; alignment keys additionally include the exact voice JSON content and aligner version. Keep scene boundaries contiguous on the global frame clock and use half-open intervals.
+- Keep narration at timeline zero. Apply offsets only to scheduled SFX; never compensate for visual timing errors by delaying narration.
 - NVENC selection requires an actual one-frame smoke test, not only `ffmpeg -encoders`; automatic failure must restart from frame zero with libx264.
 - Capture FFmpeg diagnostics without a pipe deadlock and never report an empty or partial MP4 as successful.
 - Never commit `output/`, caches, blueprint history, generated videos, staging/backups, personal media, narration, music, credentials, IDE files or Python caches. Keep private assets local and verify `.gitignore` before staging.

@@ -15,7 +15,7 @@ The scripts are idempotent and preserve existing assets unless `--force` is supp
 
 Planning and rendering are separate: `python main.py --plan-only` writes `reel.json`; `python main.py --render-only` consumes that complete blueprint without making creative decisions; `python main.py --inspect-reel` reports layer coverage; and `python main.py --preview-styles` generates typography previews.
 
-Rendering uses FFprobe for the authoritative narration duration. The blueprint frame count is `ceil(narration_duration * fps)` unless an explicit ending padding is configured. Music and effects are trimmed to that duration. NVENC is selected only after a real one-frame hardware smoke test; automatic failures are cleaned up and retried from frame zero with libx264 (`veryfast`, CRF 20; `ultrafast` in preview mode). Use `--encoder nvenc` to require NVENC and receive a diagnostic if the installed driver/API is incompatible.
+Planning uses FFprobe for the authoritative narration duration (with an explicitly reported PyAV container-time-base fallback when FFprobe is inaccessible). The blueprint frame count is `ceil(narration_duration * fps)` unless an explicit ending padding is configured. Music and effects are trimmed to that duration. NVENC is selected only after a real one-frame hardware smoke test; automatic failures are cleaned up and retried from frame zero with libx264 (`veryfast`, CRF 20; `ultrafast` in preview mode). Use `--encoder nvenc` to require NVENC and receive a diagnostic if the installed driver/API is incompatible.
 
 ## Local personal assets
 
@@ -27,3 +27,12 @@ The renderer solves the complete foreground layout before starting FFmpeg. It me
 
 Run `python main.py --render-only --encoder cpu --debug-layout` to create `output/reel.debug-layout.mp4` and `output/layout-report.json`. The report includes scene bounds, initial collisions, corrections and remaining violations. Debug outlines are enabled only for that separate debug render.
 
+# Narration-aligned planning
+
+Generate a production blueprint using local word-level alignment:
+
+```powershell
+python main.py --plan-only --strict-alignment
+```
+
+The planner aligns the exact `voice.json` text to `voice.mp3` timestamps, preserves natural pauses, and writes `output/sync-report.json`. If you explicitly need a rough draft without a reliable transcript, opt in with `--approximate-timing`; that mode is marked in `reel.json`. For a frame-by-frame timestamp overlay while rendering, use `python main.py --render-only --debug-sync --encoder cpu`.
