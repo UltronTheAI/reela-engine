@@ -40,6 +40,11 @@ class Renderer:
             previous=scenes[idx-1]; old=comp.render_scene(previous,previous['end_frame']-1,self._asset,typo,(blueprint['video']['width'],blueprint['video']['height'])); new=render(active); p=(frame-active['start_frame'])/max(1,duration)
             if kind=='white-flash':
                 out=ImageBlend(old,new,p); flash=max(0,1-abs(p-.5)*2); overlay=old.copy(); overlay.paste((255,255,255,255),(0,0,overlay.width,overlay.height)); return ImageBlend(out,overlay,flash*.55)
+            if kind in ('paper-slide','slide-left','slide-right'):
+                from PIL import ImageChops
+                width,height=new.size; shift=round(width*(1-p))
+                if kind=='slide-right': shift=-shift
+                result=Image.new('RGBA',(width,height)); result.paste(old,(-shift,0)); result.paste(new,(shift if kind!='slide-right' else width-shift,0)); return result
             return ImageBlend(old,new,p)
         return render(active)
 

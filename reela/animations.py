@@ -13,6 +13,15 @@ class Transform:
 def ease(t, kind='ease-out'):
     t=max(0.0,min(1.0,float(t)))
     if kind=='linear': return t
+    curves={'standard':(.25,.10,.25,1.0),'smooth-out':(.16,1.0,.30,1.0),'smooth-in-out':(.65,0,.35,1),'snappy-out':(.22,1,.36,1),'gentle-in':(.4,0,1,1)}
+    if kind in curves:
+        x1,y1,x2,y2=curves[kind]; lo,hi=0.0,1.0; u=t
+        for _ in range(18):
+            x=((1-u)**3)*0+3*((1-u)**2)*u*x1+3*(1-u)*(u**2)*x2+u**3
+            if x<t: lo=u
+            else: hi=u
+            u=(lo+hi)/2
+        return 3*((1-u)**2)*u*y1+3*(1-u)*(u**2)*y2+u**3
     if kind in ('ease-in','cubic-in'): return t*t*t
     if kind in ('ease-in-out','cubic'): return 4*t*t*t if t<.5 else 1-pow(-2*t+2,3)/2
     if kind=='back': return t*t*(2.70158*t-1.70158)
@@ -36,8 +45,8 @@ def evaluate(name,frame,start_frame=0,end_frame=1,intensity=1.0,direction=None):
     if name=='zoom-out': s=1.2-.2*p; return Transform(scale_x=s,scale_y=s,opacity=p,progress=p)
     if name=='shake': return Transform(x=10*i*math.sin(t*math.pi*12),rotation=2*i*math.sin(t*math.pi*16),progress=p)
     if name=='wiggle': return Transform(rotation=5*i*math.sin(t*math.pi*4),x=4*i*math.sin(t*math.pi*8),progress=p)
-    if name=='float': return Transform(y=8*i*math.sin(frame*.08),progress=p)
-    if name=='breathing': s=1+.018*i*math.sin(frame*.12); return Transform(scale_x=s,scale_y=s,progress=p)
+    if name=='float': return Transform(y=4*i*math.sin(frame*.08),progress=p)
+    if name=='breathing': s=1+.004*i*math.sin(frame*.06); return Transform(scale_x=s,scale_y=s,progress=p)
     if name=='rotate-in': return Transform(rotation=-12*(1-p),opacity=p,progress=p)
     if name=='rotate-out': return Transform(rotation=12*p,opacity=1-p,progress=1-p)
     if name=='squash-stretch': q=1+.08*i*math.sin(t*math.pi*2); return Transform(scale_x=1/q,scale_y=q,progress=p)

@@ -46,7 +46,11 @@ class Typography:
             cy+=int(size*1.35)
         return im
     def style_font(self,style_id,size=None):
-        spec=self.styles.get(style_id,self.styles['serif-classic']); size=size or spec['font_size']; return self.font(size,spec.get('font_family','serif'))
+        spec=self.styles.get(style_id,self.styles['serif-classic']); size=size or spec['font_size']; family=spec.get('font_family','serif')
+        if style_id.startswith('handwritten'): family='hand'
+        elif family=='play': family='sans'
+        elif family not in ('serif','sans','mono'): family='serif'
+        return self.font(size,family)
     def draw_rich(self,im,words,box=(70,500,850,480),layout='center',frame=0,default_start=0,default_end=1):
         d=ImageDraw.Draw(im); x,y,w,h=box; scale_factor=1.0
         for _ in range(6):
@@ -68,13 +72,17 @@ class Typography:
             total=sum(d.textlength(t+' ',font=f)+sp.get('word_spacing',0) for t,f,sp,_ in line); cx=x+(w-total)/2 if layout=='center' else x
             line_h=max(f.size for _,f,_,_ in line)*1.25
             for t,f,spec,word in line:
-                a=word.get('start_frame',default_start); b=word.get('end_frame',default_end); reveal=1 if frame>=b else max(0,min(1,(frame-a)/max(1,b-a)))
+                a=word.get('start_frame',default_start); reveal=1.0 if frame>=a else 0.0
                 if reveal<=0: cx+=d.textlength(t+' ',font=f)+spec.get('word_spacing',0); continue
-                visible=t if reveal>=1 else t[:max(1,int(len(t)*reveal))]
-                fill=spec.get('fill_color','#2b2d33'); outline=spec.get('outline_color','#ffffff'); ow=int(spec.get('outline_width',0));
+                visible=t
+                fill=spec.get('fill_color','#292a2d'); outline=spec.get('outline_color','#292a2d'); ow=int(spec.get('outline_width',0)) if spec.get('semantic_tags',[]) and any(x in spec.get('semantic_tags',[]) for x in ('outlined','sticker','comic')) else 0
+                em=word.get('emphasis',False); factor=float(word.get('size_factor',1.0))
+                if em: factor=max(factor,1.45)
+                if factor!=1:
+                    ef=self.style_font(word.get('style'),max(18,int(f.size*factor))); f=ef
                 if spec.get('marker_highlight') or spec.get('background_color'):
                     pad=spec.get('background_padding',[8,5]); bw=d.textlength(t,font=f)+2*pad[0]; bh=f.size+2*pad[1]; color=spec.get('background_color') or '#f9dc5c'; d.rounded_rectangle((cx-pad[0],cy-pad[1],cx+bw-pad[0],cy+bh-pad[1]),radius=spec.get('background_corner_radius',8),fill=color)
-                rotation=float(spec.get('rotation',0))
+                rotation=0.0
                 if rotation:
                     bbox=d.textbbox((0,0),visible,font=f,stroke_width=ow); tw=bbox[2]-bbox[0]+16; th=bbox[3]-bbox[1]+16; token=Image.new('RGBA',(tw,th),(0,0,0,0)); td=ImageDraw.Draw(token)
                     if spec.get('shadow',{}).get('enabled'): td.text((10,10),visible,font=f,fill='#777777',stroke_width=ow,stroke_fill='#777777')
