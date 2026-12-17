@@ -201,6 +201,18 @@ class LayoutEngine:
         element_refs=[]
         for key, kind in sets:
             for index, obj in enumerate(resolved.get(key, [])):
+                if kind == 'caption':
+                    # Restrict the caption's wrapping box to the horizontal safe
+                    # region before measuring it. A wide source box can otherwise
+                    # produce measured text bounds that cannot fit any candidate.
+                    box=list(obj.get('box',[80,500,820,420]))
+                    safe_left,safe_top,safe_width,safe_height=self.safe
+                    safe_right=safe_left+safe_width
+                    box_x=max(safe_left,min(float(box[0]),safe_right-1))
+                    box_right=min(safe_right,float(box[0])+float(box[2]))
+                    box[0]=round(box_x)
+                    box[2]=max(1,round(box_right-box_x))
+                    obj['box']=box
                 asset = None if kind == 'caption' else asset_loader(obj['asset'])
                 element=self._make_element(obj,kind,asset,typography)
                 element_refs.append((element,key,index,obj,asset))
@@ -266,10 +278,10 @@ class LayoutEngine:
         remaining=[]
         for i,left in enumerate(placed):
             if not _inside(left.visible_rect,self.safe):
-                remaining.append({'element':left.id,'reason':'outside safe area','bounds':left.visible_rect})
+                remaining.append({'scene_id':scene.get('id'),'element':left.id,'reason':'outside safe area','bounds':left.visible_rect})
             for right in placed[i+1:]:
                 if _intervals_overlap(left,right) and _overlap(_inflate(left.visible_rect,left.min_spacing/2),_inflate(right.visible_rect,right.min_spacing/2)):
-                    remaining.append({'a':left.id,'b':right.id,'reason':'unresolved collision'})
+                    remaining.append({'scene_id':scene.get('id'),'a':left.id,'b':right.id,'reason':'unresolved collision'})
         report={
             'scene_id':scene.get('id'),'template':scene.get('layout',scene.get('composition','balanced')),
             'canvas':{'width':self.width,'height':self.height},'safe_area':self.safe,

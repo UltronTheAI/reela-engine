@@ -80,3 +80,27 @@ def test_default_safe_areas_scale_with_preview_resolution():
     full=LayoutEngine((1080,1920)).safe
     preview=LayoutEngine((720,1280)).safe
     assert all(math.isclose(actual,value*2/3) for actual,value in zip(preview,full))
+
+
+def test_caption_box_wider_than_safe_area_is_reflowed_before_preflight():
+    captions = [
+        {'id':'caption-011','text':'In 2023, his work appeared in multiple newspapers, and he was interviewed.',
+         'style':'serif-vintage','layout':'center','box':[100,280,880,500],
+         'words':[{'text':word,'style':'serif-vintage'} for word in
+                  'In 2023, his work appeared in multiple newspapers, and he was interviewed.'.split()],
+         'start_frame':0,'end_frame':90},
+        {'id':'caption-014','text':"And now, he's preparing for his next chapter.",
+         'style':'serif-classic','layout':'center','box':[100,280,880,500],
+         'words':[{'text':word,'style':'serif-classic'} for word in
+                  "And now, he's preparing for his next chapter.".split()],
+         'start_frame':90,'end_frame':180},
+    ]
+    engine=LayoutEngine((1080,1920),{'top':80,'right':160,'bottom':320,'left':70})
+    solved,report=engine.solve({'id':'safe-caption-test','captions':captions},lambda _:padded_art(),Typography(ROOT))
+    assert not report['remaining_violations']
+    safe_x,_,safe_w,_=report['safe_area']
+    safe_right=safe_x+safe_w
+    for caption,element in zip(solved['captions'],report['elements']):
+        assert caption['box'][2] <= safe_w
+        x,y,w,h=element['visible_rect']
+        assert x>=safe_x and x+w<=safe_right

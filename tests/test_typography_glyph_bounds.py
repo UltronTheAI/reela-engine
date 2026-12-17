@@ -71,6 +71,31 @@ def test_complete_word_reveal_keeps_layout_stable_and_never_clips_glyphs():
     assert after.crop((80, 650, 1000, 1050)).getbbox()
 
 
+def test_narrow_multistyle_caption_fits_after_transform_envelope_recomputes():
+    text = "In 2021, he explored game development using Unreal Engine 4, Blender, C++ and Blueprints."
+    style_for = {
+        "2021,": ("oversized-keyword", True),
+        "game": ("handwritten-blue", True),
+        "development": ("handwritten-blue", True),
+        "Blender,": ("handwritten-marker", True),
+        "C++": ("code-inline", True),
+    }
+    words=[]
+    for token in text.split():
+        style,emphasis=style_for.get(token,("serif-classic",False))
+        words.append({"text":token,"style":style,"emphasis":emphasis,
+                      "size_factor":1.5 if token=="2021," else 1.0,
+                      "start_frame":0,"animation":"word-reveal"})
+    canvas=Image.new("RGBA",(1080,1920),(255,255,255,255))
+    typography=Typography(ROOT)
+    typography.draw_rich(canvas,words,box=(560,80,360,560),frame=30)
+    ink=ImageChops.difference(canvas.convert("RGB"),Image.new("RGB",canvas.size,(255,255,255)))
+    bounds=ink.getbbox()
+    assert bounds
+    assert bounds[0]>=560 and bounds[1]>=80
+    assert bounds[2]<=920 and bounds[3]<=640
+
+
 @pytest.mark.parametrize("animation", ["pop", "rotate-in", "slide-up", "fade-in"])
 def test_animated_text_surface_retains_descenders(animation):
     typography = Typography(ROOT)

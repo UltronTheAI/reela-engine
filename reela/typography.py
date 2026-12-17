@@ -124,29 +124,7 @@ class Typography:
             size=min(190,int(size*min(1.15,max(1.0,float(word.get('size_factor',1.0))))))
         return max(42,int(size*scale))
     def draw_rich(self,im,words,box=(70,500,850,480),layout='center',frame=0,default_start=0,default_end=1):
-        d=ImageDraw.Draw(im); x,y,w,h=map(float,box); scale_factor=1.0
-        # Reserve the maximum configured decoration/rotation envelope inside the
-        # caller's caption region so transformed pixels remain within its bounds.
-        largest=max((self.effective_size(word,self.styles.get(word.get('style','serif-classic'),self.styles['serif-classic'])) for word in words),default=76)
-        rotation_ids=('tilted-text','ransom-note','retro-pop')
-        rotated=[word for word in words if word.get('style') in rotation_ids]
-        angle=max((abs(float(self.styles.get(word.get('style','serif-classic'),{}).get('rotation',0))) for word in rotated),default=0)
-        rotated_run=0.0; longest_rotated_run=0.0; previous_style=None
-        for word in words:
-            sid=word.get('style','serif-classic')
-            if sid in rotation_ids:
-                spec=self.styles.get(sid,self.styles['serif-classic'])
-                font=self.style_font(sid,self.effective_size(word,spec))
-                if sid!=previous_style: longest_rotated_run=max(longest_rotated_run,rotated_run); rotated_run=0.0
-                rotated_run+=d.textlength(word.get('text',''),font=font)+d.textlength(' ',font=font)
-                previous_style=sid
-            else:
-                longest_rotated_run=max(longest_rotated_run,rotated_run); rotated_run=0.0; previous_style=None
-        longest_rotated_run=max(longest_rotated_run,rotated_run)
-        base_margin=math.ceil(largest*.20)
-        margin_x=base_margin+math.ceil(largest*math.sin(math.radians(angle))/2)
-        margin_y=base_margin+math.ceil(longest_rotated_run*math.sin(math.radians(angle))/2)
-        x+=margin_x; y+=margin_y; w=max(1,w-2*margin_x); h=max(1,h-2*margin_y)
+        d=ImageDraw.Draw(im); box_x,box_y,box_w,box_h=map(float,box); scale_factor=1.0
         # Resolve the complete wrap and shared baselines before revealing anything.
         for _ in range(28):
             runs=[]
@@ -154,6 +132,29 @@ class Typography:
                 sid=word.get('style','serif-classic'); spec=self.styles.get(sid,self.styles['serif-classic'])
                 font=self.style_font(sid,self.effective_size(word,spec,scale_factor))
                 runs.append((word['text'],font,spec,word))
+            # Reserve the decoration/rotation envelope at the current fitted font
+            # sizes. Reusing the unscaled hero size here can needlessly consume a
+            # narrow caption's whole height after the font has already shrunk.
+            largest=max((font.size for _,font,_,_ in runs),default=76)
+            rotation_ids=('tilted-text','ransom-note','retro-pop')
+            angle=max((abs(float(spec.get('rotation',0))) for _,_,spec,word in runs
+                       if word.get('style') in rotation_ids),default=0)
+            rotated_run=0.0; longest_rotated_run=0.0; previous_style=None
+            for text,font,spec,word in runs:
+                sid=word.get('style','serif-classic')
+                if sid in rotation_ids:
+                    if sid!=previous_style:
+                        longest_rotated_run=max(longest_rotated_run,rotated_run); rotated_run=0.0
+                    rotated_run+=d.textlength(text,font=font)+d.textlength(' ',font=font)
+                    previous_style=sid
+                else:
+                    longest_rotated_run=max(longest_rotated_run,rotated_run); rotated_run=0.0; previous_style=None
+            longest_rotated_run=max(longest_rotated_run,rotated_run)
+            base_margin=math.ceil(largest*.20)
+            margin_x=base_margin+math.ceil(largest*math.sin(math.radians(angle))/2)
+            margin_y=base_margin+math.ceil(longest_rotated_run*math.sin(math.radians(angle))/2)
+            x=box_x+margin_x; y=box_y+margin_y
+            w=max(1,box_w-2*margin_x); h=max(1,box_h-2*margin_y)
             lines=[]; line=[]; line_width=0.0
             for text,font,spec,word in runs:
                 advance=d.textlength(text,font=font)+d.textlength(' ',font=font)+float(spec.get('word_spacing',0))

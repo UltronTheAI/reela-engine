@@ -217,7 +217,7 @@ class Renderer:
                 finally:
                     _remove_if_present(report_temp)
             if layout_report['remaining_violations'] and not self.config.debug_layout:
-                summary='; '.join(f"{v.get('scene_id', '?')}: {v.get('reason', 'layout violation')}" for v in layout_report['remaining_violations'][:8])
+                summary='; '.join(f"{v.get('scene_id', '?')}/{v.get('element',v.get('a','?'))}: {v.get('reason', 'layout violation')}" for v in layout_report['remaining_violations'][:8])
                 raise ValueError(f'composition preflight found unresolved layout violations: {summary}')
             with err_file.open('w+b') as err:
                 proc=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.DEVNULL,stderr=err,bufsize=0)
