@@ -73,6 +73,27 @@ def test_caption_exit_is_applied_to_actual_compositor_pixels():
     assert ImageChops_difference(early.convert('RGB'), late.convert('RGB')).getbbox() is not None
 
 
+def test_legacy_long_caption_reflows_before_layout_collision_checks():
+    from reela.layout import LayoutEngine
+
+    text = "He learned programming and built useful tools with Python Java databases and web development."
+    tokens = text.split()
+    words = [{"text": token, "style": "serif-classic", "start_frame": i*3,
+              "end_frame": i*3+2} for i, token in enumerate(tokens)]
+    actor = Image.new("RGBA", (260, 500), (40, 70, 100, 255))
+    scene = {"id": "legacy-long-caption", "start_frame": 0, "end_frame": 90,
+             "captions": [{"id": "legacy-caption", "text": text, "style": "serif-classic",
+                           "box": [560, 80, 360, 560], "start_frame": 0,
+                           "end_frame": 90, "words": words}],
+             "characters": [{"id": "actor", "asset": "fixture.png", "x": 540,
+                             "y": 1300, "height": 700, "start_frame": 0,
+                             "end_frame": 90}], "stickers": [], "memes": []}
+    solved, report = LayoutEngine((1080, 1920)).solve(scene, lambda *_: actor, Typography(ROOT))
+    assert len(solved["captions"]) > 1
+    assert all(caption["box"][2] >= 760 for caption in solved["captions"])
+    assert not report["remaining_violations"]
+
+
 def ImageChops_difference(a, b):
     from PIL import ImageChops
     return ImageChops.difference(a, b)

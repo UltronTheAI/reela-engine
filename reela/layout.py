@@ -4,10 +4,12 @@ from __future__ import annotations
 from copy import deepcopy
 from dataclasses import asdict, dataclass
 import math
+import re
 from typing import Any
 
 from PIL import Image
 from PIL import ImageDraw
+from .blueprint import _caption_groups, _font_limits
 
 
 PRIORITIES = {
@@ -140,6 +142,56 @@ class LayoutEngine:
         text_y=y+(h-text_height)/2
         return (text_x,text_y,max_width,text_height)
 
+    def _segment_legacy_captions(self, scene):
+        """Reflow oversized legacy captions using their absolute word timestamps.
+
+        New plans already serialize phrase captions. This compatibility pass is
+        needed for older manually saved blueprints whose single caption can no
+        longer fit at the readable minimum font size.
+        """
+        expanded=[]
+        for caption in scene.get('captions',[]):
+            words=caption.get('words',[])
+            tokens=list(re.finditer(r'\S+',caption.get('text','')))
+            if len(tokens)<=7 or len(tokens)!=len(words):
+                expanded.append(caption); continue
+            groups=_caption_groups(caption.get('text',''),words)
+            if len(groups)<=1:
+                expanded.append(caption); continue
+            source_start=int(caption.get('start_frame',scene.get('start_frame',0)))
+            source_end=int(caption.get('end_frame',scene.get('end_frame',source_start+1)))
+            starts=[source_start]
+            for first,last in groups[1:]:
+                candidate=int(words[first].get('start_frame',source_start))
+                if candidate<=starts[-1]:
+                    candidate=source_start+round((source_end-source_start)*first/len(words))
+                starts.append(min(source_end-1,max(starts[-1]+1,candidate)))
+            for group_index,(first,last) in enumerate(groups):
+                item=deepcopy(caption)
+                item['id']=f"{caption.get('id','caption')}-phrase-{group_index+1:02d}"
+                item['text']=caption['text'][tokens[first].start():tokens[last-1].end()]
+                item['words']=deepcopy(words[first:last])
+                for word in item['words']:
+                    minimum,preferred=_font_limits(word.get('style',item.get('style','serif-classic')),
+                                                   word.get('text',''),bool(word.get('emphasis')))
+                    word['minimum_font_size']=minimum
+                    word['resolved_font_size']=preferred
+                item['start_frame']=starts[group_index]
+                item['end_frame']=starts[group_index+1] if group_index+1<len(starts) else source_end
+                item['end_frame']=max(item['start_frame']+1,item['end_frame'])
+                item.update({'speech_start_frame':min((w.get('start_frame',item['start_frame']) for w in item['words']),default=item['start_frame']),
+                             'speech_end_frame':max((w.get('end_frame',item['end_frame']) for w in item['words']),default=item['end_frame']),
+                             'caption_start_frame':item['start_frame'],'caption_end_frame':item['end_frame'],
+                             'semantic_word_groups':[[w.get('text','') for w in item['words']]],
+                             'minimum_font_size':max((w.get('minimum_font_size',80) for w in item['words']),default=80),
+                             'resolved_font_size':max((w.get('resolved_font_size',96) for w in item['words']),default=96)})
+                # Avoid retaining an obsolete side-column region from the old plan.
+                if float(item.get('box',[0,0,850,0])[2])<760:
+                    item['box']=[70,150,850,760]
+                    item['composition']='stacked-caption-fallback'
+                expanded.append(item)
+        scene['captions']=expanded
+
     def _rect_for(self, obj, kind, asset=None, typography=None):
         if kind == 'caption':
             return self._caption_rect(obj,typography), None, None
@@ -188,6 +240,9 @@ class LayoutEngine:
             centers = [(.25,.62),(.75,.62),(.5,.72),(.22,.34),(.78,.34),(.5,.26),(.5,.82)]
             candidates = [(self.safe[0]+u*self.safe[2]-w/2,
                            self.safe[1]+v*self.safe[3]-h/2,w,h) for u,v in centers]
+            if kind=='character':
+                candidates.append((self.safe[0]+(self.safe[2]-w)/2,
+                                   self.safe[1]+self.safe[3]-h,w,h))
         return candidates
 
     def _conflicts(self, candidate, element, others):
@@ -201,6 +256,7 @@ class LayoutEngine:
         if typography is None:
             raise ValueError('typography instance is required for measured caption layout')
         resolved = deepcopy(scene)
+        self._segment_legacy_captions(resolved)
         sets = [('captions','caption'),('characters','character'),('stickers','sticker'),('memes','meme')]
         element_refs=[]
         for key, kind in sets:
@@ -216,8 +272,13 @@ class LayoutEngine:
                     # columns that cannot carry narration at the readable minimum.
                     # Switch those to a deterministic stacked region before layout.
                     if float(box[2]) < min(760.0, safe_width*.88):
-                        box=[safe_left, max(safe_top, min(180.0, safe_top+safe_height*.12)), safe_width, 600.0]
+                        box=[safe_left, max(safe_top, min(150.0, safe_top+safe_height*.1)), safe_width, 760.0]
                         obj['composition']='stacked-caption-fallback'
+                    elif float(box[3]) < 760.0:
+                        # Keep legacy 500px caption boxes from becoming too short
+                        # after minimum font enforcement, especially in previews.
+                        box[1]=max(safe_top,min(float(box[1]),150.0))
+                        box[3]=760.0
                     box_x=max(safe_left,min(float(box[0]),safe_right-1))
                     box_right=min(safe_right,float(box[0])+float(box[2]))
                     box[0]=round(box_x)
@@ -245,14 +306,14 @@ class LayoutEngine:
             if chosen is None and key in ('stickers','memes'):
                 # Scale decorative art gradually; remove only when every bounded
                 # region is occupied by higher-priority content.
-                for factor in (.9,.8,.7,.6):
+                for factor in (.9,.8,.7,.6,.55,.5,.45):
                     smaller=(original[0]+original[2]*(1-factor)/2,original[1]+original[3]*(1-factor)/2,original[2]*factor,original[3]*factor)
                     for candidate in ([smaller]+self._candidate_rects(element,obj,'sticker',smaller))[:self.max_iterations]:
                         if _inside(candidate,self.safe) and not self._conflicts(candidate,element,placed):
                             chosen=candidate; obj['width']=float(obj.get('width',original[2]))*factor; break
                     if chosen: break
             if chosen is None and key=='characters':
-                for factor in (.9,.8,.7,.6):
+                for factor in (.9,.8,.7,.6,.55,.5,.45):
                     smaller=(original[0]+original[2]*(1-factor)/2,original[1]+original[3]*(1-factor)/2,original[2]*factor,original[3]*factor)
                     options=([smaller]+self._candidate_rects(element,obj,'character',smaller))[:self.max_iterations]
                     for candidate in options:
@@ -274,7 +335,9 @@ class LayoutEngine:
                     if key=='captions':
                         old_box=obj.get('box',[80,500,820,420])
                         dx,dy=chosen[0]-original[0],chosen[1]-original[1]
-                        obj['box']=[round(old_box[0]+dx),round(old_box[1]+dy),old_box[2],old_box[3]]
+                        box_x=round(old_box[0]+dx); box_y=round(old_box[1]+dy)
+                        box_y=max(round(self.safe[1]),min(box_y,round(self.safe[1]+self.safe[3]-old_box[3])))
+                        obj['box']=[box_x,box_y,old_box[2],old_box[3]]
                     else:
                         w,h=chosen[2],chosen[3]
                         anchor=obj.get('anchor','center')

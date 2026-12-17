@@ -18,25 +18,23 @@ def tokens(text: str, style_id: str):
 @pytest.mark.parametrize("size", [(1080, 1920), (720, 1280)])
 @pytest.mark.parametrize("style_id", STYLE_IDS)
 def test_registered_style_renders_without_clipping_or_blank_pixels(size, style_id):
+    from reela.blueprint import _caption_groups
     typography = Typography(ROOT)
-    image = Image.new("RGBA", size, (248, 246, 239, 255))
     width, height = size
-    box = (int(width * .07), int(height * .34), int(width * .78), int(height * .30))
-    result = typography.draw_rich(
-        image,
-        [dict(word, animation="rotate-in", animation_duration_frames=12)
-         for word in tokens(SAMPLE, style_id)],
-        box=box,
-        frame=12,
-    )
-    changed = ImageChops.difference(result.convert("RGB"), Image.new("RGB", size, (248, 246, 239)))
-    bbox = changed.getbbox()
-    assert bbox, style_id
-    left, top, right, bottom = bbox
-    assert left > box[0] - 8, (style_id, bbox, box)
-    assert top > box[1] - 8, (style_id, bbox, box)
-    assert right < box[0] + box[2] + 8, (style_id, bbox, box)
-    assert bottom < box[1] + box[3] + 8, (style_id, bbox, box)
+    words=[dict(word, animation="rotate-in", animation_duration_frames=12) for word in tokens(SAMPLE, style_id)]
+    groups=_caption_groups(SAMPLE,words)
+    box=(int(width*.07),int(height*.08),int(width*.78),int(height*.40))
+    for first,last in groups:
+        image=Image.new("RGBA",size,(248,246,239,255))
+        result=typography.draw_rich(image,words[first:last],box=box,frame=12)
+        changed=ImageChops.difference(result.convert("RGB"),Image.new("RGB",size,(248,246,239)))
+        bbox=changed.getbbox()
+        assert bbox, style_id
+        left,top,right,bottom=bbox
+        assert left>box[0]-8,(style_id,bbox,box)
+        assert top>box[1]-8,(style_id,bbox,box)
+        assert right<box[0]+box[2]+8,(style_id,bbox,box)
+        assert bottom<box[1]+box[3]+8,(style_id,bbox,box)
 
 
 def test_baseline_anchor_accounts_for_negative_and_descending_glyph_bounds():

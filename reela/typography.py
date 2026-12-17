@@ -90,7 +90,7 @@ class Typography:
     def font(self,size,style='normal'):
         preferred={'normal':['LibreBaskerville','Baskerville','Georgia','Times'],'highlight':['Caveat','Patrick','Kalam','Permanent','Comic'],'mono':['JetBrains','Consolas','Courier'],'play':['Fredoka','ArialRounded','Comic'],'sans':['Inter','Segoe']}.get(style,['Segoe','Arial'])
         p=next((p for p in self.fonts if any(k.lower() in p.name.lower() for k in preferred)),None)
-        system_names={'serif':['times.ttf','georgiai.ttf','cambria.ttf'],'mono':['consola.ttf','cour.ttf'],'hand':['comic.ttf','segoepr.ttf'],'play':['segoeuib.ttf','arial.ttf'],'sans':['segoeui.ttf','arial.ttf']}.get(style,['segoeui.ttf','arial.ttf'])
+        system_names={'serif':['times.ttf','georgiai.ttf','cambria.ttf'],'mono':['consola.ttf','cour.ttf'],'hand':['segoepr.ttf','comic.ttf'],'play':['segoeuib.ttf','arial.ttf'],'sans':['segoeui.ttf','arial.ttf']}.get(style,['segoeui.ttf','arial.ttf'])
         system=next((Path('C:/Windows/Fonts')/n for n in system_names if (Path('C:/Windows/Fonts')/n).exists()),None)
         key=(str(p or system),int(size))
         if key not in self.cache:
@@ -133,10 +133,22 @@ class Typography:
         elif family=='play': family='sans'
         elif family not in ('serif','sans','mono'): family='serif'
         return self.font(size,family)
+    def _compact_font(self,size):
+        """Use a locally installed condensed face only when a semantic phrase
+        cannot fit without breaking or reducing its role minimum.
+        """
+        candidates=[Path('C:/Windows/Fonts/ARIALN.TTF'),Path('/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed.ttf')]
+        path=next((item for item in candidates if item.exists()),None)
+        if path is None:return None
+        key=(str(path),int(size))
+        if key not in self.cache:
+            try:self.cache[key]=ImageFont.truetype(str(path),int(size))
+            except OSError:return None
+        return self.cache[key]
     def effective_size(self,word,spec,scale=1.0,output_scale=1.0):
         sid=word.get('style','serif-classic').lower(); text=word.get('text','')
         emphasis=bool(word.get('emphasis',False))
-        if any(char.isdigit() for char in text): minimum,preferred=140,180
+        if sum(char.isdigit() for char in text)>=3: minimum,preferred=140,180
         elif sid in ('terminal-green','terminal-dark','code-inline','monospace'): minimum,preferred=85,100
         elif sid.startswith('handwritten') and emphasis: minimum,preferred=110,138
         elif emphasis: minimum,preferred=110,128
@@ -145,7 +157,8 @@ class Typography:
         requested=round(int(word.get('resolved_font_size',spec.get('font_size',preferred)))*output_scale)
         size=max(minimum,requested)
         if emphasis:
-            size=min(round(210*output_scale),int(size*min(1.15,max(1.0,float(word.get('size_factor',1.0))))))
+            factor=1.0 if len(text.rstrip('.,!?;:'))>=11 else min(1.15,max(1.0,float(word.get('size_factor',1.0))))
+            size=min(round(210*output_scale),int(size*factor))
         # Layout fitting may reduce toward the requested size, but never below
         # the role minimum for this output resolution.
         return max(minimum,int(size*scale))
@@ -193,6 +206,21 @@ class Typography:
             margin_y=base_margin
             x=box_x+margin_x; y=box_y+margin_y
             w=max(1,box_w-2*margin_x); h=max(1,box_h-2*margin_y)
+            # A protected multiword expression (for example, "Web Development")
+            # must remain together. When its natural font is too wide, use a
+            # condensed local font at the same point size before considering error.
+            compact_ids=set()
+            for unit in _run_groups(runs):
+                unit_width=sum(d.textlength(text,font=font)+d.textlength(' ',font=font)+float(spec.get('word_spacing',0))
+                               for text,font,spec,_ in unit)
+                if len(unit)>1 and unit_width>w:
+                    compact_ids.update(id(word) for _,_,_,word in unit)
+            if compact_ids:
+                compacted=[]
+                for text,font,spec,word in runs:
+                    replacement=self._compact_font(font.size) if id(word) in compact_ids else None
+                    compacted.append((text,replacement or font,spec,word))
+                runs=compacted
             lines=[]; line=[]; line_width=0.0
             for unit in _run_groups(runs):
                 unit_width=sum(d.textlength(text,font=font)+d.textlength(' ',font=font)+float(spec.get('word_spacing',0))

@@ -28,30 +28,48 @@ def _phrase_ranges(tokens):
             spans.append((i,i+1)); i+=1
     return spans
 
-def _caption_groups(text,word_items,min_words=3,max_words=7,target_words=5):
-    """Split a sentence into readable phrase groups without breaking named spans."""
+def _caption_groups(text,word_items,min_words=3,max_words=5,target_words=4):
+    """Split text into balanced caption phrases without breaking named/style spans."""
     tokens=[match.group() for match in re.finditer(r'\S+',text)]
     if len(tokens)<=max_words: return [(0,len(tokens))]
-    units=_phrase_ranges(tokens); groups=[]; current=[]; count=0
-    for unit in units:
-        amount=unit[1]-unit[0]
-        unit_first=_norm_token(tokens[unit[0]])
-        punctuation=bool(re.search(r'[,;:]$',tokens[unit[1]-1]))
-        if current and count>=min_words and ((unit_first in _LEADING_CONNECTORS and count>=target_words-1) or count+amount>max_words or
-              (count>=target_words and punctuation)):
-            groups.append((current[0][0],current[-1][1])); current=[]; count=0
-        current.append(unit); count+=amount
-        if count>=target_words and punctuation:
-            groups.append((current[0][0],current[-1][1])); current=[]; count=0
-    if current: groups.append((current[0][0],current[-1][1]))
-    # Merge a short tail when that remains a readable group and retains all words.
-    if len(groups)>1 and groups[-1][1]-groups[-1][0]<min_words and groups[-2][1]-groups[-2][0]+groups[-1][1]-groups[-1][0]<=max_words:
-        groups[-2:]=[(groups[-2][0],groups[-1][1])]
-    return groups
+    units=[]; index=0
+    locked=sorted((tuple(_norm_token(part) for part in phrase.split()) for phrase in _LOCKED_PHRASES),key=len,reverse=True)
+    normalized=[_norm_token(token) for token in tokens]
+    while index<len(tokens):
+        named=next((phrase for phrase in locked if tuple(normalized[index:index+len(phrase)])==phrase),None)
+        if named:
+            size=len(named)
+        elif index<len(word_items) and word_items[index].get('emphasis'):
+            style=word_items[index].get('style'); end=index+1
+            while end<len(tokens) and end<len(word_items) and end-index<3 and word_items[end].get('emphasis') and word_items[end].get('style')==style:
+                end+=1
+            size=end-index
+        else:
+            size=1
+        units.append((index,index+size)); index+=size
+
+    # Dynamic partitioning avoids awkward one-word tails and balances phrases
+    # around the preferred 5-word beat while preserving all atomic spans.
+    best={len(units):(0.0,[])}
+    for start in range(len(units)-1,-1,-1):
+        chosen=None; count=0
+        for end in range(start+1,len(units)+1):
+            count+=units[end-1][1]-units[end-1][0]
+            if count>max_words and end>start+1: break
+            if end not in best: continue
+            cost=(count-target_words)**2 + (8 if count<min_words and len(units)>1 else 0) + max(0,count-6)*4
+            last_token=tokens[units[end-1][1]-1]
+            if re.search(r'[,;:]$',last_token): cost-=1.25
+            total=cost+best[end][0]
+            if chosen is None or total<chosen[0]: chosen=(total,[end]+best[end][1])
+        if chosen is not None: best[start]=chosen
+    boundaries=[0]+[units[pos-1][1] for pos in best[0][1]]
+    return list(zip(boundaries,boundaries[1:]))
 
 def _font_limits(style,text,emphasis,output_scale=1.0):
     lower=style.lower()
-    if any(char.isdigit() for char in text):
+    digit_count=sum(char.isdigit() for char in text)
+    if digit_count>=3:
         minimum,preferred=140,180
     elif lower in ('terminal-green','terminal-dark','code-inline','monospace'):
         minimum,preferred=85,100
@@ -61,6 +79,8 @@ def _font_limits(style,text,emphasis,output_scale=1.0):
         minimum,preferred=110,128
     else:
         minimum,preferred=80,96
+    if emphasis and len(text.rstrip('.,!?;:'))>=11 and minimum==110:
+        preferred=110
     return round(minimum*output_scale),round(preferred*output_scale)
 def _words(text,start,end,style,keywords,fps,word_times=None):
     toks=text.split(); dur=max(.01,end-start); chosen=[style]*len(toks)
@@ -126,7 +146,7 @@ def build_blueprint(doc,store,seed,duration,config,ending_padding=0.0,aligned_wo
         layout_names=['headline-character-center','character-left-text-right','character-right-text-left','year-hero','technical-illustration','meme-reaction','keyword-hero','achievement','editorial','final-portrait']; layout=layout_names[i%len(layout_names)]
         # Prefer a full-width stacked caption region. Narrow side columns force
         # the typography fitter to shrink otherwise readable narration.
-        char_x,caption_box=(540,[70,180,850,600])
+        char_x,caption_box=(540,[70,150,850,760])
         char_height=1080 if layout not in ('final-portrait',) else 980; char_y=1320
         character={'id':f'character-{i+1:03d}','asset':Path(char_path).relative_to(store.root).as_posix(),'x':char_x,'y':char_y,'height':char_height,'anchor':'center','start_frame':sf,'end_frame':scene_ef,'z_index':10,'animation':{'type':('slide-up' if i%3 else 'fade-in'),'duration_frames':max(7,round(.45*fps)),'intensity':.45},'idle_animation':'breathing'}
         word_items=_words(c.text,start,end,style,kw,fps,(aligned_words or {}).get(i))
@@ -141,14 +161,17 @@ def build_blueprint(doc,store,seed,duration,config,ending_padding=0.0,aligned_wo
         # Keep resolved sizes in canonical 1080p design pixels. Typography applies
         # proportional scaling at draw time for preview and alternate resolutions.
         output_scale=1.0
+        phrase_starts=[sf]
+        for first,_ in caption_groups[1:]:
+            speech_frame=int(word_items[first]['start_frame'])
+            phrase_starts.append(min(scene_ef-1,max(phrase_starts[-1]+1,speech_frame)))
         for group_index,(first,last) in enumerate(caption_groups):
             phrase_words=word_items[first:last]
             phrase_text=c.text[tokens[first].start():tokens[last-1].end()]
             speech_start=min((w['start_frame'] for w in phrase_words),default=sf)
             speech_end=max((w['end_frame'] for w in phrase_words),default=ef)
-            caption_start=sf if group_index==0 else max(sf,speech_start)
-            caption_end=(max(caption_start+1,min(scene_ef,caption_groups[group_index+1] and word_items[caption_groups[group_index+1][0]]['start_frame']))
-                         if group_index+1<len(caption_groups) else scene_ef)
+            caption_start=phrase_starts[group_index]
+            caption_end=phrase_starts[group_index+1] if group_index+1<len(caption_groups) else scene_ef
             caption_end=max(caption_start+1,caption_end)
             entrance=min(max(1,round(.25*fps)),max(1,caption_end-caption_start))
             reveal_complete=max((min(w['start_frame']+entrance,w['end_frame']) for w in phrase_words),default=caption_start)
