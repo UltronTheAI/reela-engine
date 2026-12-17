@@ -115,7 +115,8 @@ def test_blueprint_uses_absolute_word_times_and_scene_boundaries_without_drift()
     assert first["end_frame"] == second["start_frame"]
     assert first["captions"][0]["words"][0]["start_frame"] == round(.07 * 30)
     assert second["captions"][0]["words"][0]["start_frame"] == round(1.13 * 30)
-    assert first["captions"][0]["end_frame"] == round(.48 * 30)
+    assert first["captions"][0]["end_frame"] == first["end_frame"]
+    assert first["captions"][0]["end_frame"] > round(.48 * 30)
     assert bp["video"]["total_frames"] == 102
     assert first['end_frame'] == second['start_frame']
 

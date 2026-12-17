@@ -134,7 +134,11 @@ class LayoutEngine:
         max_width=max((lw for _,lw in lines),default=0)
         text_height=sum(max(f.size for _,f,_ in row)*1.25 for row,_ in lines)
         text_x=x+(w-max_width)/2 if caption.get('layout','center')=='center' else x
-        return (text_x,y,max_width,text_height)
+        # Typography.draw_rich centers the complete, premeasured block vertically
+        # inside its allocated box. Report that same visible origin to collision
+        # resolution; using the box's top edge underestimates lower line bounds.
+        text_y=y+(h-text_height)/2
+        return (text_x,text_y,max_width,text_height)
 
     def _rect_for(self, obj, kind, asset=None, typography=None):
         if kind == 'caption':
@@ -208,6 +212,12 @@ class LayoutEngine:
                     box=list(obj.get('box',[80,500,820,420]))
                     safe_left,safe_top,safe_width,safe_height=self.safe
                     safe_right=safe_left+safe_width
+                    # Legacy blueprints may contain narrow side-by-side text
+                    # columns that cannot carry narration at the readable minimum.
+                    # Switch those to a deterministic stacked region before layout.
+                    if float(box[2]) < min(760.0, safe_width*.88):
+                        box=[safe_left, max(safe_top, min(180.0, safe_top+safe_height*.12)), safe_width, 600.0]
+                        obj['composition']='stacked-caption-fallback'
                     box_x=max(safe_left,min(float(box[0]),safe_right-1))
                     box_right=min(safe_right,float(box[0])+float(box[2]))
                     box[0]=round(box_x)

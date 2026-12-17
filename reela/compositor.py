@@ -80,7 +80,12 @@ class Compositor:
                 # Keep the complete measured word list so visible words retain their
                 # positions while later words reveal.
                 words=caption.get('words',[])
-                typography.draw_rich(canvas,words,box=box,layout=caption.get('layout','center'),frame=frame,default_start=caption.get('start_frame',0),default_end=caption.get('end_frame',frame+1))
+                opacity=1.0
+                exit_start=caption.get('exit_start_frame')
+                exit_duration=int(caption.get('exit_duration_frames',0))
+                if exit_start is not None and exit_duration and frame>=int(exit_start):
+                    opacity=max(0.0,min(1.0,(int(caption['end_frame'])-frame)/exit_duration))
+                typography.draw_rich(canvas,words,box=box,layout=caption.get('layout','center'),frame=frame,default_start=caption.get('start_frame',0),default_end=caption.get('end_frame',frame+1),global_opacity=opacity)
         if debug_layout:
             self._draw_layout_debug(canvas,self.layout_reports[scene['id']],scale)
         return canvas

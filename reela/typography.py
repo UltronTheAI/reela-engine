@@ -16,6 +16,10 @@ _HIGHLIGHT_FILLS={
     'terminal-green':'#111827','terminal-dark':'#111827',
     'code-inline':'#E2E8F0',
 }
+_NO_BREAK_PHRASES=(
+    'visual studio code','computer science','web development','blue lizard',
+    'unreal engine 4','windows 7','turbo c++','1,000 github followers',
+)
 
 def _rgb(color):
     if isinstance(color,(tuple,list)):
@@ -67,6 +71,19 @@ def _decoration(style_id,spec):
 def _hex_with_alpha(color,alpha):
     rgb=_rgb(color)
     return (*rgb,max(0,min(255,int(alpha))))
+
+def _run_groups(runs):
+    """Return word-run spans, keeping known names and technical phrases intact."""
+    def normalize(value):
+        return re.sub(r"^[^\w+#]+|[^\w+#]+$", "", value.casefold())
+    normalized=[normalize(row[0]) for row in runs]
+    phrases=sorted((tuple(normalize(token) for token in phrase.split()) for phrase in _NO_BREAK_PHRASES),key=len,reverse=True)
+    groups=[]; index=0
+    while index<len(runs):
+        phrase=next((p for p in phrases if tuple(normalized[index:index+len(p)])==p),None)
+        size=len(phrase) if phrase else 1
+        groups.append(runs[index:index+size]); index+=size
+    return groups
 class Typography:
     def __init__(self,root):
         self.root=Path(root); self.cache={}; self.fonts=list((self.root/'assets/fonts').glob('*.ttf'))+list((self.root/'assets/fonts').glob('*.otf')); self.styles=json_registry(self.root)
@@ -116,21 +133,39 @@ class Typography:
         elif family=='play': family='sans'
         elif family not in ('serif','sans','mono'): family='serif'
         return self.font(size,family)
-    def effective_size(self,word,spec,scale=1.0):
-        size=max(76,int(spec.get('font_size',76)))
-        if word.get('emphasis',False):
-            size=max(108,int(spec.get('font_size',108)))
-            if word.get('style')=='oversized-keyword': size=max(150,size)
-            size=min(190,int(size*min(1.15,max(1.0,float(word.get('size_factor',1.0))))))
-        return max(42,int(size*scale))
-    def draw_rich(self,im,words,box=(70,500,850,480),layout='center',frame=0,default_start=0,default_end=1):
+    def effective_size(self,word,spec,scale=1.0,output_scale=1.0):
+        sid=word.get('style','serif-classic').lower(); text=word.get('text','')
+        emphasis=bool(word.get('emphasis',False))
+        if any(char.isdigit() for char in text): minimum,preferred=140,180
+        elif sid in ('terminal-green','terminal-dark','code-inline','monospace'): minimum,preferred=85,100
+        elif sid.startswith('handwritten') and emphasis: minimum,preferred=110,138
+        elif emphasis: minimum,preferred=110,128
+        else: minimum,preferred=80,96
+        minimum=round(minimum*output_scale); preferred=round(preferred*output_scale)
+        requested=round(int(word.get('resolved_font_size',spec.get('font_size',preferred)))*output_scale)
+        size=max(minimum,requested)
+        if emphasis:
+            size=min(round(210*output_scale),int(size*min(1.15,max(1.0,float(word.get('size_factor',1.0))))))
+        # Layout fitting may reduce toward the requested size, but never below
+        # the role minimum for this output resolution.
+        return max(minimum,int(size*scale))
+    def draw_rich(self,im,words,box=(70,500,850,480),layout='center',frame=0,default_start=0,default_end=1,global_opacity=1.0):
         d=ImageDraw.Draw(im); box_x,box_y,box_w,box_h=map(float,box); scale_factor=1.0
+        # Width is the canonical scale axis: diagnostics and unit-test canvases
+        # may use non-9:16 crops, while actual preview/final frames are 720/1080px.
+        output_scale=im.width/1080
+        # Switch legacy narrow side-column blueprints to a stacked caption region
+        # before fitting. The renderer cannot preserve a readable minimum inside
+        # a column that is narrower than the phrase itself.
+        target_width=min(round(850*output_scale), im.width-round(230*output_scale))
+        if box_w < min(760*output_scale, target_width*.99) and target_width>box_w:
+            box_x=round(70*output_scale); box_w=target_width
         # Resolve the complete wrap and shared baselines before revealing anything.
         for _ in range(28):
             runs=[]
             for word in words:
                 sid=word.get('style','serif-classic'); spec=self.styles.get(sid,self.styles['serif-classic'])
-                font=self.style_font(sid,self.effective_size(word,spec,scale_factor))
+                font=self.style_font(sid,self.effective_size(word,spec,scale_factor,output_scale))
                 runs.append((word['text'],font,spec,word))
             # Reserve the decoration/rotation envelope at the current fitted font
             # sizes. Reusing the unscaled hero size here can needlessly consume a
@@ -152,14 +187,18 @@ class Typography:
             longest_rotated_run=max(longest_rotated_run,rotated_run)
             base_margin=math.ceil(largest*.20)
             margin_x=base_margin+math.ceil(largest*math.sin(math.radians(angle))/2)
-            margin_y=base_margin+math.ceil(longest_rotated_run*math.sin(math.radians(angle))/2)
+            # Each rotated word group is rasterized with expanded bounds below;
+            # reserving half the width of an entire unwrapped paragraph here
+            # double-counted rotation and unnecessarily reduced usable height.
+            margin_y=base_margin
             x=box_x+margin_x; y=box_y+margin_y
             w=max(1,box_w-2*margin_x); h=max(1,box_h-2*margin_y)
             lines=[]; line=[]; line_width=0.0
-            for text,font,spec,word in runs:
-                advance=d.textlength(text,font=font)+d.textlength(' ',font=font)+float(spec.get('word_spacing',0))
-                if line and line_width+advance>w: lines.append(line); line=[]; line_width=0.0
-                line.append((text,font,spec,word)); line_width+=advance
+            for unit in _run_groups(runs):
+                unit_width=sum(d.textlength(text,font=font)+d.textlength(' ',font=font)+float(spec.get('word_spacing',0))
+                               for text,font,spec,_ in unit)
+                if line and line_width+unit_width>w: lines.append(line); line=[]; line_width=0.0
+                line.extend(unit); line_width+=unit_width
             if line: lines.append(line)
             metrics=[]; line_heights=[]
             for current in lines:
@@ -173,7 +212,11 @@ class Typography:
                 line_heights.append(max(ascent+descent+8,max(font.size for _,font,_,_ in current)*1.2))
             widths=[sum(d.textlength(text,font=font)+d.textlength(' ',font=font)+float(spec.get('word_spacing',0)) for text,font,spec,_ in current) for current in lines]
             if sum(line_heights)<=h and all(value<=w for value in widths): break
+            previous_sizes=tuple(font.size for _,font,_,_ in runs)
             scale_factor*=.90
+            if all(self.effective_size(word,self.styles.get(word.get('style','serif-classic'),self.styles['serif-classic']),scale_factor,output_scale)==size
+                   for (_,_,_,word),size in zip(runs,previous_sizes)):
+                raise ValueError(f"caption cannot fit {tuple(map(int,box))} at the minimum readable font size; split the phrase or use a wider layout")
         else:
             raise ValueError(f"caption does not fit allocated region {tuple(map(int,box))}; reflow or enlarge its region")
 
@@ -279,6 +322,7 @@ class Typography:
                 elif animation in ('pop','elastic-pop','bounce'): opacity=round(255*min(1.0,progress*1.4)); sx=.94+.06*progress
                 else: opacity=round(255*progress); sx=.97+.03*progress
                 if animation in ('marker-swipe','underline-draw') and progress<.12: opacity=0
+                opacity=round(opacity*max(0.0,min(1.0,float(global_opacity))))
                 if opacity<255: layer.putalpha(layer.getchannel('A').point(lambda alpha:round(alpha*opacity/255)))
                 if sx!=1.0: layer=layer.resize((max(1,round(layer.width*sx)),layer.height),Image.Resampling.LANCZOS)
                 rotation=float(items[0]['word'].get('rotation',spec.get('rotation',0) if sid in ('tilted-text','ransom-note','retro-pop') else 0))

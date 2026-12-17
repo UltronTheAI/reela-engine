@@ -71,7 +71,8 @@ def test_complete_word_reveal_keeps_layout_stable_and_never_clips_glyphs():
     assert after.crop((80, 650, 1000, 1050)).getbbox()
 
 
-def test_narrow_multistyle_caption_fits_after_transform_envelope_recomputes():
+def test_long_multistyle_caption_is_split_before_rendering_at_readable_size():
+    from reela.blueprint import _caption_groups
     text = "In 2021, he explored game development using Unreal Engine 4, Blender, C++ and Blueprints."
     style_for = {
         "2021,": ("oversized-keyword", True),
@@ -86,14 +87,18 @@ def test_narrow_multistyle_caption_fits_after_transform_envelope_recomputes():
         words.append({"text":token,"style":style,"emphasis":emphasis,
                       "size_factor":1.5 if token=="2021," else 1.0,
                       "start_frame":0,"animation":"word-reveal"})
-    canvas=Image.new("RGBA",(1080,1920),(255,255,255,255))
     typography=Typography(ROOT)
-    typography.draw_rich(canvas,words,box=(560,80,360,560),frame=30)
-    ink=ImageChops.difference(canvas.convert("RGB"),Image.new("RGB",canvas.size,(255,255,255)))
-    bounds=ink.getbbox()
-    assert bounds
-    assert bounds[0]>=560 and bounds[1]>=80
-    assert bounds[2]<=920 and bounds[3]<=640
+    groups=_caption_groups(text,words)
+    assert len(groups)>1
+    assert any(any([words[a]["text"].rstrip(",") for a in range(pos,pos+3)]==["Unreal","Engine","4"]
+                   for pos in range(start,end-2)) for start,end in groups)
+    for start,end in groups:
+        canvas=Image.new("RGBA",(1080,1920),(255,255,255,255))
+        typography.draw_rich(canvas,words[start:end],box=(70,80,850,700),frame=30)
+        ink=ImageChops.difference(canvas.convert("RGB"),Image.new("RGB",canvas.size,(255,255,255)))
+        bounds=ink.getbbox()
+        assert bounds and bounds[0]>=70 and bounds[1]>=80
+        assert bounds[2]<=920 and bounds[3]<=780
 
 
 @pytest.mark.parametrize("animation", ["pop", "rotate-in", "slide-up", "fade-in"])
