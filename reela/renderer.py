@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import sys
 import tempfile
 import time
 import uuid
@@ -191,12 +192,18 @@ class Renderer:
                         proc.stdin.close()
                     rc=proc.wait(timeout=getattr(self.config,'render_timeout',3600))
                 except subprocess.TimeoutExpired as exc:
-                    _stop_process(proc)
+                    try:
+                        _stop_process(proc)
+                    except Exception as cleanup_error:
+                        exc.add_note(f'Process termination also failed: {cleanup_error}')
                     raise EncoderFailure(f'{encoder} exceeded the render timeout') from exc
-                except BaseException:
+                except BaseException as render_error:
                     # Includes compositor exceptions and Ctrl+C: always reap this child
                     # before leaving the stderr context or touching its files.
-                    _stop_process(proc)
+                    try:
+                        _stop_process(proc)
+                    except Exception as cleanup_error:
+                        render_error.add_note(f'Process termination also failed: {cleanup_error}')
                     raise
                 err.flush(); err.seek(0); stderr=err.read().decode('utf-8',errors='replace').strip()
             # Popen has exited and both parent and child stderr handles are now closed.
@@ -227,15 +234,29 @@ class Renderer:
                 if isinstance(exc, (KeyboardInterrupt, SystemExit)):
                     exc.add_note(message)
                 else:
-                    raise EncoderFailure(f'Render failed: {exc} ({message})') from exc
+                    raise EncoderFailure(f'{exc} ({message})') from exc
             raise
         finally:
             # Idempotent safety net for every exit path, including Popen startup,
             # Python exceptions, timeouts and KeyboardInterrupt.
+            active_error=sys.exc_info()[1]
+            cleanup_errors=[]
             if proc is not None:
-                _stop_process(proc)
+                try:
+                    _stop_process(proc)
+                except Exception as cleanup_error:
+                    cleanup_errors.append(cleanup_error)
             if not published:
-                _remove_if_present(temp)
+                try:
+                    _remove_if_present(temp)
+                except Exception as cleanup_error:
+                    cleanup_errors.append(cleanup_error)
+            if cleanup_errors:
+                details='; '.join(str(error) for error in cleanup_errors)
+                if active_error is not None:
+                    active_error.add_note(f'Render cleanup also failed: {details}')
+                else:
+                    raise cleanup_errors[0]
 
     def render_blueprint(self, blueprint, output, voice_path=None):
         requested=self.config.encoder; encoder,cap=choose_encoder(requested,self.config.root)
@@ -243,7 +264,7 @@ class Renderer:
         try:
             result=self._render_once(blueprint,output,voice_path,encoder)
         except (EncoderFailure,BrokenPipeError,OSError,subprocess.SubprocessError) as first:
-            if encoder!='h264_nvenc' or requested=='nvenc': raise RuntimeError(str(first)) from first
+            if encoder!='h264_nvenc' or requested=='nvenc': raise
             fallback=str(first); result=self._render_once(blueprint,output,voice_path,'libx264')
         result.update({'ffmpeg_version':cap.get('ffmpeg_version'),'driver_version':cap.get('driver_version'),'nvenc_status':cap.get('nvenc',{}),'fallback_reason':fallback}); return result
 

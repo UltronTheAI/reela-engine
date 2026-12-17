@@ -1,5 +1,5 @@
 from __future__ import annotations
-import argparse,json,shutil,sys,time
+import argparse,json,shutil,sys,time,traceback
 from pathlib import Path
 from .config import RenderConfig,choose_seed
 from .schemas import VoiceDocument
@@ -56,7 +56,8 @@ def main(argv=None):
         cfg=RenderConfig.from_root(root,preview=a.preview,encoder=a.encoder,no_music=a.no_music,no_sfx=a.no_sfx,music_volume=a.music_volume,sfx_volume=a.sfx_volume,voice_volume=a.voice_volume,fps=bp['video']['fps']); voice=root/bp['audio']['voice']['file']
         try:
             result=Renderer(cfg,store).render_blueprint(bp,a.output,voice if voice.exists() else None); print_render_diagnostics(result,bp); print(json.dumps(result,indent=2)); return 0
-        except Exception as e: print(f'Render failed: {e}',file=sys.stderr); return 1
+        except Exception:
+            print('Render failed; complete traceback follows:',file=sys.stderr); traceback.print_exc(file=sys.stderr); return 1
     if a.validate: return 0 if not store.validate() else 2
     voice_json=root/'assets/voice/voice.json'; voice=root/'assets/voice/voice.mp3'
     if not voice_json.exists(): print(f'Missing narration schema: {voice_json}',file=sys.stderr); return 2
@@ -83,4 +84,5 @@ def main(argv=None):
     if a.plan_only: return 0
     try:
         result=Renderer(cfg,store).render_blueprint(bp,a.output,voice if voice.exists() else None); print_render_diagnostics(result,bp); print(json.dumps(result,indent=2)); return 0
-    except Exception as e: print(f'Render failed: {e}',file=sys.stderr); return 1
+    except Exception:
+        print('Render failed; complete traceback follows:',file=sys.stderr); traceback.print_exc(file=sys.stderr); return 1

@@ -177,3 +177,35 @@ def test_transient_windows_lock_retries_with_bounded_backoff(monkeypatch):
     monkeypatch.setattr('reela.renderer.time.sleep', lambda delay: None)
     assert _retry_file_operation(operation, attempts=4) == 'done'
     assert len(attempts) == 3
+
+
+def test_cleanup_errors_do_not_mask_original_rendering_exception(monkeypatch, tmp_path):
+    renderer, bp, _, _ = setup_renderer(monkeypatch, tmp_path)
+    import reela.renderer as renderer_module
+    monkeypatch.setattr(renderer, '_scene_frame', lambda *args: (_ for _ in ()).throw(ValueError('original compositor error')))
+    monkeypatch.setattr(renderer_module, '_stop_process', lambda *_: (_ for _ in ()).throw(OSError('stop cleanup error')))
+    monkeypatch.setattr(renderer_module, '_remove_if_present', lambda *_: (_ for _ in ()).throw(OSError('file cleanup error')))
+    with pytest.raises(Exception, match='original compositor error') as caught:
+        renderer._render_once(bp, tmp_path/'cleanup.mp4', None, 'libx264')
+    assert isinstance(caught.value.__cause__, ValueError)
+    assert any('cleanup also failed' in note.lower() for note in getattr(caught.value,'__notes__',[]))
+
+
+def test_render_only_cli_prints_chained_python_traceback(monkeypatch, capsys):
+    import reela.cli as cli
+
+    def fail_render(*args, **kwargs):
+        try:
+            raise ValueError('underlying compositor failure')
+        except ValueError as cause:
+            raise RuntimeError('render wrapper failure') from cause
+
+    monkeypatch.setattr(cli.Renderer, 'render_blueprint', fail_render)
+    code=cli.main(['--render-only','--encoder','cpu'])
+    captured=capsys.readouterr()
+    assert code == 1
+    assert 'Traceback (most recent call last)' in captured.err
+    assert 'underlying compositor failure' in captured.err
+    assert 'render wrapper failure' in captured.err
+    assert 'direct cause' in captured.err
+    assert 'Render failed: Render failed:' not in captured.err

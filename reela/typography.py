@@ -57,7 +57,13 @@ class Typography:
         for _ in range(6):
             runs=[]
             for word in words:
-                spec=self.styles.get(word.get('style','serif-classic'),self.styles['serif-classic']); f=self.style_font(word.get('style'),max(18,int(spec['font_size']*scale_factor))); runs.append((word['text'],f,spec,word))
+                spec=self.styles.get(word.get('style','serif-classic'),self.styles['serif-classic'])
+                size=max(18,int(spec['font_size']*scale_factor))
+                if word.get('emphasis',False):
+                    factor=max(1.45,float(word.get('size_factor',1.0)))
+                    size=max(18,int(size*factor))
+                f=self.style_font(word.get('style'),size)
+                runs.append((word['text'],f,spec,word))
             lines=[]; line=[]; width=0
             for text,font,spec,word in runs:
                 measured=d.textlength(text+' ',font=font)+spec.get('word_spacing',0)
@@ -76,16 +82,13 @@ class Typography:
                 a=word.get('start_frame',default_start); reveal=1.0 if frame>=a else 0.0
                 if reveal<=0: cx+=d.textlength(t+' ',font=f)+spec.get('word_spacing',0); continue
                 visible=t
+                em=bool(word.get('emphasis',False))
                 role=word.get('color_role') or role_for(word.get('style','serif-classic'))
                 color_info=word.get('resolved_color')
                 if not color_info: color_info=resolve_color(im,(cx,cy,d.textlength(t,font=f),f.size),role,7.0 if not em else 4.5)
                 fill=color_info['color']; outline=spec.get('outline_color','#292a2d'); ow=0
                 if color_info.get('backing'):
                     d.rounded_rectangle((cx-10,cy-5,cx+d.textlength(t,font=f)+10,cy+f.size+7),radius=10,fill=(248,246,239,238))
-                em=word.get('emphasis',False); factor=float(word.get('size_factor',1.0))
-                if em: factor=max(factor,1.45)
-                if factor!=1:
-                    ef=self.style_font(word.get('style'),max(18,int(f.size*factor))); f=ef
                 if spec.get('marker_highlight') or spec.get('background_color'):
                     pad=spec.get('background_padding',[8,5]); bw=d.textlength(t,font=f)+2*pad[0]; bh=f.size+2*pad[1]; color=spec.get('background_color') or '#f9dc5c'; d.rounded_rectangle((cx-pad[0],cy-pad[1],cx+bw-pad[0],cy+bh-pad[1]),radius=spec.get('background_corner_radius',8),fill=color)
                 rotation=0.0
