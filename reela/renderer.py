@@ -1,7 +1,12 @@
 from __future__ import annotations
 
+import json
+import os
 import subprocess
+import tempfile
 import time
+import uuid
+import warnings
 from pathlib import Path
 from PIL import Image
 
@@ -13,6 +18,87 @@ from .typography import Typography
 
 class EncoderFailure(RuntimeError):
     pass
+
+
+def _retry_file_operation(operation, *, attempts=6, initial_delay=0.04):
+    """Retry transient Windows sharing violations without hiding permanent errors."""
+    delay = initial_delay
+    for attempt in range(attempts):
+        try:
+            return operation()
+        except OSError as exc:
+            transient = getattr(exc, 'winerror', None) in (5, 32, 33) or exc.errno in (13, 16, 26)
+            if not transient or attempt + 1 == attempts:
+                raise
+            time.sleep(delay)
+            delay *= 2
+
+
+def _remove_if_present(path):
+    path = Path(path)
+    if path.exists():
+        _retry_file_operation(path.unlink)
+
+
+def _stop_process(proc, grace_seconds=5):
+    """Close our input handle, then wait/terminate/kill only this child process."""
+    if proc is None:
+        return
+    stream = getattr(proc, 'stdin', None)
+    if stream is not None and not stream.closed:
+        try:
+            stream.close()
+        except (OSError, BrokenPipeError):
+            pass
+    if proc.poll() is None:
+        try:
+            proc.terminate()
+        except (OSError, ProcessLookupError):
+            pass
+        try:
+            proc.wait(timeout=grace_seconds)
+        except subprocess.TimeoutExpired:
+            try:
+                proc.kill()
+            except (OSError, ProcessLookupError):
+                pass
+            proc.wait()
+    else:
+        # wait() also reaps an already exited process on all supported platforms.
+        proc.wait()
+
+
+def _probe_render(path, expected_size, expected_duration, require_audio):
+    probe = ffmpeg_bin('ffprobe')
+    if not probe:
+        raise EncoderFailure('FFprobe is required to validate the rendered MP4 before publishing it')
+    cmd = [probe, '-v', 'error', '-show_entries',
+           'stream=codec_type,codec_name,width,height:format=duration,size',
+           '-of', 'json', str(path)]
+    try:
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=30, check=False)
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise EncoderFailure(f'FFprobe validation could not run: {exc}') from exc
+    if result.returncode:
+        raise EncoderFailure(f'FFprobe rejected rendered MP4 (exit {result.returncode}): {result.stderr.strip()}')
+    try:
+        metadata = json.loads(result.stdout)
+        streams = metadata['streams']
+        fmt = metadata['format']
+        video = next(stream for stream in streams if stream.get('codec_type') == 'video')
+        duration = float(fmt['duration'])
+        size = int(fmt.get('size', Path(path).stat().st_size))
+    except (KeyError, ValueError, TypeError, StopIteration, json.JSONDecodeError) as exc:
+        raise EncoderFailure(f'FFprobe returned incomplete MP4 metadata: {exc}') from exc
+    if size <= 0 or Path(path).stat().st_size <= 0:
+        raise EncoderFailure('FFprobe found an empty MP4')
+    if (video.get('width'), video.get('height')) != tuple(expected_size):
+        raise EncoderFailure(f'Unexpected video dimensions: {video.get("width")}x{video.get("height")}')
+    if duration <= 0 or abs(duration - expected_duration) > max(0.15, 2 / 30):
+        raise EncoderFailure(f'Unexpected MP4 duration {duration:.3f}s (expected {expected_duration:.3f}s)')
+    if require_audio and not any(s.get('codec_type') == 'audio' for s in streams):
+        raise EncoderFailure('Rendered MP4 is missing the expected audio stream')
+    return metadata
 
 
 class Renderer:
@@ -62,8 +148,8 @@ class Renderer:
                     delay=round(event.get('start_frame',scene['start_frame'])*1000/blueprint['video']['fps']); cmd += ['-i',str(path)]; inputs.append((f'{len(inputs)+1}:a',delay,event.get('gain',audio.get('sfx_volume',self.config.sfx_volume)),event))
         return inputs
 
-    def _command(self, blueprint, output, voice_path, encoder):
-        v=blueprint['video']; w,h=self.config.output_size; fps=v['fps']; temp=Path(output).with_suffix('.partial.mp4')
+    def _command(self, blueprint, output, voice_path, encoder, temp_path=None):
+        v=blueprint['video']; w,h=self.config.output_size; fps=v['fps']; temp=Path(temp_path) if temp_path else Path(output).with_suffix('.partial.mp4')
         cmd=[ffmpeg_bin('ffmpeg'),'-hide_banner','-loglevel','error','-f','rawvideo','-pix_fmt','rgba','-s',f'{w}x{h}','-r',str(fps),'-i','-']; inputs=self._audio_inputs(cmd,blueprint,voice_path); filters=[]; mix=[]
         if inputs:
             for n,(source,delay,gain,event) in enumerate(inputs):
@@ -85,32 +171,71 @@ class Renderer:
     def _render_once(self, blueprint, output, voice_path, encoder):
         exe=ffmpeg_bin('ffmpeg')
         if not exe: raise RuntimeError('FFmpeg is not available on PATH')
-        output=Path(output); output.parent.mkdir(parents=True,exist_ok=True); cmd,temp=self._command(blueprint,output,voice_path,encoder)
-        if temp.exists(): temp.unlink()
-        err_file=temp.with_suffix('.ffmpeg.stderr'); started=time.perf_counter(); proc=None
+        output=Path(output); output.parent.mkdir(parents=True,exist_ok=True)
+        job_id=uuid.uuid4().hex
+        temp=output.parent / f'.{output.stem}.{job_id}.partial{output.suffix or ".mp4"}'
+        err_file=output.parent / f'.{output.stem}.{job_id}.ffmpeg.stderr'
+        cmd,_=self._command(blueprint,output,voice_path,encoder,temp)
+        started=time.perf_counter(); proc=None; published=False
         try:
-            with err_file.open('w+',encoding='utf-8',errors='replace') as err:
-                proc=subprocess.Popen(cmd,stdin=subprocess.PIPE,stderr=err)
+            with err_file.open('w+b') as err:
+                proc=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.DEVNULL,stderr=err,bufsize=0)
                 comp=Compositor(self.config.output_size); typo=Typography(self.config.root)
                 try:
                     for frame in range(blueprint['video']['total_frames']):
-                        pixels=self._scene_frame(blueprint,frame,comp,typo).tobytes(); proc.stdin.write(pixels)
-                    proc.stdin.close()
-                except (BrokenPipeError,OSError) as exc:
-                    try: proc.kill()
-                    except OSError: pass
-                    proc.wait(); raise EncoderFailure(f'encoder pipe failed ({encoder}): {exc}') from exc
-                rc=proc.wait(); err.seek(0); stderr=err.read().strip()
+                        if proc.poll() is not None:
+                            raise EncoderFailure(f'{encoder} exited early with status {proc.returncode}')
+                        pixels=self._scene_frame(blueprint,frame,comp,typo).tobytes()
+                        proc.stdin.write(pixels)
+                    if proc.stdin and not proc.stdin.closed:
+                        proc.stdin.close()
+                    rc=proc.wait(timeout=getattr(self.config,'render_timeout',3600))
+                except subprocess.TimeoutExpired as exc:
+                    _stop_process(proc)
+                    raise EncoderFailure(f'{encoder} exceeded the render timeout') from exc
+                except BaseException:
+                    # Includes compositor exceptions and Ctrl+C: always reap this child
+                    # before leaving the stderr context or touching its files.
+                    _stop_process(proc)
+                    raise
+                err.flush(); err.seek(0); stderr=err.read().decode('utf-8',errors='replace').strip()
+            # Popen has exited and both parent and child stderr handles are now closed.
             if rc!=0: raise EncoderFailure(f'{encoder} failed with exit {rc}: {stderr}')
             if not temp.exists() or temp.stat().st_size==0: raise EncoderFailure(f'{encoder} produced no output: {stderr}')
-            temp.replace(output)
+            video=blueprint['video']
+            _probe_render(temp,self.config.output_size,float(video['duration']),bool(voice_path and Path(voice_path).exists()))
+            # os.replace is atomic on a single filesystem and leaves an old successful
+            # output untouched if publication fails. Never unlink the destination first.
+            _retry_file_operation(lambda: os.replace(temp,output))
+            published=True
+            try:
+                _remove_if_present(err_file)
+            except OSError as exc:
+                # The validated output is already published. Keep a locked log for
+                # later cleanup rather than turning a successful render into failure.
+                warnings.warn(f'Could not remove FFmpeg log {err_file}: {exc}', RuntimeWarning)
             return {'encoder':encoder,'frames':blueprint['video']['total_frames'],'seconds':time.perf_counter()-started,'output':str(output),'output_bytes':output.stat().st_size}
+        except EncoderFailure as exc:
+            if err_file.exists() and str(err_file) not in str(exc):
+                raise EncoderFailure(f'{exc} (FFmpeg diagnostics: {err_file})') from exc
+            raise
+        except BaseException as exc:
+            # Keep cancellation semantics, but attach the retained per-job log to
+            # ordinary failures so callers can locate encoder diagnostics.
+            if err_file.exists():
+                message=f'FFmpeg diagnostics preserved at {err_file}'
+                if isinstance(exc, (KeyboardInterrupt, SystemExit)):
+                    exc.add_note(message)
+                else:
+                    raise EncoderFailure(f'Render failed: {exc} ({message})') from exc
+            raise
         finally:
-            if proc and proc.stdin and not proc.stdin.closed:
-                try: proc.stdin.close()
-                except OSError: pass
-            if err_file.exists(): err_file.unlink()
-            if temp.exists(): temp.unlink()
+            # Idempotent safety net for every exit path, including Popen startup,
+            # Python exceptions, timeouts and KeyboardInterrupt.
+            if proc is not None:
+                _stop_process(proc)
+            if not published:
+                _remove_if_present(temp)
 
     def render_blueprint(self, blueprint, output, voice_path=None):
         requested=self.config.encoder; encoder,cap=choose_encoder(requested,self.config.root)
