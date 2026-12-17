@@ -1,6 +1,10 @@
-"""Disabled legacy contact-sheet importer."""
-raise RuntimeError('Disabled: production assets must be generated as independent images; never split AI sprite/contact sheets.')
+"""Disabled legacy contact-sheet importer.
+
+This module is intentionally non-operational: production assets must be
+generated independently and never extracted from AI sprite/contact sheets.
+"""
 from __future__ import annotations
+raise RuntimeError('Disabled: production assets must be generated as independent images; never split AI sprite/contact sheets.')
 from pathlib import Path
 import cv2, numpy as np
 from PIL import Image, ImageOps

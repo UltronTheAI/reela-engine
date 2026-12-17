@@ -2,6 +2,8 @@
   "schema_version": "1.0",
   "title": "Meet Swaraj",
   "seed": 42,
+  "narration_duration": 10.0,
+  "ending_padding": 0.0,
   "video": {
     "width": 1080,
     "height": 1920,

@@ -13,4 +13,7 @@
 - Rendering must be deterministic for a fixed seed. Never use per-frame unseeded randomness or sleeps.
 - Keep frame memory bounded; do not write frame PNG sequences in normal operation.
 - Test pure functions with synthetic fixtures; do not depend on private photos or copyrighted media.
+- Narration duration is authoritative: obtain it with FFprobe, use ceil(duration * FPS), and apply no implicit padding.
+- NVENC selection requires an actual one-frame smoke test, not only `ffmpeg -encoders`; automatic failure must restart from frame zero with libx264.
+- Capture FFmpeg diagnostics without a pipe deadlock and never report an empty or partial MP4 as successful.
 

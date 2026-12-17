@@ -6,6 +6,7 @@ from .schemas import VoiceDocument
 from .assets import AssetStore
 from .blueprint import build_blueprint,validate_blueprint
 from .renderer import Renderer
+from .encoder import ffmpeg_bin,ffmpeg_version,nvidia_driver_version
 from .typography_registry import validate_registry,registry
 from .typography import Typography
 from PIL import Image,ImageDraw
@@ -13,13 +14,24 @@ def root_path(): return Path(__file__).parents[1]
 def load_registry(root):
     data=json.loads((root/'typography.json').read_text(encoding='utf-8')); validate_registry(data); return data
 def duration_for(voice,doc):
-    if voice.exists():
-        import subprocess
-        try:return float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=nw=1:nk=1',str(voice)],text=True).strip())
-        except Exception: pass
-    return max(2.0,len(' '.join(c.text for c in doc.normalized_captions()).split())/.32)
+    if not voice.exists():
+        raise RuntimeError(f'Missing narration audio: {voice}')
+    import subprocess
+    try:
+        value=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=nw=1:nk=1',str(voice)],text=True).strip())
+    except Exception as exc:
+        raise RuntimeError('Unable to obtain authoritative narration duration with FFprobe') from exc
+    if value <= 0: raise RuntimeError('Narration duration is empty or invalid')
+    return value
 def write_atomic(path,data):
     tmp=path.with_suffix(path.suffix+'.partial'); tmp.write_text(json.dumps(data,indent=2),encoding='utf-8'); tmp.replace(path)
+def print_render_diagnostics(result, blueprint=None):
+    if blueprint:
+        print(f"Narration duration: {blueprint.get('narration_duration', blueprint['video']['duration']):.3f}s | Blueprint duration: {blueprint['video']['duration']:.3f}s | Total frames: {blueprint['video']['total_frames']}")
+    elapsed=max(float(result.get('seconds',0)),1e-9)
+    print(f"FFmpeg: {result.get('ffmpeg_version') or ffmpeg_version(ffmpeg_bin('ffmpeg'))} | NVIDIA driver: {result.get('driver_version') or nvidia_driver_version()}")
+    print(f"Selected encoder: {result.get('encoder')} | Rendering FPS: {result.get('frames',0)/elapsed:.2f} | Execution: {elapsed:.2f}s | Output: {result.get('output_bytes',0)} bytes")
+    if result.get('fallback_reason'): print(f"Encoder fallback reason: {result['fallback_reason']}")
 def preview_styles(root):
     out=root/'output/style-previews'; out.mkdir(parents=True,exist_ok=True); typo=Typography(root); ids=list(registry()); cell=(320,115); sheet=Image.new('RGB',(cell[0]*4,cell[1]*13),(247,243,233)); d=ImageDraw.Draw(sheet)
     for i,sid in enumerate(ids):
@@ -38,15 +50,20 @@ def main(argv=None):
         try: bp=json.loads(reel.read_text(encoding='utf-8')); validate_blueprint(bp)
         except Exception as e: print(f'Cannot load blueprint: {e}',file=sys.stderr); return 2
         cfg=RenderConfig.from_root(root,preview=a.preview,encoder=a.encoder,no_music=a.no_music,no_sfx=a.no_sfx,music_volume=a.music_volume,sfx_volume=a.sfx_volume,voice_volume=a.voice_volume,fps=bp['video']['fps']); voice=root/bp['audio']['voice']['file']
-        try: print(json.dumps(Renderer(cfg,store).render_blueprint(bp,a.output,voice if voice.exists() else None),indent=2)); return 0
+        try:
+            result=Renderer(cfg,store).render_blueprint(bp,a.output,voice if voice.exists() else None); print_render_diagnostics(result,bp); print(json.dumps(result,indent=2)); return 0
         except Exception as e: print(f'Render failed: {e}',file=sys.stderr); return 1
     if a.validate: return 0 if not store.validate() else 2
     voice_json=root/'assets/voice/voice.json'; voice=root/'assets/voice/voice.mp3'
     if not voice_json.exists(): print(f'Missing narration schema: {voice_json}',file=sys.stderr); return 2
-    doc=VoiceDocument.model_validate_json(voice_json.read_text(encoding='utf-8')); seed=choose_seed(a.seed if a.seed is not None else doc.seed,a.random); cfg=RenderConfig.from_root(root,seed=seed,preview=a.preview,encoder=a.encoder,music_volume=a.music_volume,sfx_volume=a.sfx_volume,voice_volume=a.voice_volume,no_music=a.no_music,no_sfx=a.no_sfx,fps=doc.fps or 30); bp=build_blueprint(doc,store,seed,duration_for(voice,doc),cfg); validate_blueprint(bp)
+    try:
+        doc=VoiceDocument.model_validate_json(voice_json.read_text(encoding='utf-8')); seed=choose_seed(a.seed if a.seed is not None else doc.seed,a.random); cfg=RenderConfig.from_root(root,seed=seed,preview=a.preview,encoder=a.encoder,music_volume=a.music_volume,sfx_volume=a.sfx_volume,voice_volume=a.voice_volume,no_music=a.no_music,no_sfx=a.no_sfx,fps=doc.fps or 30); bp=build_blueprint(doc,store,seed,duration_for(voice,doc),cfg); validate_blueprint(bp)
+    except Exception as e:
+        print(f'Input processing failed: {e}',file=sys.stderr); return 2
     if reel.exists():
         hist=root/'output/blueprint-history'; hist.mkdir(parents=True,exist_ok=True); shutil.copy2(reel,hist/f'{reel.stem}-{int(time.time())}.json')
     write_atomic(reel,bp); print(f'Blueprint written: {reel} | scenes={len(bp["scenes"])} frames={bp["video"]["total_frames"]} seed={seed}')
     if a.plan_only: return 0
-    try: print(json.dumps(Renderer(cfg,store).render_blueprint(bp,a.output,voice if voice.exists() else None),indent=2)); return 0
+    try:
+        result=Renderer(cfg,store).render_blueprint(bp,a.output,voice if voice.exists() else None); print_render_diagnostics(result,bp); print(json.dumps(result,indent=2)); return 0
     except Exception as e: print(f'Render failed: {e}',file=sys.stderr); return 1

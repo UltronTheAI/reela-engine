@@ -15,3 +15,5 @@ The scripts are idempotent and preserve existing assets unless `--force` is supp
 
 Phase 2 supports declarative planning: `python main.py --plan-only` writes root-level `reel.json`; `python main.py --render-only` renders that blueprint without making creative decisions. `python main.py --preview-styles` generates the 50-style typography preview.
 
+Rendering uses FFprobe for the authoritative narration duration. The blueprint frame count is `ceil(narration_duration * fps)` unless an explicit ending padding is configured. Music and effects are trimmed to that duration. NVENC is selected only after a real one-frame hardware smoke test; automatic failures are cleaned up and retried from frame zero with libx264 (`veryfast`, CRF 20; `ultrafast` in preview mode). Use `--encoder nvenc` to require NVENC and receive a diagnostic if the installed driver/API is incompatible.
+
