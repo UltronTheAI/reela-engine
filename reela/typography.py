@@ -3,6 +3,7 @@ import re
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 from .typography_registry import registry
+from .contrast import resolve_color
 class Typography:
     def __init__(self,root):
         self.root=Path(root); self.cache={}; self.fonts=list((self.root/'assets/fonts').glob('*.ttf'))+list((self.root/'assets/fonts').glob('*.otf')); self.styles=json_registry(self.root)
@@ -75,7 +76,12 @@ class Typography:
                 a=word.get('start_frame',default_start); reveal=1.0 if frame>=a else 0.0
                 if reveal<=0: cx+=d.textlength(t+' ',font=f)+spec.get('word_spacing',0); continue
                 visible=t
-                fill=spec.get('fill_color','#292a2d'); outline=spec.get('outline_color','#292a2d'); ow=int(spec.get('outline_width',0)) if spec.get('semantic_tags',[]) and any(x in spec.get('semantic_tags',[]) for x in ('outlined','sticker','comic')) else 0
+                role=word.get('color_role') or role_for(word.get('style','serif-classic'))
+                color_info=word.get('resolved_color')
+                if not color_info: color_info=resolve_color(im,(cx,cy,d.textlength(t,font=f),f.size),role,7.0 if not em else 4.5)
+                fill=color_info['color']; outline=spec.get('outline_color','#292a2d'); ow=0
+                if color_info.get('backing'):
+                    d.rounded_rectangle((cx-10,cy-5,cx+d.textlength(t,font=f)+10,cy+f.size+7),radius=10,fill=(248,246,239,238))
                 em=word.get('emphasis',False); factor=float(word.get('size_factor',1.0))
                 if em: factor=max(factor,1.45)
                 if factor!=1:
@@ -102,3 +108,9 @@ def json_registry(root):
         import json
         data=json.loads((Path(root)/'typography.json').read_text(encoding='utf-8')); return data['styles']
     except (OSError,ValueError,KeyError): return registry()
+
+def role_for(style):
+    for key in ('blue','red','green','purple','orange','yellow','code'):
+        if key in style:return key
+    if style.startswith(('handwritten','highlight','comic','dramatic','oversized')): return 'blue'
+    return 'primary'
