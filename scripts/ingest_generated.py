@@ -1,4 +1,5 @@
-"""Ingest generated contact sheets into real, non-blank RGBA assets."""
+"""Disabled legacy contact-sheet importer."""
+raise RuntimeError('Disabled: production assets must be generated as independent images; never split AI sprite/contact sheets.')
 from __future__ import annotations
 from pathlib import Path
 import cv2, numpy as np

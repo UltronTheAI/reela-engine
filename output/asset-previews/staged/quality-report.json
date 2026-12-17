@@ -1,0 +1,1176 @@
+{
+  "assets": [
+    {
+      "path": "output/asset-staging/background/abstract-blue-yellow.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 2246.252355222592,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "76ec30942068e9415d46b081f981ee66bc53f1d930e0e21e8b8dd5fcc80f58c5"
+    },
+    {
+      "path": "output/asset-staging/background/abstract-green-cream.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 1534.1557403380787,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "b211dc21064c7ed787d6778fe3384756bc63174488d1d0b11106700d5300fd8b"
+    },
+    {
+      "path": "output/asset-staging/background/abstract-pink-cream.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 736.0576337215803,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "f3d6571b2927d754db6ee015183cc1ddd11f03f4cc9944339c66fddc0c47c773"
+    },
+    {
+      "path": "output/asset-staging/background/black-grid.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 54.6873121341499,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "e25d3e97e7e5d1da29cee55b462cc34b5d1431b72d17d3838f8960c161b22fe7"
+    },
+    {
+      "path": "output/asset-staging/background/blue-crumpled-paper.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 900.7714858896628,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "e674a525bf349d2aa2b6041b993313526ff52c0736f2db56ca42258d1c34b780"
+    },
+    {
+      "path": "output/asset-staging/background/blue-grid.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 1470.0764247713084,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "125825363e2322dab2716a13c8f563cda1ad8dfff2e85ecfc8886b10dc8a0c4f"
+    },
+    {
+      "path": "output/asset-staging/background/blue-notebook.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 1164.294523840173,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "9aca695cdb3e1ddc06445c2ffb1cdc3f1550a689c1e29a151e7a745290d16cda"
+    },
+    {
+      "path": "output/asset-staging/background/blue-sky-clouds.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 1433.374708072162,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "deed0b7accf1415171a680ca9f35ca6749faff3457ef351bb10b36efbc917787"
+    },
+    {
+      "path": "output/asset-staging/background/cream-grid.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 173.07269649461168,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "ba1308575c9fb067fdcc3d3c441afb474869497e3d57e66fbc54460a2347a06e"
+    },
+    {
+      "path": "output/asset-staging/background/cream-notebook.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 407.2677814699963,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "eba15037c73f20891f643c0e72f4b8f61e66c51a270284e45d476fa1b9d81b37"
+    },
+    {
+      "path": "output/asset-staging/background/dotted-paper.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 260.6560779125481,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "d07e9ce4436961d101ee63724a5c5fb90af4baa3af32239bb421fc343a7a4846"
+    },
+    {
+      "path": "output/asset-staging/background/horizontal-ruled-paper.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 542.3362750654471,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "faf35342fe8aa935a2625df92b4b9ccc0001d234f9592803ab194da42e7b68d0"
+    },
+    {
+      "path": "output/asset-staging/background/kraft-paper.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 3439.102375650836,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "7f96a45b90bf582a6d2993ba79db1f6d2a35e61e9092a0deb6067874df1fab97"
+    },
+    {
+      "path": "output/asset-staging/background/minimal-white.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 190.17856843634203,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "a8b57831dabd43d505bd7d9a84ce6d7bb50e1beedae190525353667748112661"
+    },
+    {
+      "path": "output/asset-staging/background/newspaper-texture.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 755.5380356262855,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "c154c564ba1f7c3c93fb1f8a199de24d42ca553a53a8d97aae15a519f4c77547"
+    },
+    {
+      "path": "output/asset-staging/background/pastel-stars.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 166.96340504321162,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "abb68fddaeb181b2eeacaae99fc0d388a0cb745eb6e5a2925f03edf56266b407"
+    },
+    {
+      "path": "output/asset-staging/background/pink-crumpled-paper.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 701.2121381448727,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "6155548305e5a14e61cba31d39b875d5e61f0620e640ca5c3c3c145ad3afb8ec"
+    },
+    {
+      "path": "output/asset-staging/background/pink-grid.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 502.27514370797564,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "63b480f30f8bea15098080c0f34a04bc098396a5cc7be6a72c28b593028693cb"
+    },
+    {
+      "path": "output/asset-staging/background/spiral-blue.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 3204.8408956365242,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "3a59253d6a8915a2717e922f4814976183c0b533f3e500b223fb80911423d940"
+    },
+    {
+      "path": "output/asset-staging/background/spiral-notebook.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 827.7749019030233,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "fb1ad1e0c3637ef0218189ba6f378d8186ccdf9ef0524219b28d21c4dcd67c9a"
+    },
+    {
+      "path": "output/asset-staging/background/spiral-pink.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 1625.1358568110393,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "ec40f03e255b3657e85c1c121f18e6abbaccd405a1125dd74a939f236b624a33"
+    },
+    {
+      "path": "output/asset-staging/background/spiral-yellow.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 4279.6595471203445,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "08524fb89786be32d796ba106e549be68280368a5c71aaacf4d604a6885631dc"
+    },
+    {
+      "path": "output/asset-staging/background/sticky-notes.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 325.4594290137075,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "58a8d5f63228e41c39982c535979e9230377bdfb7027e6dbbc15c338642ff2f5"
+    },
+    {
+      "path": "output/asset-staging/background/vertical-ruled-paper.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 258.582622711123,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "1a689abfd54b6bb6898f086aa73d4c4ea44b1281e32b311804c2986b0e4a9181"
+    },
+    {
+      "path": "output/asset-staging/background/vintage-paper.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 2481.822008840856,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "eef6fecacaf85438431643429699d6ea4b0dddb9e92954aa36919d65ef544b32"
+    },
+    {
+      "path": "output/asset-staging/background/white-crumpled-paper.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 24.463612523204706,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "21d1301986e69d147a3e6adfcd24c617dec63108b2091098862667b485b741d6"
+    },
+    {
+      "path": "output/asset-staging/background/white-grid.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 227.09929994370367,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "700ff724f5ed6787b015c136c6508659373135363b0c95348444917efb98c5c2"
+    },
+    {
+      "path": "output/asset-staging/background/white-notebook.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 150.15051453332097,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "989850767d081649ec1ab75557964d6a5b9cd2d6fe35289c48452ef65bb5a351"
+    },
+    {
+      "path": "output/asset-staging/background/yellow-crumpled-paper.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 4561.663214578511,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "aa244da85836de09ea5b2c8fe3e6ddb300dd0b730bc26b0e1ad1b59c7f8d284a"
+    },
+    {
+      "path": "output/asset-staging/background/yellow-grid.png",
+      "size": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "coverage": 1.0,
+      "variance": 1466.089227568711,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "f8056861991aca8ad2bbd4a2ead5bb4e24af7b067652eeec6ba4d88666e0c6e1"
+    },
+    {
+      "path": "output/asset-staging/stickers/arrows.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.17155838012695312,
+      "variance": 5049.273355385449,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "3e7e5fc90bf85db9177a2a491255c9fe19c86f825b9a3d8209cd63eca0f06c39"
+    },
+    {
+      "path": "output/asset-staging/stickers/books.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.21537017822265625,
+      "variance": 4506.629861837291,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "fc7aea7911ee18a07be9f6797db108f887504ba09db9249fec4ec324ade0a6cb"
+    },
+    {
+      "path": "output/asset-staging/stickers/brain.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.14601898193359375,
+      "variance": 3272.827085360749,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "2b0a30a4b8bfc4cabcefc10fddb2e29742f9dee0511951deb840f0f6c882b6a6"
+    },
+    {
+      "path": "output/asset-staging/stickers/briefcase.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.15375137329101562,
+      "variance": 4216.515177327332,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "abb7472f6fcc930d53b0dbc7fd8db9851a26b956a9e4ff3523632724aa102452"
+    },
+    {
+      "path": "output/asset-staging/stickers/bug.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.15334320068359375,
+      "variance": 5168.574050290141,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "5c9aa91aa8e3aecc1e1f93c1e6efe9bc1d054902b254068d0ca006d43d3f3841"
+    },
+    {
+      "path": "output/asset-staging/stickers/burger.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.15087509155273438,
+      "variance": 6561.348843827513,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "6a01b4e9d9aada3868b232e83c9aee601b2a4b9a58c07124d4e36c7ff44f263b"
+    },
+    {
+      "path": "output/asset-staging/stickers/calendar.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.3073539733886719,
+      "variance": 4226.876836436472,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "3949a545276b9449e5bd9727262925cfe14bfe4ffa46a1fdcf473af93bb3a6f7"
+    },
+    {
+      "path": "output/asset-staging/stickers/camera.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.18726730346679688,
+      "variance": 5302.412772648348,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "36b88fe6f30d7d88a4b78896cbb1244424089f111bdb94f1b8cfbb0859bbc689"
+    },
+    {
+      "path": "output/asset-staging/stickers/check-mark.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.10012054443359375,
+      "variance": 4481.542632512744,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "ad9aea7bec9f42b5c37fec0adec52744a9f237b5983a7fbd8d5a35d2819651e2"
+    },
+    {
+      "path": "output/asset-staging/stickers/clock.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.3673286437988281,
+      "variance": 3710.868215483039,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "41e484227f5a4fbc787980801ccb9897fc46e34678316acfe7c89a13b4ee3dc3"
+    },
+    {
+      "path": "output/asset-staging/stickers/cloud-computing.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.140869140625,
+      "variance": 5194.422929508856,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "bf0db71bc4696a4d73534e0b316f2c29fe9d99634f386218c237a169c4e82530"
+    },
+    {
+      "path": "output/asset-staging/stickers/code-editor.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.28881072998046875,
+      "variance": 3929.130474700114,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "9f5bb28e73cd84b8864a47c0275e5db9c7a236069e827ae77583103cf70b70a8"
+    },
+    {
+      "path": "output/asset-staging/stickers/coffee-cup.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.19993209838867188,
+      "variance": 4216.64562288087,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "ec704bbcd5574fad4d6db4e1770167e112c8d14a56c5c216130d12ae96c3873b"
+    },
+    {
+      "path": "output/asset-staging/stickers/cross-mark.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.11785125732421875,
+      "variance": 7689.3397813494275,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "f22d82f78e1db658e013c94337d5e8b78f40727e2480cb91ed4915e751d3d671"
+    },
+    {
+      "path": "output/asset-staging/stickers/crown.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.12888717651367188,
+      "variance": 5351.036149992563,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "4e6e9ba2234deceed42e0c696d749b34f955313471d32a0fb7c22eccbfe4c803"
+    },
+    {
+      "path": "output/asset-staging/stickers/database.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.22418594360351562,
+      "variance": 4804.733749890516,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "cb4dae5152a7f6633754cf076a2217fd69b561eaf99dddfca60bcc43b86a3bbd"
+    },
+    {
+      "path": "output/asset-staging/stickers/desktop-computer.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.17655181884765625,
+      "variance": 3496.346236329299,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "f4831eab1b14ce7ba419b12c86bbf1d86bf4f81bdc877be8b0a01a03e84215f2"
+    },
+    {
+      "path": "output/asset-staging/stickers/error-window.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.15186691284179688,
+      "variance": 4312.3901366051805,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "b8f089ebc3fc13674141f0b9d0c1135a897d50e8328d85d58996a89f641a2884"
+    },
+    {
+      "path": "output/asset-staging/stickers/exclamation-marks.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.17862701416015625,
+      "variance": 6080.287416567171,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "e9f6ea9628c3b94a45ad84992a87abbf06bc2c6d6045c316f42b47fa22c3d718"
+    },
+    {
+      "path": "output/asset-staging/stickers/fire.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.19960784912109375,
+      "variance": 4734.767852889168,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "a603b7ae5d98e90badf0e7145328b8b7cc282dd3d7b904b03fd4e8d009bab61c"
+    },
+    {
+      "path": "output/asset-staging/stickers/graduation-cap.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.16649627685546875,
+      "variance": 3754.256014961594,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "6f0caf2842605ec07d8721384bf53b885aa0ba8db823c594b8ba5f7d46f18f75"
+    },
+    {
+      "path": "output/asset-staging/stickers/headphones.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.24344635009765625,
+      "variance": 4180.398660264068,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "dbc3e4317032fc02f87c5bee05fb3685d16460fb2d26d8dcda415c17aa972084"
+    },
+    {
+      "path": "output/asset-staging/stickers/heart.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.2304229736328125,
+      "variance": 2734.335770903906,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "54ce55f3607be293252543c134dc8f6c71ed82b1536c8b7f1e8292370ef73755"
+    },
+    {
+      "path": "output/asset-staging/stickers/keyboard.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.176483154296875,
+      "variance": 4840.905220341264,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "30adb66ebafb06149dc369ba6474adaebb266906dd337eb7a4fb37eec64537f3"
+    },
+    {
+      "path": "output/asset-staging/stickers/laptop.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.18546676635742188,
+      "variance": 3494.0638618470343,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "02dd0932d945ade55558d581cd235e91cd02b2a40055552262fab477b5e91447"
+    },
+    {
+      "path": "output/asset-staging/stickers/light-bulb.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.21821975708007812,
+      "variance": 4832.67664745616,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "ecff5d6ef7cc01f3b498556ef200963193c17c9a361d51eb895b886aa5f8d235"
+    },
+    {
+      "path": "output/asset-staging/stickers/lightning.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.16973114013671875,
+      "variance": 4194.616853343955,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "7f7c9fde2dde72793b9bbde9da564c0ccac15697a2f111bcb8404274e277d04b"
+    },
+    {
+      "path": "output/asset-staging/stickers/microphone.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.18492507934570312,
+      "variance": 4445.366384185482,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "3d00a733a08e83455ea3c33243413e72acf6e9123b9436a5b8d729cbed902002"
+    },
+    {
+      "path": "output/asset-staging/stickers/money.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.15087890625,
+      "variance": 5288.3363594469465,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "b4978cafe23ee72c03f801e7661f893daa91e3b7d38795fad9e61153800b425c"
+    },
+    {
+      "path": "output/asset-staging/stickers/mouse.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.12885665893554688,
+      "variance": 3711.083182376917,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "c189e244f830cafb50dfa990862bff1009ebf6bb1f47579d564161f41dd479cf"
+    },
+    {
+      "path": "output/asset-staging/stickers/pizza.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.18631744384765625,
+      "variance": 5276.770826171773,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "904b3104d33b51c0bffd9d0ef6c93c4af8f05f69932d1c3c9d694719185c3672"
+    },
+    {
+      "path": "output/asset-staging/stickers/question-marks.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.15317153930664062,
+      "variance": 5165.576722294073,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "c5d237424fc70a151b672aa89bfb1dac5f24231aa733344d1a34a8ba67aba377"
+    },
+    {
+      "path": "output/asset-staging/stickers/rocket.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.10296630859375,
+      "variance": 3962.855062218776,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "e687f41a1102ddbedd1b81e5a1b76a6f8ae38c2fbe06d2bf3f6d96db39d221bb"
+    },
+    {
+      "path": "output/asset-staging/stickers/server.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.2905769348144531,
+      "variance": 4640.309691122834,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "560905f9cde3a83c82156ea63209f6d02575f69d84ce20d2252627fb67d041a5"
+    },
+    {
+      "path": "output/asset-staging/stickers/smartphone.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.23908233642578125,
+      "variance": 3456.4604747215717,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "6e7b69c53ccb1ac356e54f309196d512f5e7d5a548a888c77c11eacc86175907"
+    },
+    {
+      "path": "output/asset-staging/stickers/stars.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.15552520751953125,
+      "variance": 4809.953316161774,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "56bcc93721fd0f633276a8be7acca4e3c065b6b87e666c1ec63cadfec0d40474"
+    },
+    {
+      "path": "output/asset-staging/stickers/terminal-window.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.1756591796875,
+      "variance": 4009.3413074578375,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "cbf756a6b01addf6f6e2801e37641fc758c05547ee92d9740fb764b5c8239f8d"
+    },
+    {
+      "path": "output/asset-staging/stickers/trophy.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.24811935424804688,
+      "variance": 6759.660964576676,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "0985e5807ba912bac7b57a12586a20cc15104e02d127481e87de1df4dda21e24"
+    },
+    {
+      "path": "output/asset-staging/stickers/warning-sign.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.16353225708007812,
+      "variance": 4995.749379449431,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "747d04a5ac39faac2feccaa471dfd7e40648b3589fc469612f2488a424b7f39b"
+    },
+    {
+      "path": "output/asset-staging/stickers/wi-fi.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.11632537841796875,
+      "variance": 4054.6173036980945,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "ac76c6b864408286058fc714ea8484b31554770ad21cc46beabb6c2ebd9a5754"
+    },
+    {
+      "path": "output/asset-staging/memes/angry-cat.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.3500518798828125,
+      "variance": 4489.563963396981,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "624e56f6bb2d4c94df4f4f8744921194be926fa77999b6ffdaa03d986f9f17e2"
+    },
+    {
+      "path": "output/asset-staging/memes/awkward-reaction.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.328338623046875,
+      "variance": 2764.7582209524962,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "c5ede588d9ac046cd6e8a221e58aa4f5ebad09be2162235e7b50781302f67271"
+    },
+    {
+      "path": "output/asset-staging/memes/broken-computer-reaction.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.3433685302734375,
+      "variance": 3530.214733946142,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "d9dbd05e0d62aacf726caa32b2798a05f3e35422ec219453380991b16f7557c1"
+    },
+    {
+      "path": "output/asset-staging/memes/cat-glasses.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.38579559326171875,
+      "variance": 3972.828575984469,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "33f19b64f471452970ae2d92322c7830cd73652cee061fecb60189e681a8cde7"
+    },
+    {
+      "path": "output/asset-staging/memes/cat-laptop.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.3412284851074219,
+      "variance": 4169.658209141193,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "6a30bed9dc0a6119113413bf5744c36e54bc70752f034f74480d8ab5a1cc38e8"
+    },
+    {
+      "path": "output/asset-staging/memes/celebrating-cat.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.3657722473144531,
+      "variance": 4668.682169448708,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "12724a50999d315e5724c602670b52179eb24238dfb6674f5c3255d15ac4320c"
+    },
+    {
+      "path": "output/asset-staging/memes/celebrating-programmer.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.3685150146484375,
+      "variance": 6953.056425463701,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "7f794ecee4eeac660fafac77768c5a9af9de8e9ec724b319175c8d7ae6b4c7f6"
+    },
+    {
+      "path": "output/asset-staging/memes/confused-cat.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.3284034729003906,
+      "variance": 3538.463166854387,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "c1fde578074f469c5bf99d4923d8a666eab71c0a733d39b349843466c596f0db"
+    },
+    {
+      "path": "output/asset-staging/memes/confused-monkey.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.3538322448730469,
+      "variance": 2177.4545882563507,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "91d6d13fd94336a33f6990aa97429e5423f4569e635da345617acae5332899f3"
+    },
+    {
+      "path": "output/asset-staging/memes/crying-cat.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.3899383544921875,
+      "variance": 4095.749308196619,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "43f9901f0a7e2db56c345630990b88cc1e3be63d0b046a72d2384df2480b12c8"
+    },
+    {
+      "path": "output/asset-staging/memes/disappointed-cat.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.3571624755859375,
+      "variance": 4580.428208967871,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "ee2e09ccae605fe129ed9d8328a624f481f09b0c7433aa45f5a13b436332bf45"
+    },
+    {
+      "path": "output/asset-staging/memes/dramatic-failure-reaction.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.4119415283203125,
+      "variance": 4206.856043036338,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "e07ef284f484c97141e7284e1b52e47a9aa30862c3fde32f235cf752e4eac8b5"
+    },
+    {
+      "path": "output/asset-staging/memes/exhausted-programmer.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.22738265991210938,
+      "variance": 5771.800647779046,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "3f941238e355e6b49fa68e1f7addb0020186e59b693c3c5cec2de8fede29915d"
+    },
+    {
+      "path": "output/asset-staging/memes/facepalm-reaction.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.3380470275878906,
+      "variance": 2436.471802896652,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "68c4be14f4cd9d10287fa138967a807690b6abe813eedf575e0661fe2afc4f2b"
+    },
+    {
+      "path": "output/asset-staging/memes/frustrated-programmer.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.219940185546875,
+      "variance": 2489.2092942247095,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "2acf6cd2901d066bab260c0a5cf75218c6949494e8bd0d07acf9aa3a46f8af0a"
+    },
+    {
+      "path": "output/asset-staging/memes/sarcastic-reaction.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.337921142578125,
+      "variance": 3540.349679583836,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "5b9236a9950bf21fc98b0c7785ae9420fdf398d1fdea37a90a328fe422f5faa5"
+    },
+    {
+      "path": "output/asset-staging/memes/shocked-cat.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.3522834777832031,
+      "variance": 3363.824961344956,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "718cd6d1ccc2510e74e8df39b262bd6a6e7e13e465da7b0d3ffa5e114b4d5a9e"
+    },
+    {
+      "path": "output/asset-staging/memes/shocked-monkey.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.3890838623046875,
+      "variance": 3531.816724882331,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "bb9a20b245d4a7e071a6b28ff73bdf775d9d634fec6a571899569737030839d4"
+    },
+    {
+      "path": "output/asset-staging/memes/suspicious-cat.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.3581199645996094,
+      "variance": 5218.226176891861,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "f09f8d45928de836e2b87a750b2e2aace11f715a37e63e73eb6e0991509f1aea"
+    },
+    {
+      "path": "output/asset-staging/memes/thinking-cat.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "coverage": 0.3048439025878906,
+      "variance": 5117.062508815647,
+      "valid": true,
+      "alpha_ok": true,
+      "sha256": "3a0d957ab4c3669e83f643f6f6cac5406749528247484cd3bf4eb3efcbce68f4"
+    }
+  ],
+  "duplicates": [],
+  "invalid": []
+}

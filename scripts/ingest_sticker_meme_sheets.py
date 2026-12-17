@@ -1,7 +1,4 @@
-from pathlib import Path
-from PIL import Image
-import numpy as np
-ROOT=Path(__file__).parents[1]; GEN=Path(r'C:\Users\Omen\.codex\generated_images\01a282d5-7ed1-7182-9285-5a33faacef4e')
+raise RuntimeError('Disabled: production assets must be generated as independent images; never split AI sprite/contact sheets.')
 def white_key(im):
     a=np.array(im.convert('RGBA')); rgb=a[:,:,:3]; white=(rgb.min(axis=2)>238); a[:,:,3]=np.where(white,0,255).astype(np.uint8); return Image.fromarray(a,'RGBA')
 def tighten(im):

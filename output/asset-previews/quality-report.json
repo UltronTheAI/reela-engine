@@ -1,396 +1,6 @@
 {
   "assets": [
     {
-      "path": "assets/me/arms-crossed.png",
-      "size": [
-        1024,
-        1536
-      ],
-      "mode": "RGBA",
-      "coverage": 0.23936971028645834,
-      "variance": 3087.0316695482347,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "a54594b315876a815d923eca513fc69dc9c0cef5287995716e7050e4825b99fa"
-    },
-    {
-      "path": "assets/me/celebrating.png",
-      "size": [
-        1024,
-        1536
-      ],
-      "mode": "RGBA",
-      "coverage": 0.29687754313151044,
-      "variance": 2859.5784378420394,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "80266423b657d18c497d0124107f262effd8ae703e39e3137df14e6cd618f8d2"
-    },
-    {
-      "path": "assets/me/coding-laptop.png",
-      "size": [
-        1024,
-        1536
-      ],
-      "mode": "RGBA",
-      "coverage": 0.5955066680908203,
-      "variance": 3203.2589663708163,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "a002bdf93bb70f9bb30e014007ba6091aefb29d1b1709c76f9fe663b0df5e870"
-    },
-    {
-      "path": "assets/me/confused.png",
-      "size": [
-        1024,
-        1536
-      ],
-      "mode": "RGBA",
-      "coverage": 0.29140472412109375,
-      "variance": 2888.5593463427736,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "52905c4d2b20955f86577c03389c0fd2b1ef4c54b4437ab5b708d24bccc8d080"
-    },
-    {
-      "path": "assets/me/drinking-coffee.png",
-      "size": [
-        887,
-        1774
-      ],
-      "mode": "RGBA",
-      "coverage": 0.3598095501983428,
-      "variance": 2544.6759553891766,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "a7f581c800e2ec7e3218a8ae62a0a7f674a33227db1e2421d4544d1774bffa8d"
-    },
-    {
-      "path": "assets/me/explaining.png",
-      "size": [
-        1024,
-        1536
-      ],
-      "mode": "RGBA",
-      "coverage": 0.2729256947835286,
-      "variance": 2986.140273692711,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "2c26aa25f93373d167dbe5bbed15611452361cf6437a2e8de82eaf671d632e8e"
-    },
-    {
-      "path": "assets/me/facepalm.png",
-      "size": [
-        1024,
-        1536
-      ],
-      "mode": "RGBA",
-      "coverage": 0.28648821512858075,
-      "variance": 2857.27403657164,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "6f8394cdd61298a216f1cb91c17a93cb76a2d4f95abb7615a02e1812f70ae0cd"
-    },
-    {
-      "path": "assets/me/frustrated.png",
-      "size": [
-        1024,
-        1535
-      ],
-      "mode": "RGBA",
-      "coverage": 0.27471625610749184,
-      "variance": 2985.1809424530074,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "38686437e65c1180fa982008bde53204f96691c5d002a51405fee0b4e2d4ba56"
-    },
-    {
-      "path": "assets/me/holding-laptop.png",
-      "size": [
-        1024,
-        1536
-      ],
-      "mode": "RGBA",
-      "coverage": 0.2658392588297526,
-      "variance": 3536.4120568910885,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "50589ad84cf9a137687eef0c1273efbcbac61aab712dc39c144fa2dbde0928b3"
-    },
-    {
-      "path": "assets/me/holding-phone.png",
-      "size": [
-        1024,
-        1536
-      ],
-      "mode": "RGBA",
-      "coverage": 0.277096430460612,
-      "variance": 3273.209696126236,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "e27d7a72d518a76d744854dbf666c5cb773541422d075039c05cf9660f3dfe4a"
-    },
-    {
-      "path": "assets/me/laughing.png",
-      "size": [
-        1024,
-        1536
-      ],
-      "mode": "RGBA",
-      "coverage": 0.2918891906738281,
-      "variance": 3537.4797468667944,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "af0b4d68c5cecbdf4e5c7e1a1dd63b7ce2ed1ae51e4b66e95caf58b54f08a1a6"
-    },
-    {
-      "path": "assets/me/pointing-left.png",
-      "size": [
-        1024,
-        1536
-      ],
-      "mode": "RGBA",
-      "coverage": 0.2754618326822917,
-      "variance": 2909.4509542229434,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "bf2883bd1d2d951de1f8e190acd9ec7409f367bad6f50a73fa9bc67d79b0ed30"
-    },
-    {
-      "path": "assets/me/pointing-right.png",
-      "size": [
-        1024,
-        1536
-      ],
-      "mode": "RGBA",
-      "coverage": 0.25516700744628906,
-      "variance": 3379.9671873252614,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "d17d7e1e315b41d3c892591c5bac963e22749c9239c88b17bbc57992031f4ae7"
-    },
-    {
-      "path": "assets/me/pointing-up.png",
-      "size": [
-        1024,
-        1536
-      ],
-      "mode": "RGBA",
-      "coverage": 0.29521624247233075,
-      "variance": 3254.1988296199374,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "78e84ecf9226310df824fbbcf6ee3b14fb0750b7bb9bd252a16a518e3b3df3ca"
-    },
-    {
-      "path": "assets/me/portrait.png",
-      "size": [
-        1086,
-        1448
-      ],
-      "mode": "RGBA",
-      "coverage": 0.4923638879562081,
-      "variance": 2333.936783231076,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "ca12b8d01a1dd27e50c29bc3cc81caa96a2a9a65c75f899f200e5ab44d0dcc31"
-    },
-    {
-      "path": "assets/me/presenting.png",
-      "size": [
-        1024,
-        1536
-      ],
-      "mode": "RGBA",
-      "coverage": 0.26361719767252606,
-      "variance": 3012.4998413881644,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "c6d6b0aafc64d15d8a1cb818dbdee8e21cd876b9c3c2ca9705a7b0abf4d1c8f5"
-    },
-    {
-      "path": "assets/me/shocked.png",
-      "size": [
-        887,
-        1774
-      ],
-      "mode": "RGBA",
-      "coverage": 0.39614105283761814,
-      "variance": 3254.054975492906,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "8bb15c64e36526068d6a55ef1b933228b260e8f9f8d55a01ce358d076ae14306"
-    },
-    {
-      "path": "assets/me/shrugging.png",
-      "size": [
-        1024,
-        1536
-      ],
-      "mode": "RGBA",
-      "coverage": 0.2899176279703776,
-      "variance": 2889.011266453939,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "07bffc178368f87010fe408c54f96952124c3552ee9b2f69042e4a780b817a23"
-    },
-    {
-      "path": "assets/me/sitting-on-chair.png",
-      "size": [
-        1024,
-        1536
-      ],
-      "mode": "RGBA",
-      "coverage": 0.36711692810058594,
-      "variance": 2821.9616735953696,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "cb121f9eb9708dfa2582869b8aa58fa201c8ce0e9cb4537c67691d77535ec296"
-    },
-    {
-      "path": "assets/me/sitting-on-floor.png",
-      "size": [
-        1145,
-        1374
-      ],
-      "mode": "RGBA",
-      "coverage": 0.4756570876477057,
-      "variance": 3038.9438016253453,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "ce730a732d5bb67436eef58f054a84d5017d1db95ebb5cca126baac534ebb2c3"
-    },
-    {
-      "path": "assets/me/sitting.png",
-      "size": [
-        1145,
-        1374
-      ],
-      "mode": "RGBA",
-      "coverage": 0.49154414802667123,
-      "variance": 3231.916893856224,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "c5d94deece690481ff5614a7a970ca05aa708b3c34fbed01829204612264870f"
-    },
-    {
-      "path": "assets/me/sleeping.png",
-      "size": [
-        1199,
-        1312
-      ],
-      "mode": "RGBA",
-      "coverage": 0.5184020220102118,
-      "variance": 3596.9130535042086,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "7e630c7f7245759ae560f396e43e51f40ca377e213b0bae65a35b388e4e2ddbc"
-    },
-    {
-      "path": "assets/me/smiling.png",
-      "size": [
-        1024,
-        1536
-      ],
-      "mode": "RGBA",
-      "coverage": 0.28247833251953125,
-      "variance": 2748.625465711906,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "1f606b9e9aa61a605d5cc1563337d0d65f83f34b2ef5368d2b8fc523d575f0da"
-    },
-    {
-      "path": "assets/me/standing-casual.png",
-      "size": [
-        1024,
-        1536
-      ],
-      "mode": "RGBA",
-      "coverage": 0.2862122853597005,
-      "variance": 2095.8706109630966,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "ab71f10a23192545f4563c52bd235b98d2a28e2bc4ba50c776153b3fe8ba3ecd"
-    },
-    {
-      "path": "assets/me/standing-confident.png",
-      "size": [
-        1024,
-        1536
-      ],
-      "mode": "RGBA",
-      "coverage": 0.2514686584472656,
-      "variance": 2633.3862581086046,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "ad9b0e618629d063a55aad4af0ade0750a375eff2dd72eac1f658b992725b6e2"
-    },
-    {
-      "path": "assets/me/standing.png",
-      "size": [
-        1024,
-        1536
-      ],
-      "mode": "RGBA",
-      "coverage": 0.2867584228515625,
-      "variance": 3076.892500074661,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "6b93f588bfb2ecacc43151b83139853d074400e4b4ff5bcbf1b8af398de2bc2f"
-    },
-    {
-      "path": "assets/me/thinking.png",
-      "size": [
-        887,
-        1774
-      ],
-      "mode": "RGBA",
-      "coverage": 0.3229632840134779,
-      "variance": 3170.5043977179535,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "ff047a5537a19eb219b65d99e8d19b69c9c4ce81516b5c3ecbfd42026b24bd28"
-    },
-    {
-      "path": "assets/me/tired.png",
-      "size": [
-        887,
-        1774
-      ],
-      "mode": "RGBA",
-      "coverage": 0.3831264322819023,
-      "variance": 2246.4621334732497,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "a0b6f203233b254c44ebf84cb3912feb7b82c16a49c2a41c9d04c4aca804b829"
-    },
-    {
-      "path": "assets/me/walking.png",
-      "size": [
-        1024,
-        1536
-      ],
-      "mode": "RGBA",
-      "coverage": 0.2663688659667969,
-      "variance": 2728.838582095419,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "407d03221b2b123f672f90b043bba819bef4c2d00d7fbdcb8cabcd1a3fca6fc6"
-    },
-    {
-      "path": "assets/me/working-desktop.png",
-      "size": [
-        1199,
-        1312
-      ],
-      "mode": "RGBA",
-      "coverage": 0.4657520748998149,
-      "variance": 3523.513135451701,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "ac351035b725a7cd53cc1671706f2da544c6b3db097802027aa1edca690f9568"
-    },
-    {
       "path": "assets/background/abstract-blue-yellow.png",
       "size": [
         1080,
@@ -398,10 +8,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 2997.415178990853,
+      "variance": 2246.252355222592,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "70ee128ef151f657d45e06d74d9ca6875ef2cbc747c363c28f1468b592a52caf"
+      "sha256": "76ec30942068e9415d46b081f981ee66bc53f1d930e0e21e8b8dd5fcc80f58c5"
     },
     {
       "path": "assets/background/abstract-green-cream.png",
@@ -411,10 +21,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 1956.7254938110434,
+      "variance": 1534.1557403380787,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "93ea0597bf967983449e6a4623956d16f246297f8ac3eb5975009417bc647ca4"
+      "sha256": "b211dc21064c7ed787d6778fe3384756bc63174488d1d0b11106700d5300fd8b"
     },
     {
       "path": "assets/background/abstract-pink-cream.png",
@@ -424,10 +34,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 1812.2278914362953,
+      "variance": 736.0576337215803,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "c2acefec4ac30ce349d6b719a9774e106af926e334ae275f6b3a3b412dec2edf"
+      "sha256": "f3d6571b2927d754db6ee015183cc1ddd11f03f4cc9944339c66fddc0c47c773"
     },
     {
       "path": "assets/background/black-grid.png",
@@ -437,10 +47,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 5454.925531272335,
+      "variance": 54.6873121341499,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "17782a6d8fc670c58d7bc640df8d6215b2cf0c057f14155056544eae4ffcb80a"
+      "sha256": "e25d3e97e7e5d1da29cee55b462cc34b5d1431b72d17d3838f8960c161b22fe7"
     },
     {
       "path": "assets/background/blue-crumpled-paper.png",
@@ -450,10 +60,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 707.3974181511949,
+      "variance": 900.7714858896628,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "0fcaacfd7bfbe05366ad49e3151d017638c879f6bf4cb6821038f98010b7f9aa"
+      "sha256": "e674a525bf349d2aa2b6041b993313526ff52c0736f2db56ca42258d1c34b780"
     },
     {
       "path": "assets/background/blue-grid.png",
@@ -463,10 +73,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 906.3396369294592,
+      "variance": 1470.0764247713084,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "2c5c6c468a28897e042f501f57b14a52c79fe3d0e6d06438fee18c31a5a7a72c"
+      "sha256": "125825363e2322dab2716a13c8f563cda1ad8dfff2e85ecfc8886b10dc8a0c4f"
     },
     {
       "path": "assets/background/blue-notebook.png",
@@ -476,10 +86,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 423.68129351839383,
+      "variance": 1164.294523840173,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "b662bafc943608b913d0b913058aeb54da9e6019c6f9a05119ec9b61f690a08f"
+      "sha256": "9aca695cdb3e1ddc06445c2ffb1cdc3f1550a689c1e29a151e7a745290d16cda"
     },
     {
       "path": "assets/background/blue-sky-clouds.png",
@@ -489,10 +99,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 2063.5740765793585,
+      "variance": 1433.374708072162,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "4a83fe6cc3e55ef08986dd357ebd667f70fb25902444403e5cbbce5225d99cb4"
+      "sha256": "deed0b7accf1415171a680ca9f35ca6749faff3457ef351bb10b36efbc917787"
     },
     {
       "path": "assets/background/cream-grid.png",
@@ -502,10 +112,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 1479.7452352414884,
+      "variance": 173.07269649461168,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "33bbd13c59ff8e40b543d062d938a846d36031e99086f93d6a018e4cb8127736"
+      "sha256": "ba1308575c9fb067fdcc3d3c441afb474869497e3d57e66fbc54460a2347a06e"
     },
     {
       "path": "assets/background/cream-notebook.png",
@@ -515,10 +125,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 486.36694413602,
+      "variance": 407.2677814699963,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "591bf14411747afe1b2b13ceb13d1fc0e75d70886e0b9ababdc7fd85164343dd"
+      "sha256": "eba15037c73f20891f643c0e72f4b8f61e66c51a270284e45d476fa1b9d81b37"
     },
     {
       "path": "assets/background/dotted-paper.png",
@@ -528,10 +138,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 383.50713459503544,
+      "variance": 260.6560779125481,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "068458f7ec1c7af55cb36ba3134b22d957f30ef539c0fcfc161d6fc57867dd46"
+      "sha256": "d07e9ce4436961d101ee63724a5c5fb90af4baa3af32239bb421fc343a7a4846"
     },
     {
       "path": "assets/background/horizontal-ruled-paper.png",
@@ -541,10 +151,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 1591.7797479119047,
+      "variance": 542.3362750654471,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "86569a20337e090d2be0d01f51e82969652f2573822bc16f1f9fcc32540bcf20"
+      "sha256": "faf35342fe8aa935a2625df92b4b9ccc0001d234f9592803ab194da42e7b68d0"
     },
     {
       "path": "assets/background/kraft-paper.png",
@@ -554,10 +164,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 2775.4831147748573,
+      "variance": 3439.102375650836,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "64e8a4d9325f5b014fe228845df43c627d6b72dbf0fc259f98464194fb3a7162"
+      "sha256": "7f96a45b90bf582a6d2993ba79db1f6d2a35e61e9092a0deb6067874df1fab97"
     },
     {
       "path": "assets/background/minimal-white.png",
@@ -567,10 +177,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 5168.249722002715,
+      "variance": 190.17856843634203,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "832036dd311794e713a0d2e8031455168958d3215193f36457911a1c9d2601af"
+      "sha256": "a8b57831dabd43d505bd7d9a84ce6d7bb50e1beedae190525353667748112661"
     },
     {
       "path": "assets/background/newspaper-texture.png",
@@ -580,10 +190,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 779.779700100391,
+      "variance": 755.5380356262855,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "fda59f59412ddbe476c43fbc1ef38f504e6ed4e93321bc4a85078cf9207f46c4"
+      "sha256": "c154c564ba1f7c3c93fb1f8a199de24d42ca553a53a8d97aae15a519f4c77547"
     },
     {
       "path": "assets/background/pastel-stars.png",
@@ -593,10 +203,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 451.1447309080235,
+      "variance": 166.96340504321162,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "be6a3d97f5171812b77a183a7c4d9686004ff3e564bc9c7fa12c700cc6da2b16"
+      "sha256": "abb68fddaeb181b2eeacaae99fc0d388a0cb745eb6e5a2925f03edf56266b407"
     },
     {
       "path": "assets/background/pink-crumpled-paper.png",
@@ -606,10 +216,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 430.19871905286294,
+      "variance": 701.2121381448727,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "1b09a21d65a411977b3ecc434f3dc20569ebe738dfeaca15add68a2c2b7025f6"
+      "sha256": "6155548305e5a14e61cba31d39b875d5e61f0620e640ca5c3c3c145ad3afb8ec"
     },
     {
       "path": "assets/background/pink-grid.png",
@@ -619,10 +229,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 467.4578741312223,
+      "variance": 502.27514370797564,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "5f9da53ab659ab1d9b4555df86ecf0f96ba25d1d16be03d31c1f944d2367e4c0"
+      "sha256": "63b480f30f8bea15098080c0f34a04bc098396a5cc7be6a72c28b593028693cb"
     },
     {
       "path": "assets/background/spiral-blue.png",
@@ -632,10 +242,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 1380.6696987824334,
+      "variance": 3204.8408956365242,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "3a3544feea75f8eced565881a7a4cb929b411ee9f79918f2a6867cb9154a1867"
+      "sha256": "3a59253d6a8915a2717e922f4814976183c0b533f3e500b223fb80911423d940"
     },
     {
       "path": "assets/background/spiral-notebook.png",
@@ -645,10 +255,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 1517.7119838130259,
+      "variance": 827.7749019030233,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "ff31aa81476059b9f4f3ca4b3c6317a837dcc75f58ecf6e9242c6f9197196dc4"
+      "sha256": "fb1ad1e0c3637ef0218189ba6f378d8186ccdf9ef0524219b28d21c4dcd67c9a"
     },
     {
       "path": "assets/background/spiral-pink.png",
@@ -658,10 +268,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 1906.7178762779074,
+      "variance": 1625.1358568110393,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "a2e4b56a323ba8a419ea8954a5f2ea4e3aee417c33c3f20a51397d4e5adac5ba"
+      "sha256": "ec40f03e255b3657e85c1c121f18e6abbaccd405a1125dd74a939f236b624a33"
     },
     {
       "path": "assets/background/spiral-yellow.png",
@@ -671,10 +281,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 3142.962338343785,
+      "variance": 4279.6595471203445,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "8e8e366b6a3e3ecbec2fa882f96979173c83ba5a1eaeaf9956ed15941446468a"
+      "sha256": "08524fb89786be32d796ba106e549be68280368a5c71aaacf4d604a6885631dc"
     },
     {
       "path": "assets/background/sticky-notes.png",
@@ -684,10 +294,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 230.29296958426434,
+      "variance": 325.4594290137075,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "c7fb2e3c279c2bdb46c5d0a781b6bddd5311dbd66cccd5bda0694422024d5c2c"
+      "sha256": "58a8d5f63228e41c39982c535979e9230377bdfb7027e6dbbc15c338642ff2f5"
     },
     {
       "path": "assets/background/vertical-ruled-paper.png",
@@ -697,10 +307,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 746.2222003715339,
+      "variance": 258.582622711123,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "e496382aae82d3ec6221bb8cfd9356c3c1e19a34011a2b703366ba55e8c117f4"
+      "sha256": "1a689abfd54b6bb6898f086aa73d4c4ea44b1281e32b311804c2986b0e4a9181"
     },
     {
       "path": "assets/background/vintage-paper.png",
@@ -710,10 +320,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 1426.5557445357363,
+      "variance": 2481.822008840856,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "0a3198a9eaf6cecfb75bf8abe69c93a6ed05204e04c1be66af8fe74c8e581dc1"
+      "sha256": "eef6fecacaf85438431643429699d6ea4b0dddb9e92954aa36919d65ef544b32"
     },
     {
       "path": "assets/background/white-crumpled-paper.png",
@@ -723,10 +333,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 12.281823230656673,
+      "variance": 24.463612523204706,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "0cd44cca5f8ef8917ff0cb81860f0c65b62389d3f05f05fccdd5b18724de1f20"
+      "sha256": "21d1301986e69d147a3e6adfcd24c617dec63108b2091098862667b485b741d6"
     },
     {
       "path": "assets/background/white-grid.png",
@@ -736,10 +346,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 267.2009903007069,
+      "variance": 227.09929994370367,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "86f27b457aa3ec64e09c8c32baf5a00f64127ee779bacb5dad80e5c89b381e4f"
+      "sha256": "700ff724f5ed6787b015c136c6508659373135363b0c95348444917efb98c5c2"
     },
     {
       "path": "assets/background/white-notebook.png",
@@ -749,10 +359,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 641.6775518603347,
+      "variance": 150.15051453332097,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "2bf237d290ef74592adf7aea5797eff8c0ffb6901eb3ac0672d8c81447a58613"
+      "sha256": "989850767d081649ec1ab75557964d6a5b9cd2d6fe35289c48452ef65bb5a351"
     },
     {
       "path": "assets/background/yellow-crumpled-paper.png",
@@ -762,10 +372,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 4327.768827762774,
+      "variance": 4561.663214578511,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "9c169173c9fffaf6f17c3a610658ba74eccbcd62721d97c3e7d9af48db3ecb1c"
+      "sha256": "aa244da85836de09ea5b2c8fe3e6ddb300dd0b730bc26b0e1ad1b59c7f8d284a"
     },
     {
       "path": "assets/background/yellow-grid.png",
@@ -775,10 +385,10 @@
       ],
       "mode": "RGBA",
       "coverage": 1.0,
-      "variance": 2293.939988692094,
+      "variance": 1466.089227568711,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "60988f79d9344a8e96a9f5477b1c08953fc607093afc155faf739d99568f7010"
+      "sha256": "f8056861991aca8ad2bbd4a2ead5bb4e24af7b067652eeec6ba4d88666e0c6e1"
     },
     {
       "path": "assets/stickers/arrows.png",
@@ -787,11 +397,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.07072067260742188,
-      "variance": 1498.4699318484497,
+      "coverage": 0.17155838012695312,
+      "variance": 5049.273355385449,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "0ae6e16c8c080d995176ca65cd7973a2fe8aff93c60f83c5496959257d29dd84"
+      "sha256": "3e7e5fc90bf85db9177a2a491255c9fe19c86f825b9a3d8209cd63eca0f06c39"
     },
     {
       "path": "assets/stickers/books.png",
@@ -800,11 +410,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.14346694946289062,
-      "variance": 6596.787725960668,
+      "coverage": 0.21537017822265625,
+      "variance": 4506.629861837291,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "97729959ef5421a6fe26ef6f725080051b49b4928957d52db4b4f416e03cd421"
+      "sha256": "fc7aea7911ee18a07be9f6797db108f887504ba09db9249fec4ec324ade0a6cb"
     },
     {
       "path": "assets/stickers/brain.png",
@@ -813,11 +423,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.14626312255859375,
-      "variance": 7550.225814899905,
+      "coverage": 0.14601898193359375,
+      "variance": 3272.827085360749,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "7b7cf501c460d54bb4c72fe4b0c4c0e1716d01a98c7402bf6b0e7d31d37e93c4"
+      "sha256": "2b0a30a4b8bfc4cabcefc10fddb2e29742f9dee0511951deb840f0f6c882b6a6"
     },
     {
       "path": "assets/stickers/briefcase.png",
@@ -826,11 +436,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.1087188720703125,
-      "variance": 6712.249434407167,
+      "coverage": 0.15375137329101562,
+      "variance": 4216.515177327332,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "abd484b5486b948c62767a28637e7ff1884625ba772208788bb82c0861a911ac"
+      "sha256": "abb7472f6fcc930d53b0dbc7fd8db9851a26b956a9e4ff3523632724aa102452"
     },
     {
       "path": "assets/stickers/bug.png",
@@ -839,11 +449,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.14142227172851562,
-      "variance": 7454.3595551215385,
+      "coverage": 0.15334320068359375,
+      "variance": 5168.574050290141,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "405ad0c6839e239726480c432e104df1df7570972f38c966464ca42916554673"
+      "sha256": "5c9aa91aa8e3aecc1e1f93c1e6efe9bc1d054902b254068d0ca006d43d3f3841"
     },
     {
       "path": "assets/stickers/burger.png",
@@ -852,11 +462,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.10062026977539062,
-      "variance": 1383.5340189106375,
+      "coverage": 0.15087509155273438,
+      "variance": 6561.348843827513,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "dfd781cc2156df069477ee224946b03484e07f93c369793ec90d7ac666de79b8"
+      "sha256": "6a01b4e9d9aada3868b232e83c9aee601b2a4b9a58c07124d4e36c7ff44f263b"
     },
     {
       "path": "assets/stickers/calendar.png",
@@ -865,11 +475,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.09738922119140625,
-      "variance": 1354.147066184187,
+      "coverage": 0.3073539733886719,
+      "variance": 4226.876836436472,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "b261219b44d2b5343ebdd402c5cf1c20a4656d30f0cd05447162950dc27a6593"
+      "sha256": "3949a545276b9449e5bd9727262925cfe14bfe4ffa46a1fdcf473af93bb3a6f7"
     },
     {
       "path": "assets/stickers/camera.png",
@@ -878,11 +488,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.07328414916992188,
-      "variance": 2240.801806810036,
+      "coverage": 0.18726730346679688,
+      "variance": 5302.412772648348,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "1d7540e100d466ab66ce063ed2dac8850072a8bd316303d31f4a6e6442d03743"
+      "sha256": "36b88fe6f30d7d88a4b78896cbb1244424089f111bdb94f1b8cfbb0859bbc689"
     },
     {
       "path": "assets/stickers/check-mark.png",
@@ -891,11 +501,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.11101531982421875,
-      "variance": 6597.097843114751,
+      "coverage": 0.10012054443359375,
+      "variance": 4481.542632512744,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "40439eb32abb05dc743abe982754a5350a798ef0e00060719f1f9bc8699ea6b7"
+      "sha256": "ad9aea7bec9f42b5c37fec0adec52744a9f237b5983a7fbd8d5a35d2819651e2"
     },
     {
       "path": "assets/stickers/clock.png",
@@ -904,11 +514,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.151641845703125,
-      "variance": 7833.76132171904,
+      "coverage": 0.3673286437988281,
+      "variance": 3710.868215483039,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "058c4d0639ea3d306f131164788d9da963493ce298c4a8bff571869593508c7e"
+      "sha256": "41e484227f5a4fbc787980801ccb9897fc46e34678316acfe7c89a13b4ee3dc3"
     },
     {
       "path": "assets/stickers/cloud-computing.png",
@@ -917,11 +527,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.14823150634765625,
-      "variance": 3782.38529850734,
+      "coverage": 0.140869140625,
+      "variance": 5194.422929508856,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "2ec089bdcd3662e27bb89be3359fbdccc8eca3e936d70c9d00d6aac4dccbc410"
+      "sha256": "bf0db71bc4696a4d73534e0b316f2c29fe9d99634f386218c237a169c4e82530"
     },
     {
       "path": "assets/stickers/code-editor.png",
@@ -930,11 +540,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.14278411865234375,
-      "variance": 3629.7726398089126,
+      "coverage": 0.28881072998046875,
+      "variance": 3929.130474700114,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "227fe2fd8056e4d81e4d51ac1c97cc637b003e452915270b712c82e6737d7fc5"
+      "sha256": "9f5bb28e73cd84b8864a47c0275e5db9c7a236069e827ae77583103cf70b70a8"
     },
     {
       "path": "assets/stickers/coffee-cup.png",
@@ -943,11 +553,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.14805984497070312,
-      "variance": 6961.762559593362,
+      "coverage": 0.19993209838867188,
+      "variance": 4216.64562288087,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "ddf239205151a3ca352d62d494fd63ba7c7cd0a473bc986b138a118d770ff84f"
+      "sha256": "ec704bbcd5574fad4d6db4e1770167e112c8d14a56c5c216130d12ae96c3873b"
     },
     {
       "path": "assets/stickers/cross-mark.png",
@@ -956,11 +566,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.10449981689453125,
-      "variance": 6550.0174282593725,
+      "coverage": 0.11785125732421875,
+      "variance": 7689.3397813494275,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "e1b1817254f3e85565ac1fad7a1736b4a9bd548611b2efcb323933290c55e083"
+      "sha256": "f22d82f78e1db658e013c94337d5e8b78f40727e2480cb91ed4915e751d3d671"
     },
     {
       "path": "assets/stickers/crown.png",
@@ -969,11 +579,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.10548019409179688,
-      "variance": 7833.711722182505,
+      "coverage": 0.12888717651367188,
+      "variance": 5351.036149992563,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "2bd845011ff29e5dcbee820d4a138eaee4ffff2acb6ea69935669cb79aea0db6"
+      "sha256": "4e6e9ba2234deceed42e0c696d749b34f955313471d32a0fb7c22eccbfe4c803"
     },
     {
       "path": "assets/stickers/database.png",
@@ -982,11 +592,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.14418411254882812,
-      "variance": 3767.4120964164263,
+      "coverage": 0.22418594360351562,
+      "variance": 4804.733749890516,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "c50864a9d23494e57117efdd53cc864523fc43e471b6df839337f6a3c0eace95"
+      "sha256": "cb4dae5152a7f6633754cf076a2217fd69b561eaf99dddfca60bcc43b86a3bbd"
     },
     {
       "path": "assets/stickers/desktop-computer.png",
@@ -995,11 +605,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.13228988647460938,
-      "variance": 3347.5859565456035,
+      "coverage": 0.17655181884765625,
+      "variance": 3496.346236329299,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "7094ea6b779bdd47de8254a635c8de6480235afab0f696003884e5429d72f262"
+      "sha256": "f4831eab1b14ce7ba419b12c86bbf1d86bf4f81bdc877be8b0a01a03e84215f2"
     },
     {
       "path": "assets/stickers/error-window.png",
@@ -1008,11 +618,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.13017654418945312,
-      "variance": 7236.841089681577,
+      "coverage": 0.15186691284179688,
+      "variance": 4312.3901366051805,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "83e4f3ea4c1f8436ff10f94f8ea0d413714205d77e171f53ac13e5771b2f342b"
+      "sha256": "b8f089ebc3fc13674141f0b9d0c1135a897d50e8328d85d58996a89f641a2884"
     },
     {
       "path": "assets/stickers/exclamation-marks.png",
@@ -1021,11 +631,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.11156463623046875,
-      "variance": 8052.261798844186,
+      "coverage": 0.17862701416015625,
+      "variance": 6080.287416567171,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "b43dfd782364c2ab02b5aeaceada22a160865437492bf6555830e7a9970f6d08"
+      "sha256": "e9f6ea9628c3b94a45ad84992a87abbf06bc2c6d6045c316f42b47fa22c3d718"
     },
     {
       "path": "assets/stickers/fire.png",
@@ -1034,11 +644,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.11844635009765625,
-      "variance": 6335.579654652902,
+      "coverage": 0.19960784912109375,
+      "variance": 4734.767852889168,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "413d940578791a910fdc167865194c40679340f28d51a9c2619a6d77f94e908d"
+      "sha256": "a603b7ae5d98e90badf0e7145328b8b7cc282dd3d7b904b03fd4e8d009bab61c"
     },
     {
       "path": "assets/stickers/graduation-cap.png",
@@ -1047,11 +657,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.14345550537109375,
-      "variance": 7250.061526552521,
+      "coverage": 0.16649627685546875,
+      "variance": 3754.256014961594,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "c5567c9505804452e061772194270f0c420507b51162c213c470f4501460ff72"
+      "sha256": "6f0caf2842605ec07d8721384bf53b885aa0ba8db823c594b8ba5f7d46f18f75"
     },
     {
       "path": "assets/stickers/headphones.png",
@@ -1060,11 +670,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.07908248901367188,
-      "variance": 3144.537173949492,
+      "coverage": 0.24344635009765625,
+      "variance": 4180.398660264068,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "f6526647c66dd37d838e31c1a03c604a75741d1afd24574b7267914767f59443"
+      "sha256": "dbc3e4317032fc02f87c5bee05fb3685d16460fb2d26d8dcda415c17aa972084"
     },
     {
       "path": "assets/stickers/heart.png",
@@ -1073,11 +683,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.09915542602539062,
-      "variance": 7174.275508564851,
+      "coverage": 0.2304229736328125,
+      "variance": 2734.335770903906,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "5f825480cc72532b458a1ae81c32b99d3e76bfb10f4f8b584d862a58009d20fd"
+      "sha256": "54ce55f3607be293252543c134dc8f6c71ed82b1536c8b7f1e8292370ef73755"
     },
     {
       "path": "assets/stickers/keyboard.png",
@@ -1086,11 +696,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.14287567138671875,
-      "variance": 3192.3094452921873,
+      "coverage": 0.176483154296875,
+      "variance": 4840.905220341264,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "9e553e2e94b93e29d5d4aa23c078fdd6c92318077211863b0504a1f3c879e884"
+      "sha256": "30adb66ebafb06149dc369ba6474adaebb266906dd337eb7a4fb37eec64537f3"
     },
     {
       "path": "assets/stickers/laptop.png",
@@ -1099,11 +709,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.14935302734375,
-      "variance": 2823.685558643377,
+      "coverage": 0.18546676635742188,
+      "variance": 3494.0638618470343,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "c4fa425d8c088b2e6bdcd2a973f8d3fbcf708edf5d0d0826f3d8e322455c0f8d"
+      "sha256": "02dd0932d945ade55558d581cd235e91cd02b2a40055552262fab477b5e91447"
     },
     {
       "path": "assets/stickers/light-bulb.png",
@@ -1112,11 +722,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.14115524291992188,
-      "variance": 6844.004284825628,
+      "coverage": 0.21821975708007812,
+      "variance": 4832.67664745616,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "406728c19cc5a7ccafc0475de18e3f3ae77b34d16f3902558cec8ffcae391061"
+      "sha256": "ecff5d6ef7cc01f3b498556ef200963193c17c9a361d51eb895b886aa5f8d235"
     },
     {
       "path": "assets/stickers/lightning.png",
@@ -1125,11 +735,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.060771942138671875,
-      "variance": 1159.0747982853713,
+      "coverage": 0.16973114013671875,
+      "variance": 4194.616853343955,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "4a828722d65a52632459e262c0bc7c0b9449ca500dffc5f6f0bbe4a9de083783"
+      "sha256": "7f7c9fde2dde72793b9bbde9da564c0ccac15697a2f111bcb8404274e277d04b"
     },
     {
       "path": "assets/stickers/microphone.png",
@@ -1138,11 +748,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.07361602783203125,
-      "variance": 2194.2933191833963,
+      "coverage": 0.18492507934570312,
+      "variance": 4445.366384185482,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "eb0ebb5aa618d56d7ed0b4932cd55a963080bc75a979500d2132846c3ca20058"
+      "sha256": "3d00a733a08e83455ea3c33243413e72acf6e9123b9436a5b8d729cbed902002"
     },
     {
       "path": "assets/stickers/money.png",
@@ -1151,11 +761,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.15238571166992188,
-      "variance": 6686.195572279438,
+      "coverage": 0.15087890625,
+      "variance": 5288.3363594469465,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "e858ee5e8830a0065205069b7f4650d744292a1456877f73770482b7ed20800d"
+      "sha256": "b4978cafe23ee72c03f801e7661f893daa91e3b7d38795fad9e61153800b425c"
     },
     {
       "path": "assets/stickers/mouse.png",
@@ -1164,11 +774,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.13322067260742188,
-      "variance": 2886.691755486429,
+      "coverage": 0.12885665893554688,
+      "variance": 3711.083182376917,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "5c773fc7036cc332b6bc37bcef9868a9fc92548c7977f0cc13c74f5caab74b2f"
+      "sha256": "c189e244f830cafb50dfa990862bff1009ebf6bb1f47579d564161f41dd479cf"
     },
     {
       "path": "assets/stickers/pizza.png",
@@ -1177,11 +787,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.07649993896484375,
-      "variance": 3481.656050977664,
+      "coverage": 0.18631744384765625,
+      "variance": 5276.770826171773,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "5904432de7ca7d3bb33875058546ff9f9d0993ef81d42a941b6f139e6d97ca1c"
+      "sha256": "904b3104d33b51c0bffd9d0ef6c93c4af8f05f69932d1c3c9d694719185c3672"
     },
     {
       "path": "assets/stickers/question-marks.png",
@@ -1190,11 +800,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.06125640869140625,
-      "variance": 1330.8863993871566,
+      "coverage": 0.15317153930664062,
+      "variance": 5165.576722294073,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "106c25551e1b959f96adec97aba4fda2c66641b36633458725d23878aa3195ad"
+      "sha256": "c5d237424fc70a151b672aa89bfb1dac5f24231aa733344d1a34a8ba67aba377"
     },
     {
       "path": "assets/stickers/rocket.png",
@@ -1203,11 +813,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.1122589111328125,
-      "variance": 6311.857223458347,
+      "coverage": 0.10296630859375,
+      "variance": 3962.855062218776,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "741ce947db6369c7f10f3d0ce72cf7e204bf06106913b8645222b67a551a51e5"
+      "sha256": "e687f41a1102ddbedd1b81e5a1b76a6f8ae38c2fbe06d2bf3f6d96db39d221bb"
     },
     {
       "path": "assets/stickers/server.png",
@@ -1216,11 +826,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.12635421752929688,
-      "variance": 2997.957780886792,
+      "coverage": 0.2905769348144531,
+      "variance": 4640.309691122834,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "79998aa66d1b7b2b0d8d5e22141bfed9dafa33db30788450c93bb1966c4bd5fe"
+      "sha256": "560905f9cde3a83c82156ea63209f6d02575f69d84ce20d2252627fb67d041a5"
     },
     {
       "path": "assets/stickers/smartphone.png",
@@ -1229,11 +839,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.13956069946289062,
-      "variance": 2999.556517682073,
+      "coverage": 0.23908233642578125,
+      "variance": 3456.4604747215717,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "86367288dfcf60ee2f2a3a9764c71e25fa771361cb1057c12fa2f78c1f653d1f"
+      "sha256": "6e7b69c53ccb1ac356e54f309196d512f5e7d5a548a888c77c11eacc86175907"
     },
     {
       "path": "assets/stickers/stars.png",
@@ -1242,11 +852,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.0703125,
-      "variance": 1551.9887396229637,
+      "coverage": 0.15552520751953125,
+      "variance": 4809.953316161774,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "a6ddd2a489a08190b94335a2343147fbdf89d29e171c072a988d9eaa34294b95"
+      "sha256": "56bcc93721fd0f633276a8be7acca4e3c065b6b87e666c1ec63cadfec0d40474"
     },
     {
       "path": "assets/stickers/terminal-window.png",
@@ -1255,11 +865,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.13525009155273438,
-      "variance": 3462.380223325898,
+      "coverage": 0.1756591796875,
+      "variance": 4009.3413074578375,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "ac4d745bc2091eec4e196dd0e752dd93a9c68bf203de02913ade77cff2301f92"
+      "sha256": "cbf756a6b01addf6f6e2801e37641fc758c05547ee92d9740fb764b5c8239f8d"
     },
     {
       "path": "assets/stickers/trophy.png",
@@ -1268,11 +878,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.10941696166992188,
-      "variance": 7007.640070098351,
+      "coverage": 0.24811935424804688,
+      "variance": 6759.660964576676,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "96b604d57d3608955d7336e15285d1fcd570651181457f159c6c362bf4caaf5c"
+      "sha256": "0985e5807ba912bac7b57a12586a20cc15104e02d127481e87de1df4dda21e24"
     },
     {
       "path": "assets/stickers/warning-sign.png",
@@ -1281,11 +891,11 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.1503753662109375,
-      "variance": 6756.706407178498,
+      "coverage": 0.16353225708007812,
+      "variance": 4995.749379449431,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "dab24eb4284d9fc77f52f8ed429fb9d3bd8a1afe3b5271be9bf4ce8db3ac0601"
+      "sha256": "747d04a5ac39faac2feccaa471dfd7e40648b3589fc469612f2488a424b7f39b"
     },
     {
       "path": "assets/stickers/wi-fi.png",
@@ -1294,635 +904,271 @@
         512
       ],
       "mode": "RGBA",
-      "coverage": 0.11783218383789062,
-      "variance": 5974.94044958619,
+      "coverage": 0.11632537841796875,
+      "variance": 4054.6173036980945,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "ae61cd36231f505f8bbaa004dd815f4e9bf812bf1cf7bf2b24d258c526c80c5f"
-    },
-    {
-      "path": "assets/memes/angry-cat-laptop.png",
-      "size": [
-        512,
-        512
-      ],
-      "mode": "RGBA",
-      "coverage": 0.17105865478515625,
-      "variance": 2765.7721516941488,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "574c6df3008021bdb4a24e88e44748ca89170126159cb92a60fa3481937e8aff"
+      "sha256": "ac76c6b864408286058fc714ea8484b31554770ad21cc46beabb6c2ebd9a5754"
     },
     {
       "path": "assets/memes/angry-cat.png",
       "size": [
-        512,
-        512
+        768,
+        768
       ],
       "mode": "RGBA",
-      "coverage": 0.14633941650390625,
-      "variance": 5692.575491302964,
+      "coverage": 0.3509148491753472,
+      "variance": 4566.205823646978,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "8c5562b8dd3f6562c0887b5a7a357ea103d7aa14759406619d113bdf1345419d"
-    },
-    {
-      "path": "assets/memes/awkward-meeting.png",
-      "size": [
-        512,
-        512
-      ],
-      "mode": "RGBA",
-      "coverage": 0.17393875122070312,
-      "variance": 4331.045318562322,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "47d180073b2ab95660b10b88ef9c0acdef422e8e546884fdd7d618aee20c0803"
+      "sha256": "ed887739cbe42964ecee75d17c621be88968263d661298e175a025e1e340b741"
     },
     {
       "path": "assets/memes/awkward-reaction.png",
       "size": [
-        512,
-        512
-      ],
-      "mode": "RGBA",
-      "coverage": 0.173675537109375,
-      "variance": 5133.564330803156,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "b83d0298c69036fd8b9a5841d43f89013733716692fa3bc4a0fe303d540c1806"
-    },
-    {
-      "path": "assets/memes/awkwardness.png",
-      "size": [
         768,
         768
       ],
       "mode": "RGBA",
-      "coverage": 0.4937150743272569,
-      "variance": 3707.0409487933834,
+      "coverage": 0.3284539116753472,
+      "variance": 2812.810050403599,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "bd24961737723496e6b4c60cdb664a7b82ad2e30fb7df6d9fbb65a3184ff3b21"
+      "sha256": "755d7bee2cdfda9b7388f7451c2f02b7b39224732965af2fee4c48c1116f0738"
     },
     {
       "path": "assets/memes/broken-computer-reaction.png",
       "size": [
-        512,
-        512
+        768,
+        768
       ],
       "mode": "RGBA",
-      "coverage": 0.17354583740234375,
-      "variance": 4511.046526650345,
+      "coverage": 0.3433159722222222,
+      "variance": 3613.780877362924,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "b265b21935c9653f010dce5b6a86491aff4957f55fa583790210106faf90f420"
-    },
-    {
-      "path": "assets/memes/broken-laptop-reaction.png",
-      "size": [
-        512,
-        512
-      ],
-      "mode": "RGBA",
-      "coverage": 0.1739349365234375,
-      "variance": 2922.268289158808,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "ab54873113547ef24bd7ca0df16db4f05bc002560f762e8d349496aa3e9c08f0"
+      "sha256": "c4f3fc4c2c6739115618ff24b3f848b94866d3ed445cdf6563937530475056fe"
     },
     {
       "path": "assets/memes/cat-glasses.png",
       "size": [
-        512,
-        512
+        768,
+        768
       ],
       "mode": "RGBA",
-      "coverage": 0.14583969116210938,
-      "variance": 6201.214230805682,
+      "coverage": 0.3853098551432292,
+      "variance": 4060.9505945541714,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "ef5fcea7283839df50744bb9460c576dcfb328a4e378ecd7c949f1ac3458687d"
+      "sha256": "1f01d90413ee6b5f8046e7cc8ecf217b67719666d0572aed8aec53c6b946b12b"
     },
     {
       "path": "assets/memes/cat-laptop.png",
       "size": [
-        512,
-        512
+        768,
+        768
       ],
       "mode": "RGBA",
-      "coverage": 0.15641021728515625,
-      "variance": 4714.787395536509,
+      "coverage": 0.3410525851779514,
+      "variance": 4291.521298844505,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "fec255bb01df237b8b93a2bd7522ccd8e03d7a475a0b8be6820b87e36c6c0ce8"
+      "sha256": "cb127320c60d7d3cdc03bf2dc5d435f39c58c30854fc0f88b55fe9cb76e12dbc"
     },
     {
       "path": "assets/memes/celebrating-cat.png",
       "size": [
-        512,
-        512
+        768,
+        768
       ],
       "mode": "RGBA",
-      "coverage": 0.14967727661132812,
-      "variance": 5980.703285401207,
+      "coverage": 0.3665110270182292,
+      "variance": 4767.815437637307,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "e10b669727dfa99e7fdcbb951b93ec08797d108f61943793dc17a6dc7d625afd"
+      "sha256": "9b96a9a9b786a5c76d20e3146ec24b0f33706cc2fc9586a08d1a1c7b30b22d31"
     },
     {
       "path": "assets/memes/celebrating-programmer.png",
       "size": [
-        512,
-        512
-      ],
-      "mode": "RGBA",
-      "coverage": 0.17366409301757812,
-      "variance": 4219.631062826974,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "08115cd30f072e565cc2b06ed259de8f72d15db61b6a137b14b8bbe70c8107a4"
-    },
-    {
-      "path": "assets/memes/celebration.png",
-      "size": [
         768,
         768
       ],
       "mode": "RGBA",
-      "coverage": 0.4937150743272569,
-      "variance": 3706.5387445805586,
+      "coverage": 0.3690321180555556,
+      "variance": 7023.900772984008,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "75aaf1b818cf71db85cd0f21d4772a755d5b29bb901a29de79595af6c7edb44b"
-    },
-    {
-      "path": "assets/memes/confetti-cat.png",
-      "size": [
-        512,
-        512
-      ],
-      "mode": "RGBA",
-      "coverage": 0.17286300659179688,
-      "variance": 2010.3058008965377,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "e55d463b66f923cea056283a0d8668b2e4857ba7f77d624aec263c78bd6fdce0"
-    },
-    {
-      "path": "assets/memes/confused-cat-desk.png",
-      "size": [
-        512,
-        512
-      ],
-      "mode": "RGBA",
-      "coverage": 0.17286300659179688,
-      "variance": 2699.2682112174234,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "c2ac738d2c67efb1af11f8e74df337c3941c8e381c835f228b75f07ab4da060c"
+      "sha256": "8475fb10fd4671a30649eb387095174e69dc966ce9618077e69c0dbb89bf0b87"
     },
     {
       "path": "assets/memes/confused-cat.png",
       "size": [
-        512,
-        512
+        768,
+        768
       ],
       "mode": "RGBA",
-      "coverage": 0.156005859375,
-      "variance": 5801.513552741871,
+      "coverage": 0.3281911214192708,
+      "variance": 3636.2391722824004,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "2de64f8332e867833cae828bda65862938be0ac732197cbf5993b7ab23845d36"
+      "sha256": "4c4c11a0a6b7bc8ed5d0d0ccf76aabc5dc1d192422967519c9521a4a85105973"
     },
     {
       "path": "assets/memes/confused-monkey.png",
       "size": [
-        512,
-        512
-      ],
-      "mode": "RGBA",
-      "coverage": 0.17381668090820312,
-      "variance": 4673.401329867992,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "465cc044882cc35f92b4ccb3fd9d2ea29883d8ca8d76335f4be7ce18fa503a56"
-    },
-    {
-      "path": "assets/memes/confused-programmer.png",
-      "size": [
-        512,
-        512
-      ],
-      "mode": "RGBA",
-      "coverage": 0.1739501953125,
-      "variance": 4257.988939084622,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "4a0a5e29ee3ac27425e42880bf41cb74fb2aad5289d5d59e16e0beaca50e6c1f"
-    },
-    {
-      "path": "assets/memes/confusion.png",
-      "size": [
         768,
         768
       ],
       "mode": "RGBA",
-      "coverage": 0.4937150743272569,
-      "variance": 3705.600725008502,
+      "coverage": 0.3532070583767361,
+      "variance": 2209.4082853466293,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "e83c663abbaad7eca8e1da28ec988031d45c62768826cd77945393d7460e955b"
-    },
-    {
-      "path": "assets/memes/crash-reaction.png",
-      "size": [
-        512,
-        512
-      ],
-      "mode": "RGBA",
-      "coverage": 0.17390060424804688,
-      "variance": 4084.3272322875887,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "22b47f715ba32ff3a4f6b9a180ca706170df03df7bb358ecdb02b960807ab10a"
+      "sha256": "5161710830757f8854864b6bec9070503f90c8bf9e6123bb7d43ea6cb5824746"
     },
     {
       "path": "assets/memes/crying-cat.png",
       "size": [
-        512,
-        512
+        768,
+        768
       ],
       "mode": "RGBA",
-      "coverage": 0.1542816162109375,
-      "variance": 5895.27878579144,
+      "coverage": 0.3900078667534722,
+      "variance": 4150.393412347328,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "9803a716614435eadfbcaeb4966e88c9116b3733a58aba7dd676b35ffc449de6"
-    },
-    {
-      "path": "assets/memes/crying-code-cat.png",
-      "size": [
-        512,
-        512
-      ],
-      "mode": "RGBA",
-      "coverage": 0.16878128051757812,
-      "variance": 2128.815079846537,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "4d355318802a02b6f6c5e3f527baea15891dfbde44546a931951d578068c0199"
+      "sha256": "7f45245c629cdcde0c992580fef30b648dada804223140944b0938298c85f712"
     },
     {
       "path": "assets/memes/disappointed-cat.png",
       "size": [
-        512,
-        512
-      ],
-      "mode": "RGBA",
-      "coverage": 0.15140914916992188,
-      "variance": 5522.08864074411,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "e3956154b7a7a0c390980c216cdbf9ec7c2d091d24019de753df20305be26125"
-    },
-    {
-      "path": "assets/memes/disappointment.png",
-      "size": [
         768,
         768
       ],
       "mode": "RGBA",
-      "coverage": 0.4937150743272569,
-      "variance": 3709.710848660417,
+      "coverage": 0.3573489718967014,
+      "variance": 4700.455693886216,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "57674e1f5ad136a311654ce7506668e4551acc9bd99495b9540c819f3f7b3177"
+      "sha256": "4fb59708ca43349867a015c8d38791a9b90ca05aafc9b515c0e3f41c93cedde5"
     },
     {
       "path": "assets/memes/dramatic-failure-reaction.png",
       "size": [
-        512,
-        512
+        768,
+        768
       ],
       "mode": "RGBA",
-      "coverage": 0.17376708984375,
-      "variance": 4856.179194706273,
+      "coverage": 0.4126332600911458,
+      "variance": 4292.453346724095,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "adbfada060c61aadce8df20db763104e1838ba3e7f616ea969bddc1dc9c25952"
-    },
-    {
-      "path": "assets/memes/empty-mug-cat.png",
-      "size": [
-        512,
-        512
-      ],
-      "mode": "RGBA",
-      "coverage": 0.16949081420898438,
-      "variance": 1522.2092756298182,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "fb3f5c723420ab04d1f77446bd1d8f5196685879be4937d40a2a3c8cb5ff84a6"
+      "sha256": "f461b736ed89f31710c526d6b4a9884b3d7849f212a220eaed65c44d41de296c"
     },
     {
       "path": "assets/memes/exhausted-programmer.png",
       "size": [
-        512,
-        512
+        768,
+        768
       ],
       "mode": "RGBA",
-      "coverage": 0.17376708984375,
-      "variance": 5260.031041814636,
+      "coverage": 0.2269371880425347,
+      "variance": 5812.309879463469,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "15ce89013934d6837293fcd09fbe24ac9bcd435fc13bc439ce9f55d4091c3b58"
-    },
-    {
-      "path": "assets/memes/facepalm-programmer.png",
-      "size": [
-        512,
-        512
-      ],
-      "mode": "RGBA",
-      "coverage": 0.17394638061523438,
-      "variance": 4483.311500713787,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "3507bc55ab4a1bfe08f94d6360c0c41d51e5f94fb4b1f8c646e18b468a8a1bbb"
+      "sha256": "f3231f30327c3c74d175aabd7e803a43957f632eb454e8a4035f6174eb9193b8"
     },
     {
       "path": "assets/memes/facepalm-reaction.png",
       "size": [
-        512,
-        512
+        768,
+        768
       ],
       "mode": "RGBA",
-      "coverage": 0.17363739013671875,
-      "variance": 5723.869609576291,
+      "coverage": 0.3387095133463542,
+      "variance": 2573.7843655516194,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "fac9f913a8dc65935d4782ebb7c8acea5de2b433200814a206fe01bf42afba4a"
+      "sha256": "9fafdcb8bf2b95a4912edea5192b73f210910f4464d233e197dc9386656014c6"
     },
     {
       "path": "assets/memes/frustrated-programmer.png",
       "size": [
-        512,
-        512
-      ],
-      "mode": "RGBA",
-      "coverage": 0.17357635498046875,
-      "variance": 5038.982429815433,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "3ccdf2aedff5dcf21d5778a6d098db8ad094bee159b821a199879ee8f5e6a659"
-    },
-    {
-      "path": "assets/memes/frustration.png",
-      "size": [
         768,
         768
       ],
       "mode": "RGBA",
-      "coverage": 0.4937150743272569,
-      "variance": 3706.3530500537704,
+      "coverage": 0.2194400363498264,
+      "variance": 2508.9206253092116,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "f6a442461a86cbed86d6f60534848dc663eb83a05db8ee8f8e3682a6cbe9f180"
-    },
-    {
-      "path": "assets/memes/lightbulb-cat.png",
-      "size": [
-        512,
-        512
-      ],
-      "mode": "RGBA",
-      "coverage": 0.17012405395507812,
-      "variance": 2881.35150507592,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "7ce6dc5ef73722a939ea6a88fb3c1d3dc2ef499226885a451f94dfe0259cd04f"
-    },
-    {
-      "path": "assets/memes/oversized-glasses-cat.png",
-      "size": [
-        512,
-        512
-      ],
-      "mode": "RGBA",
-      "coverage": 0.17104339599609375,
-      "variance": 3073.361033876959,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "b26720173b04865314e222dc3fe7d1b04fa4fc5f7e3547ec15a0c6eda84b59b4"
-    },
-    {
-      "path": "assets/memes/peeking-cat.png",
-      "size": [
-        512,
-        512
-      ],
-      "mode": "RGBA",
-      "coverage": 0.17286300659179688,
-      "variance": 2890.6645227840977,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "c87ff95b0ec633af636be0da4ad62e54c721b06815bfc58e45409b9c1817fc0e"
-    },
-    {
-      "path": "assets/memes/sarcasm.png",
-      "size": [
-        768,
-        768
-      ],
-      "mode": "RGBA",
-      "coverage": 0.4937150743272569,
-      "variance": 3704.4629524099146,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "ec6bc0b02d9010021e47e0561948775a91ada7157d1701c34145fbc7b29a92d7"
-    },
-    {
-      "path": "assets/memes/sarcastic-programmer.png",
-      "size": [
-        512,
-        512
-      ],
-      "mode": "RGBA",
-      "coverage": 0.17388153076171875,
-      "variance": 3920.6273390776837,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "88a6673536130eac25b2cb67d00fba6b8a2ccbabe76764dd2dccfc7bd419ff66"
+      "sha256": "40d40e5fb7601914d8055172d64856978e9eba495a32505a7ae0b54765d11fb3"
     },
     {
       "path": "assets/memes/sarcastic-reaction.png",
       "size": [
-        512,
-        512
-      ],
-      "mode": "RGBA",
-      "coverage": 0.17374038696289062,
-      "variance": 4488.666311632319,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "45865ba11a018ba7486fedb8d097d698c55a5d4eb44f7f68918ec47fc25950cc"
-    },
-    {
-      "path": "assets/memes/shock.png",
-      "size": [
         768,
         768
       ],
       "mode": "RGBA",
-      "coverage": 0.4937150743272569,
-      "variance": 3703.360801938466,
+      "coverage": 0.3376532660590278,
+      "variance": 3633.0341308394586,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "dc24275f3ded532aef872e31bb52412e9ce1896b5da9c15807701d3a9de29c8f"
-    },
-    {
-      "path": "assets/memes/shocked-cat-paws.png",
-      "size": [
-        512,
-        512
-      ],
-      "mode": "RGBA",
-      "coverage": 0.16958999633789062,
-      "variance": 3373.3135240253982,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "4759621c2db4d3b2fc879c0b76c93f6db4a870b625a26e75b65ba6d8a5edc07c"
+      "sha256": "360be62b99166d22438cb330607829ad3d6d47e4bda1ffc78a5f57c47cda853e"
     },
     {
       "path": "assets/memes/shocked-cat.png",
       "size": [
-        512,
-        512
+        768,
+        768
       ],
       "mode": "RGBA",
-      "coverage": 0.1531982421875,
-      "variance": 6800.326621873438,
+      "coverage": 0.3520050048828125,
+      "variance": 3419.2839351577054,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "dce4ebcab737a96fee9e704affc2ff49cc48d1fa9976f79d7cb712c5d6e3fd15"
+      "sha256": "ee4ebb1c86bb930480c2b10ee58a0a3b5ccf222220b132bfe476a9398ac0c6f9"
     },
     {
       "path": "assets/memes/shocked-monkey.png",
-      "size": [
-        512,
-        512
-      ],
-      "mode": "RGBA",
-      "coverage": 0.17374420166015625,
-      "variance": 4019.6932749563025,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "ca1157d29b2ce4acf5c0af82494dd029aa29f49255e526086ae71dc13089cf7f"
-    },
-    {
-      "path": "assets/memes/shocked-programmer.png",
-      "size": [
-        512,
-        512
-      ],
-      "mode": "RGBA",
-      "coverage": 0.1739501953125,
-      "variance": 3501.7625906406565,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "3f12b3fbdc5e5cdc674db39be2ad517b96499f1cc8543352ff9efe9c8e12789d"
-    },
-    {
-      "path": "assets/memes/shrugging-cat.png",
-      "size": [
-        512,
-        512
-      ],
-      "mode": "RGBA",
-      "coverage": 0.17286300659179688,
-      "variance": 3350.4794768295283,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "07a8b41409327c1785b36cb7b5a951d0a0a691eef05208d2fc69bc0633244ba1"
-    },
-    {
-      "path": "assets/memes/suspicious-cat.png",
-      "size": [
-        512,
-        512
-      ],
-      "mode": "RGBA",
-      "coverage": 0.15814208984375,
-      "variance": 6473.907042954955,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "019358dac69566fe5c40a556d90f5bc653fc8ec64ae038d38aaf65b7e9cb308c"
-    },
-    {
-      "path": "assets/memes/thinking-cat.png",
-      "size": [
-        512,
-        512
-      ],
-      "mode": "RGBA",
-      "coverage": 0.15111923217773438,
-      "variance": 6104.912680118525,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "71a91d83394b58df3b00294df0455845549dc4f58f59a1dcaed9061fed85f835"
-    },
-    {
-      "path": "assets/memes/thinking.png",
       "size": [
         768,
         768
       ],
       "mode": "RGBA",
-      "coverage": 0.4937150743272569,
-      "variance": 3705.7874166718498,
+      "coverage": 0.3887481689453125,
+      "variance": 3576.7487428307572,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "06049cd7a8e7476c64d76791e7b3c5670c69e2624bca1609df415b409d3fd335"
+      "sha256": "d30aab5b0c040230ffd858b86f17c5939d82caaa934552fa58fa86edea207c50"
     },
     {
-      "path": "assets/memes/tired-programmer.png",
+      "path": "assets/memes/suspicious-cat.png",
       "size": [
-        512,
-        512
+        768,
+        768
       ],
       "mode": "RGBA",
-      "coverage": 0.1739501953125,
-      "variance": 4249.163918470587,
+      "coverage": 0.3581932915581597,
+      "variance": 5301.130050367603,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "c6a9d1762e64561d0ec7778ac1e5f5cec02897409cba600b7123d497a164778f"
+      "sha256": "54fdaa9590e9467f1d35d00691b3680e18b09a433ae122803c998e6b4424ccb0"
     },
     {
-      "path": "assets/memes/trophy-programmer.png",
+      "path": "assets/memes/thinking-cat.png",
       "size": [
-        512,
-        512
+        768,
+        768
       ],
       "mode": "RGBA",
-      "coverage": 0.17394256591796875,
-      "variance": 3851.893837778126,
+      "coverage": 0.3058522542317708,
+      "variance": 5220.60189194738,
       "valid": true,
       "alpha_ok": true,
-      "sha256": "e06c17cc7dbb799435799cd6e236fb1ecacebb5a0ce04d6476ed16afeed7a57a"
-    },
-    {
-      "path": "assets/memes/victory-programmer.png",
-      "size": [
-        512,
-        512
-      ],
-      "mode": "RGBA",
-      "coverage": 0.17394638061523438,
-      "variance": 3803.8777252591603,
-      "valid": true,
-      "alpha_ok": true,
-      "sha256": "9e538f61a7d6840293822f7dfffd083842ec657ee4752c0609c12a1bf236b731"
+      "sha256": "3bc5b6d1f5906d2369b4965cb5002a8f0036894e4190f0f542e1d35db62ff5a7"
     }
   ],
   "duplicates": [],

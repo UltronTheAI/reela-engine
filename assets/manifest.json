@@ -1636,28 +1636,6 @@
       "recommended_sound_effect": "assets/sfx/pop.mp3"
     },
     {
-      "id": "asset_b4984450ad8f",
-      "relative_path": "assets/memes/angry-cat-laptop.png",
-      "category": "meme",
-      "tags": [
-        "angry",
-        "cat",
-        "laptop"
-      ],
-      "availability": "available",
-      "license": "Original procedural asset",
-      "source": "generated locally",
-      "dimensions": [
-        512,
-        512
-      ],
-      "alpha_channel": true,
-      "recommended_animation_presets": [
-        "zoom",
-        "wiggle"
-      ]
-    },
-    {
       "id": "asset_a7192d38e41f",
       "relative_path": "assets/memes/angry-cat.png",
       "category": "meme",
@@ -1669,29 +1647,8 @@
       "license": "Original procedural asset",
       "source": "generated locally",
       "dimensions": [
-        512,
-        512
-      ],
-      "alpha_channel": true,
-      "recommended_animation_presets": [
-        "zoom",
-        "wiggle"
-      ]
-    },
-    {
-      "id": "asset_ffd90c21864e",
-      "relative_path": "assets/memes/awkward-meeting.png",
-      "category": "meme",
-      "tags": [
-        "awkward",
-        "meeting"
-      ],
-      "availability": "available",
-      "license": "Original procedural asset",
-      "source": "generated locally",
-      "dimensions": [
-        512,
-        512
+        768,
+        768
       ],
       "alpha_channel": true,
       "recommended_animation_presets": [
@@ -1706,26 +1663,6 @@
       "tags": [
         "awkward",
         "reaction"
-      ],
-      "availability": "available",
-      "license": "Original procedural asset",
-      "source": "generated locally",
-      "dimensions": [
-        512,
-        512
-      ],
-      "alpha_channel": true,
-      "recommended_animation_presets": [
-        "zoom",
-        "wiggle"
-      ]
-    },
-    {
-      "id": "asset_51f7dc72acde",
-      "relative_path": "assets/memes/awkwardness.png",
-      "category": "meme",
-      "tags": [
-        "awkwardness"
       ],
       "availability": "available",
       "license": "Original procedural asset",
@@ -1753,30 +1690,8 @@
       "license": "Original procedural asset",
       "source": "generated locally",
       "dimensions": [
-        512,
-        512
-      ],
-      "alpha_channel": true,
-      "recommended_animation_presets": [
-        "zoom",
-        "wiggle"
-      ]
-    },
-    {
-      "id": "asset_2028d71d9b22",
-      "relative_path": "assets/memes/broken-laptop-reaction.png",
-      "category": "meme",
-      "tags": [
-        "broken",
-        "laptop",
-        "reaction"
-      ],
-      "availability": "available",
-      "license": "Original procedural asset",
-      "source": "generated locally",
-      "dimensions": [
-        512,
-        512
+        768,
+        768
       ],
       "alpha_channel": true,
       "recommended_animation_presets": [
@@ -1796,8 +1711,8 @@
       "license": "Original procedural asset",
       "source": "generated locally",
       "dimensions": [
-        512,
-        512
+        768,
+        768
       ],
       "alpha_channel": true,
       "recommended_animation_presets": [
@@ -1817,8 +1732,8 @@
       "license": "Original procedural asset",
       "source": "generated locally",
       "dimensions": [
-        512,
-        512
+        768,
+        768
       ],
       "alpha_channel": true,
       "recommended_animation_presets": [
@@ -1838,8 +1753,8 @@
       "license": "Original procedural asset",
       "source": "generated locally",
       "dimensions": [
-        512,
-        512
+        768,
+        768
       ],
       "alpha_channel": true,
       "recommended_animation_presets": [
@@ -1859,71 +1774,8 @@
       "license": "Original procedural asset",
       "source": "generated locally",
       "dimensions": [
-        512,
-        512
-      ],
-      "alpha_channel": true,
-      "recommended_animation_presets": [
-        "zoom",
-        "wiggle"
-      ]
-    },
-    {
-      "id": "asset_d4671294da81",
-      "relative_path": "assets/memes/celebration.png",
-      "category": "meme",
-      "tags": [
-        "celebration"
-      ],
-      "availability": "available",
-      "license": "Original procedural asset",
-      "source": "generated locally",
-      "dimensions": [
         768,
         768
-      ],
-      "alpha_channel": true,
-      "recommended_animation_presets": [
-        "zoom",
-        "wiggle"
-      ]
-    },
-    {
-      "id": "asset_949725454042",
-      "relative_path": "assets/memes/confetti-cat.png",
-      "category": "meme",
-      "tags": [
-        "confetti",
-        "cat"
-      ],
-      "availability": "available",
-      "license": "Original procedural asset",
-      "source": "generated locally",
-      "dimensions": [
-        512,
-        512
-      ],
-      "alpha_channel": true,
-      "recommended_animation_presets": [
-        "zoom",
-        "wiggle"
-      ]
-    },
-    {
-      "id": "asset_b1d55f19d343",
-      "relative_path": "assets/memes/confused-cat-desk.png",
-      "category": "meme",
-      "tags": [
-        "confused",
-        "cat",
-        "desk"
-      ],
-      "availability": "available",
-      "license": "Original procedural asset",
-      "source": "generated locally",
-      "dimensions": [
-        512,
-        512
       ],
       "alpha_channel": true,
       "recommended_animation_presets": [
@@ -1943,8 +1795,8 @@
       "license": "Original procedural asset",
       "source": "generated locally",
       "dimensions": [
-        512,
-        512
+        768,
+        768
       ],
       "alpha_channel": true,
       "recommended_animation_presets": [
@@ -1964,70 +1816,8 @@
       "license": "Original procedural asset",
       "source": "generated locally",
       "dimensions": [
-        512,
-        512
-      ],
-      "alpha_channel": true,
-      "recommended_animation_presets": [
-        "zoom",
-        "wiggle"
-      ]
-    },
-    {
-      "id": "asset_3764e82d6b1b",
-      "relative_path": "assets/memes/confused-programmer.png",
-      "category": "meme",
-      "tags": [
-        "confused",
-        "programmer"
-      ],
-      "availability": "available",
-      "license": "Original procedural asset",
-      "source": "generated locally",
-      "dimensions": [
-        512,
-        512
-      ],
-      "alpha_channel": true,
-      "recommended_animation_presets": [
-        "zoom",
-        "wiggle"
-      ]
-    },
-    {
-      "id": "asset_2f1a4ee7cede",
-      "relative_path": "assets/memes/confusion.png",
-      "category": "meme",
-      "tags": [
-        "confusion"
-      ],
-      "availability": "available",
-      "license": "Original procedural asset",
-      "source": "generated locally",
-      "dimensions": [
         768,
         768
-      ],
-      "alpha_channel": true,
-      "recommended_animation_presets": [
-        "zoom",
-        "wiggle"
-      ]
-    },
-    {
-      "id": "asset_6afdefd39db8",
-      "relative_path": "assets/memes/crash-reaction.png",
-      "category": "meme",
-      "tags": [
-        "crash",
-        "reaction"
-      ],
-      "availability": "available",
-      "license": "Original procedural asset",
-      "source": "generated locally",
-      "dimensions": [
-        512,
-        512
       ],
       "alpha_channel": true,
       "recommended_animation_presets": [
@@ -2047,30 +1837,8 @@
       "license": "Original procedural asset",
       "source": "generated locally",
       "dimensions": [
-        512,
-        512
-      ],
-      "alpha_channel": true,
-      "recommended_animation_presets": [
-        "zoom",
-        "wiggle"
-      ]
-    },
-    {
-      "id": "asset_ace76d49428e",
-      "relative_path": "assets/memes/crying-code-cat.png",
-      "category": "meme",
-      "tags": [
-        "crying",
-        "code",
-        "cat"
-      ],
-      "availability": "available",
-      "license": "Original procedural asset",
-      "source": "generated locally",
-      "dimensions": [
-        512,
-        512
+        768,
+        768
       ],
       "alpha_channel": true,
       "recommended_animation_presets": [
@@ -2085,26 +1853,6 @@
       "tags": [
         "disappointed",
         "cat"
-      ],
-      "availability": "available",
-      "license": "Original procedural asset",
-      "source": "generated locally",
-      "dimensions": [
-        512,
-        512
-      ],
-      "alpha_channel": true,
-      "recommended_animation_presets": [
-        "zoom",
-        "wiggle"
-      ]
-    },
-    {
-      "id": "asset_0a9e5fc51367",
-      "relative_path": "assets/memes/disappointment.png",
-      "category": "meme",
-      "tags": [
-        "disappointment"
       ],
       "availability": "available",
       "license": "Original procedural asset",
@@ -2132,30 +1880,8 @@
       "license": "Original procedural asset",
       "source": "generated locally",
       "dimensions": [
-        512,
-        512
-      ],
-      "alpha_channel": true,
-      "recommended_animation_presets": [
-        "zoom",
-        "wiggle"
-      ]
-    },
-    {
-      "id": "asset_28d3a0692686",
-      "relative_path": "assets/memes/empty-mug-cat.png",
-      "category": "meme",
-      "tags": [
-        "empty",
-        "mug",
-        "cat"
-      ],
-      "availability": "available",
-      "license": "Original procedural asset",
-      "source": "generated locally",
-      "dimensions": [
-        512,
-        512
+        768,
+        768
       ],
       "alpha_channel": true,
       "recommended_animation_presets": [
@@ -2175,29 +1901,8 @@
       "license": "Original procedural asset",
       "source": "generated locally",
       "dimensions": [
-        512,
-        512
-      ],
-      "alpha_channel": true,
-      "recommended_animation_presets": [
-        "zoom",
-        "wiggle"
-      ]
-    },
-    {
-      "id": "asset_5183e4747c24",
-      "relative_path": "assets/memes/facepalm-programmer.png",
-      "category": "meme",
-      "tags": [
-        "facepalm",
-        "programmer"
-      ],
-      "availability": "available",
-      "license": "Original procedural asset",
-      "source": "generated locally",
-      "dimensions": [
-        512,
-        512
+        768,
+        768
       ],
       "alpha_channel": true,
       "recommended_animation_presets": [
@@ -2217,8 +1922,8 @@
       "license": "Original procedural asset",
       "source": "generated locally",
       "dimensions": [
-        512,
-        512
+        768,
+        768
       ],
       "alpha_channel": true,
       "recommended_animation_presets": [
@@ -2238,133 +1943,8 @@
       "license": "Original procedural asset",
       "source": "generated locally",
       "dimensions": [
-        512,
-        512
-      ],
-      "alpha_channel": true,
-      "recommended_animation_presets": [
-        "zoom",
-        "wiggle"
-      ]
-    },
-    {
-      "id": "asset_61e2432b71ae",
-      "relative_path": "assets/memes/frustration.png",
-      "category": "meme",
-      "tags": [
-        "frustration"
-      ],
-      "availability": "available",
-      "license": "Original procedural asset",
-      "source": "generated locally",
-      "dimensions": [
         768,
         768
-      ],
-      "alpha_channel": true,
-      "recommended_animation_presets": [
-        "zoom",
-        "wiggle"
-      ]
-    },
-    {
-      "id": "asset_6842703be717",
-      "relative_path": "assets/memes/lightbulb-cat.png",
-      "category": "meme",
-      "tags": [
-        "lightbulb",
-        "cat"
-      ],
-      "availability": "available",
-      "license": "Original procedural asset",
-      "source": "generated locally",
-      "dimensions": [
-        512,
-        512
-      ],
-      "alpha_channel": true,
-      "recommended_animation_presets": [
-        "zoom",
-        "wiggle"
-      ]
-    },
-    {
-      "id": "asset_0d835d703d2b",
-      "relative_path": "assets/memes/oversized-glasses-cat.png",
-      "category": "meme",
-      "tags": [
-        "oversized",
-        "glasses",
-        "cat"
-      ],
-      "availability": "available",
-      "license": "Original procedural asset",
-      "source": "generated locally",
-      "dimensions": [
-        512,
-        512
-      ],
-      "alpha_channel": true,
-      "recommended_animation_presets": [
-        "zoom",
-        "wiggle"
-      ]
-    },
-    {
-      "id": "asset_588004da159e",
-      "relative_path": "assets/memes/peeking-cat.png",
-      "category": "meme",
-      "tags": [
-        "peeking",
-        "cat"
-      ],
-      "availability": "available",
-      "license": "Original procedural asset",
-      "source": "generated locally",
-      "dimensions": [
-        512,
-        512
-      ],
-      "alpha_channel": true,
-      "recommended_animation_presets": [
-        "zoom",
-        "wiggle"
-      ]
-    },
-    {
-      "id": "asset_882027c04131",
-      "relative_path": "assets/memes/sarcasm.png",
-      "category": "meme",
-      "tags": [
-        "sarcasm"
-      ],
-      "availability": "available",
-      "license": "Original procedural asset",
-      "source": "generated locally",
-      "dimensions": [
-        768,
-        768
-      ],
-      "alpha_channel": true,
-      "recommended_animation_presets": [
-        "zoom",
-        "wiggle"
-      ]
-    },
-    {
-      "id": "asset_20790b91df8e",
-      "relative_path": "assets/memes/sarcastic-programmer.png",
-      "category": "meme",
-      "tags": [
-        "sarcastic",
-        "programmer"
-      ],
-      "availability": "available",
-      "license": "Original procedural asset",
-      "source": "generated locally",
-      "dimensions": [
-        512,
-        512
       ],
       "alpha_channel": true,
       "recommended_animation_presets": [
@@ -2384,50 +1964,8 @@
       "license": "Original procedural asset",
       "source": "generated locally",
       "dimensions": [
-        512,
-        512
-      ],
-      "alpha_channel": true,
-      "recommended_animation_presets": [
-        "zoom",
-        "wiggle"
-      ]
-    },
-    {
-      "id": "asset_83ca339809cc",
-      "relative_path": "assets/memes/shock.png",
-      "category": "meme",
-      "tags": [
-        "shock"
-      ],
-      "availability": "available",
-      "license": "Original procedural asset",
-      "source": "generated locally",
-      "dimensions": [
         768,
         768
-      ],
-      "alpha_channel": true,
-      "recommended_animation_presets": [
-        "zoom",
-        "wiggle"
-      ]
-    },
-    {
-      "id": "asset_37fae3866c63",
-      "relative_path": "assets/memes/shocked-cat-paws.png",
-      "category": "meme",
-      "tags": [
-        "shocked",
-        "cat",
-        "paws"
-      ],
-      "availability": "available",
-      "license": "Original procedural asset",
-      "source": "generated locally",
-      "dimensions": [
-        512,
-        512
       ],
       "alpha_channel": true,
       "recommended_animation_presets": [
@@ -2447,8 +1985,8 @@
       "license": "Original procedural asset",
       "source": "generated locally",
       "dimensions": [
-        512,
-        512
+        768,
+        768
       ],
       "alpha_channel": true,
       "recommended_animation_presets": [
@@ -2468,50 +2006,8 @@
       "license": "Original procedural asset",
       "source": "generated locally",
       "dimensions": [
-        512,
-        512
-      ],
-      "alpha_channel": true,
-      "recommended_animation_presets": [
-        "zoom",
-        "wiggle"
-      ]
-    },
-    {
-      "id": "asset_6bdcaa7cb91e",
-      "relative_path": "assets/memes/shocked-programmer.png",
-      "category": "meme",
-      "tags": [
-        "shocked",
-        "programmer"
-      ],
-      "availability": "available",
-      "license": "Original procedural asset",
-      "source": "generated locally",
-      "dimensions": [
-        512,
-        512
-      ],
-      "alpha_channel": true,
-      "recommended_animation_presets": [
-        "zoom",
-        "wiggle"
-      ]
-    },
-    {
-      "id": "asset_fb8f9c1a0674",
-      "relative_path": "assets/memes/shrugging-cat.png",
-      "category": "meme",
-      "tags": [
-        "shrugging",
-        "cat"
-      ],
-      "availability": "available",
-      "license": "Original procedural asset",
-      "source": "generated locally",
-      "dimensions": [
-        512,
-        512
+        768,
+        768
       ],
       "alpha_channel": true,
       "recommended_animation_presets": [
@@ -2531,8 +2027,8 @@
       "license": "Original procedural asset",
       "source": "generated locally",
       "dimensions": [
-        512,
-        512
+        768,
+        768
       ],
       "alpha_channel": true,
       "recommended_animation_presets": [
@@ -2552,91 +2048,8 @@
       "license": "Original procedural asset",
       "source": "generated locally",
       "dimensions": [
-        512,
-        512
-      ],
-      "alpha_channel": true,
-      "recommended_animation_presets": [
-        "zoom",
-        "wiggle"
-      ]
-    },
-    {
-      "id": "asset_6e33a9d3975b",
-      "relative_path": "assets/memes/thinking.png",
-      "category": "meme",
-      "tags": [
-        "thinking"
-      ],
-      "availability": "available",
-      "license": "Original procedural asset",
-      "source": "generated locally",
-      "dimensions": [
         768,
         768
-      ],
-      "alpha_channel": true,
-      "recommended_animation_presets": [
-        "zoom",
-        "wiggle"
-      ]
-    },
-    {
-      "id": "asset_1599d2e0a9fd",
-      "relative_path": "assets/memes/tired-programmer.png",
-      "category": "meme",
-      "tags": [
-        "tired",
-        "programmer"
-      ],
-      "availability": "available",
-      "license": "Original procedural asset",
-      "source": "generated locally",
-      "dimensions": [
-        512,
-        512
-      ],
-      "alpha_channel": true,
-      "recommended_animation_presets": [
-        "zoom",
-        "wiggle"
-      ]
-    },
-    {
-      "id": "asset_619f80b16868",
-      "relative_path": "assets/memes/trophy-programmer.png",
-      "category": "meme",
-      "tags": [
-        "trophy",
-        "programmer"
-      ],
-      "availability": "available",
-      "license": "Original procedural asset",
-      "source": "generated locally",
-      "dimensions": [
-        512,
-        512
-      ],
-      "alpha_channel": true,
-      "recommended_animation_presets": [
-        "zoom",
-        "wiggle"
-      ]
-    },
-    {
-      "id": "asset_f459453fba25",
-      "relative_path": "assets/memes/victory-programmer.png",
-      "category": "meme",
-      "tags": [
-        "victory",
-        "programmer"
-      ],
-      "availability": "available",
-      "license": "Original procedural asset",
-      "source": "generated locally",
-      "dimensions": [
-        512,
-        512
       ],
       "alpha_channel": true,
       "recommended_animation_presets": [

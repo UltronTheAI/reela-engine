@@ -17,14 +17,16 @@ def sheet(paths,out,title):
         im=Image.open(p).convert('RGBA'); im.thumbnail((thumb[0]-12,thumb[1]-12)); x=(i%cols)*thumb[0]+6; y=(i//cols)*(thumb[1]+28)+6; canvas.paste(ImageOps.contain(im,(thumb[0]-12,thumb[1]-12)),(x,y),ImageOps.contain(im,(thumb[0]-12,thumb[1]-12))); d.text((x,y+thumb[1]-4),p.stem[:27],fill=(20,20,20))
     out.parent.mkdir(parents=True,exist_ok=True); canvas.save(out,quality=92)
 def main():
-    groups={'characters':(ROOT/'assets/me','character'),'backgrounds':(ROOT/'assets/background','background'),'stickers':(ROOT/'assets/stickers','sticker'),'memes':(ROOT/'assets/memes','meme')}; report=[]
+    import argparse
+    ap=argparse.ArgumentParser(); ap.add_argument('--asset-root',default='assets'); ap.add_argument('--preview-root',default='output/asset-previews'); a=ap.parse_args(); asset_root=ROOT/a.asset_root; preview_root=ROOT/a.preview_root
+    groups={'backgrounds':(asset_root/'background','background'),'stickers':(asset_root/'stickers','sticker'),'memes':(asset_root/'memes','meme')}; report=[]
     for name,(folder,cat) in groups.items():
-        paths=sorted(folder.glob('*.png')); entries=[audit(p,cat) for p in paths]; report += entries; sheet(paths,ROOT/f'output/asset-previews/{name}.jpg',name)
+        paths=sorted(folder.glob('*.png')); entries=[audit(p,cat) for p in paths]; report += entries; sheet(paths,preview_root/f'{name}.jpg',name)
     seen={}; duplicates=[]
     for x in report:
         if x.get('sha256') in seen: duplicates.append((seen[x['sha256']],x['path']))
         else: seen[x.get('sha256')]=x['path']
     summary={'assets':report,'duplicates':duplicates,'invalid':[x for x in report if not x.get('valid') or not x.get('alpha_ok',True)]}
-    (ROOT/'output/asset-previews/quality-report.json').write_text(json.dumps(summary,indent=2),encoding='utf-8'); print(json.dumps({'total':len(report),'invalid':len(summary['invalid']),'duplicates':len(duplicates)},indent=2))
+    (preview_root/'quality-report.json').write_text(json.dumps(summary,indent=2),encoding='utf-8'); print(json.dumps({'total':len(report),'invalid':len(summary['invalid']),'duplicates':len(duplicates)},indent=2))
     if summary['invalid']: raise SystemExit(1)
 if __name__=='__main__': main()
