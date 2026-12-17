@@ -13,3 +13,5 @@ python -m pytest
 
 The scripts are idempotent and preserve existing assets unless `--force` is supplied. FFprobe must be on `PATH` for audio metadata.
 
+Phase 2 supports declarative planning: `python main.py --plan-only` writes root-level `reel.json`; `python main.py --render-only` renders that blueprint without making creative decisions. `python main.py --preview-styles` generates the 50-style typography preview.
+

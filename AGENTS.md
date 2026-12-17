@@ -8,6 +8,8 @@
 - Use `--force` only when intentionally regenerating procedural assets.
 - Run generation, manifest, validation, and test commands before reporting completion.
 - Architecture boundaries: schemas validate input; planner selects semantically related assets; renderer streams RGBA frames to FFmpeg; audio mixing stays in FFmpeg.
+- Creative planning must finish before rendering. `reel.json` is the authoritative, frame-based blueprint; render-only mode must not rewrite it.
+- Typography styles live in `typography.json` and must be validated before planning/rendering.
 - Rendering must be deterministic for a fixed seed. Never use per-frame unseeded randomness or sleeps.
 - Keep frame memory bounded; do not write frame PNG sequences in normal operation.
 - Test pure functions with synthetic fixtures; do not depend on private photos or copyrighted media.

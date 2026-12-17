@@ -55,3 +55,13 @@ class Renderer:
             if temp.exists(): temp.unlink()
             raise
         return {'encoder':enc,'frames':total,'seconds':time.perf_counter()-started,'output':str(output)}
+    def render_blueprint(self, blueprint, output, voice_path=None):
+        # No planning occurs here: this is a pure adapter from serialized scene data to frames.
+        plan=[]
+        for s in blueprint['scenes']:
+            c=s['captions'][0] if s.get('captions') else {'text':'','words':[]}
+            plan.append({'text':c['text'],'highlight':[],'start':s['start_frame']/blueprint['video']['fps'],'end':s['end_frame']/blueprint['video']['fps'],'background':str(self.config.root/cast_path(s['background']['asset'])),'stickers':[str(self.config.root/cast_path(x['asset'])) for x in s.get('stickers',[])],'animation':'pop','layout':'center'})
+        return self.render(plan,output,voice_path)
+
+def cast_path(value):
+    return value.replace('\\','/')

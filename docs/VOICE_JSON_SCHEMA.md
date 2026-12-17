@@ -1,4 +1,4 @@
 # Voice JSON schema
 
-Required: a non-empty `sentences` array and each sentence's non-empty `text`. Optional fields include `highlight`, explicit `start`/`end`, `character`, `background`, `animation`, `sfx`, `stickers`, and `layout`. Timestamped sentences must all be timestamped and cannot overlap.
+Accepted inputs contain either a non-empty `sentences` array (legacy format) or a `captions` array (blueprint-aware format). Captions preserve exact `text` and may carry `style`, multiword `keywords`, per-keyword `animation`, `sfx`, `occurrence`, and explicit timing. Legacy `highlight` values are converted into auto keyword styles. Timestamp ranges are validated before planning.
 
