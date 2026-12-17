@@ -4,7 +4,6 @@ import json
 import os
 import subprocess
 import sys
-import tempfile
 import time
 import uuid
 import warnings
@@ -15,6 +14,7 @@ from .assets import AssetStore
 from .compositor import Compositor
 from .encoder import choose_encoder, ffmpeg_bin
 from .typography import Typography
+from .blueprint import validate_blueprint
 
 
 class EncoderFailure(RuntimeError):
@@ -121,10 +121,10 @@ class Renderer:
 
     def _scene_frame(self, blueprint, frame, comp, typo):
         scenes=blueprint['scenes']; active=next((s for s in scenes if s['start_frame']<=frame<s['end_frame']),scenes[-1])
-        def render(s): return comp.render_scene(s,frame, self._asset, typo, (blueprint['video']['width'],blueprint['video']['height']))
+        def render(s): return comp.render_scene(s,frame, self._asset, typo, (blueprint['video']['width'],blueprint['video']['height']),self.config.debug_layout)
         idx=scenes.index(active); transition=active.get('transitions',{}); duration=int(transition.get('duration_frames',0)); kind=transition.get('type','hard-cut')
         if idx and duration and kind!='hard-cut' and frame-active['start_frame']<duration:
-            previous=scenes[idx-1]; old=comp.render_scene(previous,previous['end_frame']-1,self._asset,typo,(blueprint['video']['width'],blueprint['video']['height'])); new=render(active); p=(frame-active['start_frame'])/max(1,duration)
+            previous=scenes[idx-1]; old=comp.render_scene(previous,previous['end_frame']-1,self._asset,typo,(blueprint['video']['width'],blueprint['video']['height']),self.config.debug_layout); new=render(active); p=(frame-active['start_frame'])/max(1,duration)
             if kind=='white-flash':
                 out=ImageBlend(old,new,p); flash=max(0,1-abs(p-.5)*2); overlay=old.copy(); overlay.paste((255,255,255,255),(0,0,overlay.width,overlay.height)); return ImageBlend(out,overlay,flash*.55)
             if kind in ('paper-slide','slide-left','slide-right'):
@@ -179,17 +179,31 @@ class Renderer:
         cmd,_=self._command(blueprint,output,voice_path,encoder,temp)
         started=time.perf_counter(); proc=None; published=False
         try:
+            comp=Compositor(self.config.output_size); typo=Typography(self.config.root)
+            layout_report=comp.prepare_blueprint(blueprint,self._asset,typo,(blueprint['video']['width'],blueprint['video']['height']))
+            if self.config.debug_layout:
+                report_path=output.parent/'layout-report.json'
+                report_temp=report_path.with_name(f'.{report_path.name}.{job_id}.tmp')
+                try:
+                    report_temp.write_text(json.dumps(layout_report,indent=2,default=list),encoding='utf-8')
+                    _retry_file_operation(lambda:os.replace(report_temp,report_path))
+                finally:
+                    _remove_if_present(report_temp)
+            if layout_report['remaining_violations'] and not self.config.debug_layout:
+                summary='; '.join(f"{v.get('scene_id', '?')}: {v.get('reason', 'layout violation')}" for v in layout_report['remaining_violations'][:8])
+                raise ValueError(f'composition preflight found unresolved layout violations: {summary}')
             with err_file.open('w+b') as err:
                 proc=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.DEVNULL,stderr=err,bufsize=0)
-                comp=Compositor(self.config.output_size); typo=Typography(self.config.root)
+                stdin=proc.stdin
+                if stdin is None: raise EncoderFailure(f'{encoder} did not provide a frame input pipe')
                 try:
                     for frame in range(blueprint['video']['total_frames']):
                         if proc.poll() is not None:
                             raise EncoderFailure(f'{encoder} exited early with status {proc.returncode}')
                         pixels=self._scene_frame(blueprint,frame,comp,typo).tobytes()
-                        proc.stdin.write(pixels)
-                    if proc.stdin and not proc.stdin.closed:
-                        proc.stdin.close()
+                        stdin.write(pixels)
+                    if not stdin.closed:
+                        stdin.close()
                     rc=proc.wait(timeout=getattr(self.config,'render_timeout',3600))
                 except subprocess.TimeoutExpired as exc:
                     try:
@@ -259,8 +273,11 @@ class Renderer:
                     raise cleanup_errors[0]
 
     def render_blueprint(self, blueprint, output, voice_path=None):
+        if blueprint.get('seconds') is not None:
+            validate_blueprint(blueprint,self.config.root)
         requested=self.config.encoder; encoder,cap=choose_encoder(requested,self.config.root)
-        fallback=cap.get('nvenc',{}).get('reason') if requested=='auto' and encoder=='libx264' and not cap.get('nvenc',{}).get('ok') else None
+        nvenc_cap=cap.get('nvenc',{})
+        fallback=nvenc_cap.get('reason') if requested=='auto' and encoder=='libx264' and isinstance(nvenc_cap,dict) and not nvenc_cap.get('ok') else None
         try:
             result=self._render_once(blueprint,output,voice_path,encoder)
         except (EncoderFailure,BrokenPipeError,OSError,subprocess.SubprocessError) as first:

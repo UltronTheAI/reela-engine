@@ -19,4 +19,8 @@
 - Never commit `output/`, caches, blueprint history, generated videos, staging/backups, personal media, narration, music, credentials, IDE files or Python caches. Keep private assets local and verify `.gitignore` before staging.
 - The renderer must consume the complete `reel.json` blueprint. Do not convert it to a lossy legacy plan or make creative selections during rendering.
 - Every generated scene must provide a character layer; characters, stickers, memes, captions and sound effects are frame-timed and must be covered by pixel-level tests.
+- `LayoutEngine` is the sole foreground placement authority. Use alpha-visible bounds, safe areas, active intervals and conservative animation envelopes; preserve higher-priority caption and character regions.
+- Layout must be deterministic and solved before FFmpeg starts. Never add render-time random positioning. Report unresolved overlaps rather than silently drawing over text.
+- `--debug-layout` writes a separate debug MP4 and `output/layout-report.json`; debug overlays must never enter a normal render.
+- Keep the FFmpeg child reaping, unique temporary paths, stderr-handle closure, bounded Windows lock retries and atomic validated publication intact.
 

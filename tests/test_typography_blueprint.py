@@ -40,3 +40,15 @@ def test_unresolved_emphasis_font_is_measured_before_drawing():
     ]
     typo.draw_rich(image,words,box=(20,30,660,230),frame=1)
     assert image.getbbox() is not None
+
+
+def test_complete_word_reveal_keeps_previously_revealed_words_stationary():
+    from PIL import ImageChops
+    typo=Typography(ROOT)
+    words=[{'text':'Stable','style':'serif-classic','start_frame':0},
+           {'text':'layout','style':'handwritten-blue','start_frame':12,'emphasis':True}]
+    early=Image.new('RGBA',(900,420),(250,246,234,255))
+    late=early.copy()
+    typo.draw_rich(early,words,box=(40,70,820,260),frame=4)
+    typo.draw_rich(late,words,box=(40,70,820,260),frame=18)
+    assert ImageChops.difference(early.crop((40,70,460,210)),late.crop((40,70,460,210))).getbbox() is None

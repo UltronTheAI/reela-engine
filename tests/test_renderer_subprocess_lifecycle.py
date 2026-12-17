@@ -68,7 +68,7 @@ def setup_renderer(monkeypatch, tmp_path, *, returncode=0):
     monkeypatch.setattr(renderer_module, '_probe_render', lambda *args: {'streams': []})
     blueprint = {
         'video': {'width': 720, 'height': 1280, 'fps': 30, 'duration': 1 / 30, 'total_frames': 1},
-        'audio': {}, 'scenes': [{'id': 's', 'start_frame': 0, 'end_frame': 1, 'background': {'asset': 'unused'}}],
+        'audio': {}, 'scenes': [{'id': 's', 'start_frame': 0, 'end_frame': 1, 'background': {'asset': 'assets/background/minimal-white.png'}}],
     }
     return renderer, blueprint, opened_stderr, processes
 
@@ -209,3 +209,17 @@ def test_render_only_cli_prints_chained_python_traceback(monkeypatch, capsys):
     assert 'render wrapper failure' in captured.err
     assert 'direct cause' in captured.err
     assert 'Render failed: Render failed:' not in captured.err
+
+
+def test_debug_layout_cli_keeps_clean_default_output_separate(monkeypatch):
+    import reela.cli as cli
+    observed={}
+
+    def fake_render(self, blueprint, output, voice_path=None):
+        observed.update(output=str(output),debug=self.config.debug_layout)
+        return {'encoder':'libx264','frames':1,'seconds':.1,'output':str(output),'output_bytes':10}
+
+    monkeypatch.setattr(cli.Renderer,'render_blueprint',fake_render)
+    monkeypatch.setattr(cli,'print_render_diagnostics',lambda *args:None)
+    assert cli.main(['--render-only','--encoder','cpu','--debug-layout'])==0
+    assert observed=={'output':'output/reel.debug-layout.mp4','debug':True}

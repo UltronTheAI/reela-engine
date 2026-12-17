@@ -36,11 +36,20 @@ def build_blueprint(doc,store,seed,duration,config,ending_padding=0.0,aligned_wo
         text_lower=c.text.lower(); semantic='failure' if any(x in text_lower for x in ('crash','fail','error')) else 'achievement' if any(x in text_lower for x in ('followers','built','progress','success')) else 'future' if any(x in text_lower for x in ('next chapter','2027')) else 'coding' if any(x in text_lower for x in ('code','python','java','rust','programming','computer','database')) else 'learning' if any(x in text_lower for x in ('learn','tutorial','curiosity')) else 'intro' if i==0 else 'confusion' if 'curiosity' in text_lower else 'coding'
         from .schemas import KeywordStyle
         raw_keywords=list(c.keywords)+[KeywordStyle(text=x) for x in c.highlight]; style=c.style if c.style in styles else ('serif-editorial' if semantic in ('coding','learning') else 'serif-classic'); kw=[k.model_copy(update={'style':('terminal-green' if any(x in k.text.lower() for x in ('code','python','java','rust')) else ('error-red' if any(x in k.text.lower() for x in ('crash','fail')) else k.style))}) for k in raw_keywords]
-        bg=store.resolve(c.background,'background') if getattr(c,'background',None) else bgs[(i+rng.randrange(len(bgs)))%len(bgs)]
+        if getattr(c,'background',None):
+            bg=store.resolve(c.background,'background')
+            if bg is None: raise ValueError(f'caption {i+1} references an unavailable background: {c.background}')
+        else:
+            bg=bgs[(i+rng.randrange(len(bgs)))%len(bgs)]
         if str(bg)==str(prev_bg) and len(bgs)>1: bg=bgs[(i+1)%len(bgs)]
         prev_bg=bg; preferred=[c.character] if getattr(c,'character',None) else char_map.get(semantic,['standing','standing-casual']); char_path=next((store.resolve(n,'character') for n in preferred if store.resolve(n,'character') and str(store.resolve(n,'character'))!=str(last_char)),store.resolve(preferred[0],'character') or chars[i%len(chars)]); last_char=char_path
-        sticker_names=list(getattr(c,'stickers',[]) or []) or [x for x in tags if store.resolve(x,'sticker')]; sticker_names=sticker_names[:2]; sticker_paths=[store.resolve(x,'sticker') for x in sticker_names if store.resolve(x,'sticker')]
-        meme_path=next((store.resolve(n,'meme') for n in meme_map.get(semantic,[]) if store.resolve(n,'meme')),None); use_meme=bool(meme_path and (i%3==1 or semantic in ('failure','achievement')))
+        sticker_names=list(getattr(c,'stickers',[]) or []) or [x for x in tags if store.resolve(x,'sticker')]; sticker_names=sticker_names[:2]
+        sticker_paths=[]
+        for sticker_name in sticker_names:
+            sticker_path=store.resolve(sticker_name,'sticker')
+            if sticker_path is not None: sticker_paths.append(sticker_path)
+        meme_path=next((path for n in meme_map.get(semantic,[]) if (path:=store.resolve(n,'meme')) is not None),None)
+        use_meme=meme_path is not None and (i%3==1 or semantic in ('failure','achievement'))
         layout_names=['headline-character-center','character-left-text-right','character-right-text-left','year-hero','technical-illustration','meme-reaction','keyword-hero','achievement','editorial','final-portrait']; layout=layout_names[i%len(layout_names)]
         char_x,caption_box=(540,[100,280,880,500]) if layout in ('headline-character-center','year-hero','keyword-hero','final-portrait') else ((300,[560,560,450,560]) if i%2 else (780,[70,560,450,560]))
         char_height=1080 if layout not in ('final-portrait',) else 980; char_y=1320
@@ -53,8 +62,14 @@ def build_blueprint(doc,store,seed,duration,config,ending_padding=0.0,aligned_wo
             word['color_role']=color_roles.get(word['style'],'primary'); word['resolved_color']=resolve_color(bg_im,(int(caption_box[0]/10),int(caption_box[1]/10),int(caption_box[2]/10),int(caption_box[3]/10)),word['color_role'])
         caption={'id':f'caption-{i+1:03d}','text':c.text,'style':style,'layout':'center','composition':layout,'box':caption_box,'start_frame':sf+min(3,ef-sf-1),'end_frame':ef,'animation':{'type':'word-reveal','duration_frames':9},'words':word_items}
         sticker_objs=[{'id':f'sticker-{i+1:03d}-{j}','asset':Path(p).relative_to(store.root).as_posix(),'x':char_x+(-360 if char_x>540 else 360),'y':char_y-180+j*170,'width':260 if j==0 else 190,'anchor':'center','z_index':25,'start_frame':sf+round(.4*fps)+j*5,'end_frame':ef,'animation':{'type':'pop','duration_frames':10,'intensity':.3},'idle_animation':None} for j,p in enumerate(sticker_paths[:2])]
-        meme_objs=[{'id':f'meme-{i+1:03d}','asset':Path(meme_path).relative_to(store.root).as_posix(),'x':850,'y':850,'width':260,'anchor':'center','z_index':30,'start_frame':sf+int((ef-sf)*.35),'end_frame':min(ef,sf+int((ef-sf)*.75)),'animation':{'type':'elastic-pop','duration_frames':12}}] if use_meme else []
-        sfx_name=getattr(c,'sfx',None) or ('bruh' if semantic=='failure' else 'play' if i==0 else 'pop' if sticker_objs else None); sfx_file=next((p for p in (store.root/'assets/sfx').glob('*.mp3') if sfx_name and p.stem.lower()==str(sfx_name).replace('.mp3','').lower()),None); sfx_obj=[{'id':f'sfx-{i+1:03d}','asset':Path(sfx_file).relative_to(store.root).as_posix(),'start_frame':sf+min(8,ef-sf-1),'gain':config.sfx_volume}] if sfx_file else []
+        meme_objs=[]
+        if use_meme and meme_path is not None:
+            meme_objs=[{'id':f'meme-{i+1:03d}','asset':meme_path.relative_to(store.root).as_posix(),'x':850,'y':850,'width':260,'anchor':'center','z_index':30,'start_frame':sf+int((ef-sf)*.35),'end_frame':min(ef,sf+int((ef-sf)*.75)),'animation':{'type':'elastic-pop','duration_frames':12}}]
+        sfx_name=getattr(c,'sfx',None) or ('bruh' if semantic=='failure' else 'play' if i==0 else 'pop' if sticker_objs else None)
+        sfx_file=next((p for p in (store.root/'assets/sfx').glob('*.mp3') if sfx_name and p.stem.lower()==str(sfx_name).replace('.mp3','').lower()),None)
+        sfx_obj=[]
+        if sfx_file is not None:
+            sfx_obj=[{'id':f'sfx-{i+1:03d}','asset':sfx_file.relative_to(store.root).as_posix(),'start_frame':sf+min(8,ef-sf-1),'gain':config.sfx_volume}]
         scene={'id':f'scene-{i+1:03d}','layout':layout,'start_frame':sf,'end_frame':ef,'start_seconds':start,'end_seconds':end,'background':{'asset':Path(bg).relative_to(store.root).as_posix()},'characters':[character],'captions':[caption],'stickers':sticker_objs,'memes':meme_objs,'sound_effects':sfx_obj,'animation_tracks':[],'transitions':{'type':'hard-cut' if i==0 else ('crossfade' if i%2 else 'paper-slide'),'duration_frames':round(.27*fps)}}
         scenes.append(scene)
     narration_duration=float(duration); final_duration=narration_duration+float(ending_padding); total=math.ceil(final_duration*fps)

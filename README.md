@@ -21,3 +21,9 @@ Rendering uses FFprobe for the authoritative narration duration. The blueprint f
 
 Keep private production media local and untracked. Place `ref.png`, character cutouts in `assets/me/`, narration files in `assets/voice/`, and personal music in `assets/music/`. These paths are intentionally ignored by Git. Generic runtime backgrounds, stickers, memes, sound effects, manifests, fonts and licenses may be tracked when their redistribution terms permit it. The engine creates missing `output/`, `cache/` and history directories as needed.
 
+## Layout diagnostics
+
+The renderer solves the complete foreground layout before starting FFmpeg. It measures caption regions, uses visible PNG alpha bounds and animation envelopes, and resolves collisions within proportional safe areas. Captions have priority over character placement, which has priority over supporting and decorative art. Optional stickers or memes that have no safe placement are omitted from the solved scene copy; the source `reel.json` is unchanged.
+
+Run `python main.py --render-only --encoder cpu --debug-layout` to create `output/reel.debug-layout.mp4` and `output/layout-report.json`. The report includes scene bounds, initial collisions, corrections and remaining violations. Debug outlines are enabled only for that separate debug render.
+

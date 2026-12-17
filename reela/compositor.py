@@ -1,9 +1,33 @@
 from __future__ import annotations
+import copy
 from PIL import Image
+from PIL import ImageDraw
 from .animations import evaluate
+from .layout import LayoutEngine
+from .contrast import resolve_color
+from .typography import role_for
 
 class Compositor:
-    def __init__(self,size): self.size=size
+    def __init__(self,size):
+        self.size=size; self._prepared={}; self.layout_reports={}
+
+    def prepare_blueprint(self,blueprint,assets,typography,base_size=None):
+        base_size=base_size or (blueprint['video']['width'],blueprint['video']['height'])
+        engine=LayoutEngine(base_size,blueprint.get('typography',{}).get('safe_areas'))
+        for scene in blueprint.get('scenes',[]):
+            background=assets(scene['background']['asset'],base_size)
+            if background.width<=0 or background.height<=0:
+                raise ValueError(f"scene {scene.get('id')} background has invalid dimensions")
+            solved,report=engine.solve(scene,lambda path,size=None:assets(path,size),typography)
+            for caption in solved.get('captions',[]):
+                box=caption.get('box',[80,500,820,420])
+                for word in caption.get('words',[]):
+                    role=word.get('color_role') or role_for(word.get('style',caption.get('style','serif-classic')))
+                    word['resolved_color']=resolve_color(background,box,role,4.5 if word.get('emphasis') else 7.0)
+            self._prepared[scene['id']]=solved
+            self.layout_reports[scene['id']]=report
+        violations=[v for r in self.layout_reports.values() for v in r['remaining_violations']]
+        return {'scenes':self.layout_reports,'remaining_violations':violations}
 
     def _place(self,canvas,asset,obj,frame,scale):
         if asset is None: return
@@ -15,9 +39,15 @@ class Compositor:
         else: target_w,target_h=asset.size
         layer=asset.copy().convert('RGBA'); layer.thumbnail((target_w,target_h),Image.Resampling.LANCZOS)
         if layer.width != target_w or layer.height != target_h: layer=layer.resize((target_w,target_h),Image.Resampling.LANCZOS)
+        object_scale=float(obj.get('scale',1.0))
+        if not 0.05<=object_scale<=8.0: raise ValueError(f"invalid object scale for {obj.get('id','layer')}: {object_scale}")
+        if object_scale!=1.0:
+            layer=layer.resize((max(1,round(layer.width*object_scale)),max(1,round(layer.height*object_scale))),Image.Resampling.LANCZOS)
         anim=obj.get('animation') or {}; name=anim.get('type','hard-cut'); a=int(obj.get('start_frame',0)); duration=int(anim.get('duration_frames',max(1,round(.3*30)))); tr=evaluate(name,frame,a,a+duration,anim.get('intensity',1.0))
         if obj.get('idle_animation') and frame>=obj.get('start_frame',0):
             idle=evaluate(obj['idle_animation'],frame,a,a+max(1,int(4*30)),.7); tr=tr.__class__(tr.x+idle.x,tr.y+idle.y,tr.scale_x*idle.scale_x,tr.scale_y*idle.scale_y,tr.rotation+idle.rotation,min(tr.opacity,idle.opacity),tr.progress)
+        if obj.get('rotation'):
+            tr=tr.__class__(tr.x,tr.y,tr.scale_x,tr.scale_y,tr.rotation+float(obj['rotation']),tr.opacity,tr.progress)
         if keyfade(obj,frame): tr=tr.__class__(tr.x,tr.y,tr.scale_x,tr.scale_y,tr.rotation,tr.opacity*keyfade(obj,frame),tr.progress)
         layer=layer.resize((max(1,int(layer.width*tr.scale_x)),max(1,int(layer.height*tr.scale_y))),Image.Resampling.LANCZOS)
         if tr.rotation: layer=layer.rotate(tr.rotation,resample=Image.Resampling.BICUBIC,expand=True)
@@ -29,7 +59,10 @@ class Compositor:
         elif anchor=='right': px-=layer.width
         canvas.alpha_composite(layer,(round(px),round(py)))
 
-    def render_scene(self,scene,frame,assets,typography,base_size=(1080,1920)):
+    def render_scene(self,scene,frame,assets,typography,base_size=(1080,1920),debug_layout=False):
+        if scene['id'] not in self._prepared:
+            self.prepare_blueprint({'video':{'width':base_size[0],'height':base_size[1]},'scenes':[scene]},assets,typography,base_size)
+        scene=self._prepared[scene['id']]
         w,h=self.size; scale=w/base_size[0]
         bg=assets(scene['background']['asset'],(w,h)).convert('RGBA')
         canvas=bg.copy()
@@ -38,15 +71,34 @@ class Compositor:
             for obj in scene.get(key,[]):
                 if obj.get('start_frame',0)<=frame<obj.get('end_frame',10**12): layers.append((obj.get('z_index',10 if key=='characters' else 20),obj,key))
         for _,obj,key in sorted(layers,key=lambda x:x[0]):
-            path=obj.get('asset');
-            try: self._place(canvas,assets(path,None),obj,frame,scale)
-            except (FileNotFoundError, OSError): continue
+            path=obj.get('asset')
+            if not obj.get('_layout_hidden'):
+                self._place(canvas,assets(path,None),obj,frame,scale)
         for caption in scene.get('captions',[]):
             if caption.get('start_frame',0)<=frame<caption.get('end_frame',10**12):
                 box=caption.get('box',[70,650,850,420]); box=[int(box[0]*scale),int(box[1]*scale),int(box[2]*scale),int(box[3]*scale)]
-                words=[word for word in caption.get('words',[]) if frame>=word.get('start_frame',caption.get('start_frame',0))]
+                # Keep the complete measured word list so visible words retain their
+                # positions while later words reveal.
+                words=caption.get('words',[])
                 typography.draw_rich(canvas,words,box=box,layout=caption.get('layout','center'),frame=frame,default_start=caption.get('start_frame',0),default_end=caption.get('end_frame',frame+1))
+        if debug_layout:
+            self._draw_layout_debug(canvas,self.layout_reports[scene['id']],scale)
         return canvas
+
+    def _draw_layout_debug(self,canvas,report,scale):
+        draw=ImageDraw.Draw(canvas,'RGBA')
+        x,y,w,h=report['safe_area']; draw.rectangle((x*scale,y*scale,(x+w)*scale,(y+h)*scale),outline=(20,120,40,220),width=max(1,round(3*scale)))
+        colors={'caption':(40,100,255,210),'character':(20,190,100,210),'sticker':(245,150,20,210),'meme':(190,60,200,210)}
+        for element in report['elements']:
+            x,y,w,h=element['visible_rect']; color=colors.get(element['kind'],(255,255,255,210))
+            draw.rectangle((x*scale,y*scale,(x+w)*scale,(y+h)*scale),outline=color,width=max(1,round(2*scale)))
+            draw.text((x*scale+2,y*scale+2),f"{element['id']} p{element['priority']}",fill=color)
+        for collision in report['remaining_violations']:
+            bounds=collision.get('bounds')
+            if bounds:
+                x,y,w,h=bounds; draw.rectangle((x*scale,y*scale,(x+w)*scale,(y+h)*scale),outline=(255,0,0,255),width=max(2,round(5*scale)))
+        if report['remaining_violations']:
+            draw.text((20*scale,20*scale),f"LAYOUT VIOLATIONS: {len(report['remaining_violations'])}",fill=(255,0,0,255))
 
     def frame(self,bg,sticker_images,text_renderer,scene,t):
         # Compatibility adapter for legacy unit callers.

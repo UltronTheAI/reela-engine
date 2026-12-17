@@ -26,6 +26,7 @@ class Typography:
         return marks
     def draw(self,im,text,terms=(),box=(70,500,950,480),layout='center',theme='pastel'):
         d=ImageDraw.Draw(im); x,y,w,h=box; size=70
+        normal=self.font(size,'normal'); hi=self.font(int(size*1.18),'highlight'); lines=[]
         while size>=42:
             normal=self.font(size,'normal'); hi=self.font(int(size*1.18),'highlight'); words=text.split(' '); lines=[]; line=[]; width=0
             for word in words:
@@ -52,16 +53,20 @@ class Typography:
         elif family=='play': family='sans'
         elif family not in ('serif','sans','mono'): family='serif'
         return self.font(size,family)
+    def effective_size(self,word,spec,scale=1.0):
+        size=max(76,int(spec.get('font_size',76)))
+        if word.get('emphasis',False):
+            size=max(108,int(spec.get('font_size',108)))
+            if word.get('style')=='oversized-keyword': size=max(150,size)
+            size=min(190,int(size*min(1.15,max(1.0,float(word.get('size_factor',1.0))))))
+        return max(42,int(size*scale))
     def draw_rich(self,im,words,box=(70,500,850,480),layout='center',frame=0,default_start=0,default_end=1):
-        d=ImageDraw.Draw(im); x,y,w,h=box; scale_factor=1.0
+        d=ImageDraw.Draw(im); x,y,w,h=box; scale_factor=1.0; lines=[]
         for _ in range(6):
             runs=[]
             for word in words:
                 spec=self.styles.get(word.get('style','serif-classic'),self.styles['serif-classic'])
-                size=max(18,int(spec['font_size']*scale_factor))
-                if word.get('emphasis',False):
-                    factor=max(1.45,float(word.get('size_factor',1.0)))
-                    size=max(18,int(size*factor))
+                size=self.effective_size(word,spec,scale_factor)
                 f=self.style_font(word.get('style'),size)
                 runs.append((word['text'],f,spec,word))
             lines=[]; line=[]; width=0
@@ -77,30 +82,33 @@ class Typography:
         cy=y
         for line in lines:
             total=sum(d.textlength(t+' ',font=f)+sp.get('word_spacing',0) for t,f,sp,_ in line); cx=x+(w-total)/2 if layout=='center' else x
-            line_h=max(f.size for _,f,_,_ in line)*1.25
+            line_ascent=max(f.getmetrics()[0] for _,f,_,_ in line)
+            line_descent=max(f.getmetrics()[1] for _,f,_,_ in line)
+            line_h=max(max(f.size for _,f,_,_ in line)*1.25,line_ascent+line_descent+8)
             for t,f,spec,word in line:
                 a=word.get('start_frame',default_start); reveal=1.0 if frame>=a else 0.0
                 if reveal<=0: cx+=d.textlength(t+' ',font=f)+spec.get('word_spacing',0); continue
                 visible=t
                 em=bool(word.get('emphasis',False))
+                baseline=cy+line_ascent; word_y=baseline-f.getmetrics()[0]
                 role=word.get('color_role') or role_for(word.get('style','serif-classic'))
                 color_info=word.get('resolved_color')
-                if not color_info: color_info=resolve_color(im,(cx,cy,d.textlength(t,font=f),f.size),role,7.0 if not em else 4.5)
+                if not color_info: color_info=resolve_color(im,(cx,word_y,d.textlength(t,font=f),f.size),role,7.0 if not em else 4.5)
                 fill=color_info['color']; outline=spec.get('outline_color','#292a2d'); ow=0
                 if color_info.get('backing'):
-                    d.rounded_rectangle((cx-10,cy-5,cx+d.textlength(t,font=f)+10,cy+f.size+7),radius=10,fill=(248,246,239,238))
+                    d.rounded_rectangle((cx-10,word_y-5,cx+d.textlength(t,font=f)+10,word_y+f.size+7),radius=10,fill=(248,246,239,238))
                 if spec.get('marker_highlight') or spec.get('background_color'):
-                    pad=spec.get('background_padding',[8,5]); bw=d.textlength(t,font=f)+2*pad[0]; bh=f.size+2*pad[1]; color=spec.get('background_color') or '#f9dc5c'; d.rounded_rectangle((cx-pad[0],cy-pad[1],cx+bw-pad[0],cy+bh-pad[1]),radius=spec.get('background_corner_radius',8),fill=color)
+                    pad=spec.get('background_padding',[8,5]); bw=d.textlength(t,font=f)+2*pad[0]; bh=f.size+2*pad[1]; color=spec.get('background_color') or '#f9dc5c'; d.rounded_rectangle((cx-pad[0],word_y-pad[1],cx+bw-pad[0],word_y+bh-pad[1]),radius=spec.get('background_corner_radius',8),fill=color)
                 rotation=0.0
                 if rotation:
-                    bbox=d.textbbox((0,0),visible,font=f,stroke_width=ow); tw=bbox[2]-bbox[0]+16; th=bbox[3]-bbox[1]+16; token=Image.new('RGBA',(tw,th),(0,0,0,0)); td=ImageDraw.Draw(token)
+                    bbox=d.textbbox((0,0),visible,font=f,stroke_width=ow); tw=int(bbox[2]-bbox[0]+16); th=int(bbox[3]-bbox[1]+16); token=Image.new('RGBA',(tw,th),(0,0,0,0)); td=ImageDraw.Draw(token)
                     if spec.get('shadow',{}).get('enabled'): td.text((10,10),visible,font=f,fill='#777777',stroke_width=ow,stroke_fill='#777777')
-                    td.text((8,8),visible,font=f,fill=fill,stroke_width=ow,stroke_fill=outline); token=token.rotate(rotation,resample=Image.Resampling.BICUBIC,expand=True); im.alpha_composite(token,(int(cx-4),int(cy-4)))
+                    td.text((8,8),visible,font=f,fill=fill,stroke_width=ow,stroke_fill=outline); token=token.rotate(rotation,resample=Image.Resampling.BICUBIC,expand=True); im.alpha_composite(token,(int(cx-4),int(word_y-4)))
                 else:
-                    if spec.get('shadow',{}).get('enabled'): d.text((cx+3,cy+3),visible,font=f,fill='#777777',stroke_width=ow,stroke_fill='#777777')
-                    d.text((cx,cy),visible,font=f,fill=fill,stroke_width=ow,stroke_fill=outline)
+                    if spec.get('shadow',{}).get('enabled'): d.text((cx+3,word_y+3),visible,font=f,fill='#777777',stroke_width=ow,stroke_fill='#777777')
+                    d.text((cx,word_y),visible,font=f,fill=fill,stroke_width=ow,stroke_fill=outline)
                 if spec.get('underline'):
-                    uy=cy+f.size+4; d.line((cx,uy,cx+d.textlength(visible,font=f),uy),fill=fill,width=3)
+                    uy=word_y+f.size+4; d.line((cx,uy,cx+d.textlength(visible,font=f),uy),fill=fill,width=3)
                     if spec['underline']=='double': d.line((cx,uy+6,cx+d.textlength(visible,font=f),uy+6),fill=fill,width=2)
                 cx+=d.textlength(t+' ',font=f)+spec.get('word_spacing',0)
             cy+=int(line_h)
