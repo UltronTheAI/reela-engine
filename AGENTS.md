@@ -16,4 +16,5 @@
 - Narration duration is authoritative: obtain it with FFprobe, use ceil(duration * FPS), and apply no implicit padding.
 - NVENC selection requires an actual one-frame smoke test, not only `ffmpeg -encoders`; automatic failure must restart from frame zero with libx264.
 - Capture FFmpeg diagnostics without a pipe deadlock and never report an empty or partial MP4 as successful.
+- Never commit `output/`, caches, blueprint history, generated videos, staging/backups, personal media, narration, music, credentials, IDE files or Python caches. Keep private assets local and verify `.gitignore` before staging.
 
