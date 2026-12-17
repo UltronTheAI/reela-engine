@@ -10,6 +10,7 @@ from .contrast import resolve_color
 _LOCKED_PHRASES=(
     'visual studio code','computer science','web development','blue lizard',
     'unreal engine 4','windows 7','turbo c++','1,000 github followers',
+    'game development','over a thousand',
 )
 _LEADING_CONNECTORS={'and','or','but','with','because','while','then','to','for','of','in','on','at','from','his','her','their'}
 

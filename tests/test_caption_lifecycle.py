@@ -129,6 +129,30 @@ def test_character_is_resolved_below_caption_band_with_clearance():
     assert not report['remaining_violations']
 
 
+def test_long_mixed_style_phrase_reflows_by_measured_fit_without_small_type():
+    from reela.layout import LayoutEngine
+    text='game development using Unreal Engine 4,'
+    styles=[('game','handwritten-blue',True),('development','handwritten-blue',True),
+            ('using','serif-classic',False),('Unreal','serif-bold',True),
+            ('Engine','serif-bold',True),('4,','serif-bold',True)]
+    words=[{'text':word,'style':style,'emphasis':emphasis,'size_factor':1.5 if emphasis else 1.0,
+            'start_frame':index*12,'end_frame':index*12+10} for index,(word,style,emphasis) in enumerate(styles)]
+    scene={'id':'mixed-overflow','start_frame':0,'end_frame':120,'captions':[{
+        'id':'wide-but-too-tall','text':text,'style':'serif-classic','box':[70,160,850,490],
+        'start_frame':0,'end_frame':120,'words':words}],
+        'characters':[],'stickers':[],'memes':[]}
+    solved,report=LayoutEngine((1080,1920)).solve(scene,lambda *_:Image.new('RGBA',(10,10),(0,0,0,0)),Typography(ROOT))
+    assert len(solved['captions'])==2
+    assert [word['text'] for caption in solved['captions'] for word in caption['words']]==[x[0] for x in styles]
+    typo=Typography(ROOT)
+    assert all(typo.effective_size(word,typo.styles.get(word['style'],typo.styles['serif-classic']))>=110
+               for caption in solved['captions'] for word in caption['words'] if word['emphasis'])
+    for caption in solved['captions']:
+        typo.draw_rich(Image.new('RGBA',(1080,1920),'white'),caption['words'],box=caption['box'],frame=99)
+    assert all(caption['box'][2]>=780 for caption in solved['captions'])
+    assert not report['remaining_violations']
+
+
 def test_phrase_replacement_changes_pixels_smoothly_without_resetting_old_words():
     from reela.compositor import Compositor
     store=AssetStore(ROOT); bg=store.paths('background')[0]; typo=Typography(ROOT)

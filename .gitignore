@@ -52,8 +52,6 @@ dist/
 !/assets/music/.gitkeep
 
 # Environment and credentials
-.env
-.env.*
 !.env.example
 *.pem
 *.key
@@ -67,7 +65,6 @@ secrets.json
 *.swp
 
 # IDE
-.vscode/
 .idea/
 
 # Operating system
@@ -75,3 +72,5 @@ secrets.json
 Thumbs.db
 desktop.ini
 
+config.bat
+node_modules

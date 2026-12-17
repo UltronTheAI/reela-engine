@@ -9,7 +9,7 @@ from typing import Any
 
 from PIL import Image
 from PIL import ImageDraw
-from .blueprint import _caption_groups, _font_limits
+from .blueprint import _caption_groups, _font_limits, _norm_token, _LEADING_CONNECTORS, _LOCKED_PHRASES
 
 
 PRIORITIES = {
@@ -143,7 +143,7 @@ class LayoutEngine:
         text_y=y+(h-text_height)/2
         return (text_x,text_y,max_width,text_height)
 
-    def _segment_legacy_captions(self, scene):
+    def _segment_legacy_captions(self, scene, typography):
         """Reflow oversized legacy captions using their absolute word timestamps.
 
         New plans already serialize phrase captions. This compatibility pass is
@@ -201,7 +201,120 @@ class LayoutEngine:
                     item['box']=[70,160,850,490]
                     item['composition']='stacked-caption-fallback'
                 expanded.append(item)
-        scene['captions']=expanded
+        scene['captions']=self._split_captions_to_fit(scene,expanded,typography)
+
+    def _split_captions_to_fit(self, scene, captions, typography):
+        """Split phrases only when the real renderer cannot fit them legibly."""
+        canvas=Image.new('RGBA',(round(self.width),round(self.height)),(255,255,255,255))
+        token_pattern=re.compile(r'\S+')
+        output=[]
+        for caption in captions:
+            tokens=list(token_pattern.finditer(caption.get('text','')))
+            words=caption.get('words',[])
+            if len(tokens)!=len(words) or not words:
+                output.append(caption)
+                continue
+            source_box=list(caption.get('box',[70,160,850,490]))
+            safe_left,safe_top,safe_width,safe_height=self.safe
+            if float(source_box[2])<min(760.0,safe_width*.88):
+                test_box=[safe_left,160.0*(self.height/1920),safe_width,490.0*(self.height/1920)]
+            else:
+                width=min(float(source_box[2]),safe_width)
+                test_box=[max(safe_left,min(float(source_box[0]),safe_left+safe_width-width)),
+                          160.0*(self.height/1920),width,max(float(source_box[3]),490.0*(self.height/1920))]
+
+            blocked=set()
+            normalized=[_norm_token(match.group()) for match in tokens]
+            for phrase in _LOCKED_PHRASES:
+                parts=[_norm_token(part) for part in phrase.split()]
+                for i in range(len(normalized)-len(parts)+1):
+                    if normalized[i:i+len(parts)]==parts:
+                        blocked.update(range(i+1,i+len(parts)))
+
+            def fits(start,end):
+                try:
+                    typography.draw_rich(canvas,words[start:end],box=tuple(test_box),
+                        layout=caption.get('layout','center'),frame=10**9,
+                        default_start=int(caption.get('start_frame',scene.get('start_frame',0))),
+                        default_end=int(caption.get('end_frame',scene.get('end_frame',10**12))))
+                    return True
+                except ValueError as exc:
+                    if 'cannot fit' in str(exc) or 'does not fit allocated region' in str(exc):
+                        return False
+                    raise
+
+            fit_cache={}
+            def fit_range(start,end):
+                key=(start,end)
+                if key in fit_cache:return fit_cache[key]
+                if fits(start,end):
+                    fit_cache[key]=[(start,end)]
+                    return fit_cache[key]
+                boundaries=[point for point in range(start+1,end) if point not in blocked]
+                if not boundaries:
+                    boundaries=[point for point in range(start+1,end) if point not in blocked]
+                if not boundaries:
+                    raise ValueError(f"scene {scene.get('id')} caption {caption.get('id')} cannot fit semantic phrase {caption.get('text')!r} at the minimum readable size")
+                midpoint=(start+end)/2
+                def split_cost(point):
+                    before=words[point-1]; after=words[point]
+                    same_emphasis_run=(before.get('style')==after.get('style') and
+                        bool(before.get('emphasis'))==bool(after.get('emphasis')) and bool(before.get('emphasis')))
+                    break_style_run=1 if same_emphasis_run else 0
+                    ends_connector=1 if normalized[point-1] in _LEADING_CONNECTORS else 0
+                    starts_connector=1 if normalized[point] in _LEADING_CONNECTORS else 0
+                    punctuation=0 if re.search(r'[,;:]$',tokens[point-1].group()) else 1
+                    return break_style_run,starts_connector,ends_connector,abs(point-midpoint),punctuation
+                options=[]
+                for split in sorted(boundaries,key=split_cost):
+                    left=fit_range(start,split); right=fit_range(split,end)
+                    groups=left+right
+                    singleton_groups=sum(1 for a,b in groups if b-a==1)
+                    style_breaks=sum(1 for a,b in zip(groups,groups[1:])
+                        if b[0]>0 and words[b[0]-1].get('style')==words[b[0]].get('style')
+                        and bool(words[b[0]-1].get('emphasis')) and bool(words[b[0]].get('emphasis')))
+                    connector_starts=sum(1 for a,b in groups if normalized[a] in _LEADING_CONNECTORS and a>start)
+                    options.append(((len(groups),singleton_groups,connector_starts,style_breaks,
+                        sum(abs((b-a)-5) for a,b in groups)),groups))
+                fit_cache[key]=min(options,key=lambda item:item[0])[1]
+                return fit_cache[key]
+
+            fitted=fit_range(0,len(tokens))
+            if len(fitted)==1:
+                caption['box']=test_box
+                output.append(caption); continue
+            source_start=int(caption.get('visible_start_frame',caption.get('start_frame',scene.get('start_frame',0))))
+            source_end=int(scene.get('end_frame',caption.get('end_frame',source_start+1)))
+            starts=[source_start]
+            for first,_ in fitted[1:]:
+                candidate=int(words[first].get('start_frame',source_start))
+                if candidate<=starts[-1]:
+                    candidate=source_start+round((source_end-source_start)*first/len(words))
+                starts.append(min(source_end-1,max(starts[-1]+1,candidate)))
+            track=caption.get('replacement_track',f"{scene.get('id','scene')}-captions")
+            for index,(first,last) in enumerate(fitted):
+                item=deepcopy(caption)
+                item.update({'id':f"{caption.get('id','caption')}-fit-{index+1:02d}",
+                    'text':caption['text'][tokens[first].start():tokens[last-1].end()],
+                    'words':deepcopy(words[first:last]),'box':test_box,
+                    'start_frame':starts[index],
+                    'end_frame':starts[index+1] if index+1<len(starts) else source_end,
+                    'visible_start_frame':starts[index],
+                    'replacement_track':track,
+                    'semantic_word_groups':[[word.get('text','') for word in words[first:last]]]})
+                item['speech_start_frame']=min((int(w.get('start_frame',starts[index])) for w in item['words']),default=starts[index])
+                item['speech_end_frame']=max((int(w.get('end_frame',item['end_frame'])) for w in item['words']),default=item['end_frame'])
+                output.append(item)
+        track=f"{scene.get('id','scene')}-captions"
+        for index,item in enumerate(output):
+            item['replacement_track']=track
+            if index:
+                item['replacement_from']=output[index-1]['id']
+                item['replacement_duration_frames']=max(1,int(item.get('replacement_duration_frames',round(.25*30))))
+            else:
+                item.pop('replacement_from',None)
+                item['replacement_duration_frames']=0
+        return output
 
     def _resolve_caption_lifecycles(self, scene):
         """Normalize old and new plans to persistent, half-open visual intervals."""
@@ -303,7 +416,7 @@ class LayoutEngine:
         if typography is None:
             raise ValueError('typography instance is required for measured caption layout')
         resolved = deepcopy(scene)
-        self._segment_legacy_captions(resolved)
+        self._segment_legacy_captions(resolved,typography)
         self._resolve_caption_lifecycles(resolved)
         sets = [('captions','caption'),('characters','character'),('stickers','sticker'),('memes','meme')]
         element_refs=[]
