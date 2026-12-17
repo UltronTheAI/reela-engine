@@ -1,0 +1,2237 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "id": "asset_24fcd07aba31",
+      "relative_path": "assets/background/abstract-blue-yellow.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_51aefe7f2258",
+      "relative_path": "assets/background/abstract-green-cream.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_725853706c96",
+      "relative_path": "assets/background/abstract-pink-cream.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_02a4debc2f0f",
+      "relative_path": "assets/background/black-grid.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_d4df21adb21b",
+      "relative_path": "assets/background/blue-crumpled-paper.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_f81a13d452bc",
+      "relative_path": "assets/background/blue-grid.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_5e78049c61d6",
+      "relative_path": "assets/background/blue-notebook.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_369b3fc4f8ab",
+      "relative_path": "assets/background/blue-sky-clouds.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_39e308687431",
+      "relative_path": "assets/background/cream-grid.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_2cba06528bbc",
+      "relative_path": "assets/background/cream-notebook.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_d98aecf1bbdf",
+      "relative_path": "assets/background/dotted-paper.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_98f0eb1a32cf",
+      "relative_path": "assets/background/horizontal-ruled-paper.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_9ec469c63c09",
+      "relative_path": "assets/background/kraft-paper.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_636a93d2e252",
+      "relative_path": "assets/background/minimal-white.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_86a0f5e2dd8b",
+      "relative_path": "assets/background/newspaper-texture.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_dc1f09aff10b",
+      "relative_path": "assets/background/pastel-stars.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_36acfca8e2f9",
+      "relative_path": "assets/background/pink-crumpled-paper.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_f64e41b0fcc9",
+      "relative_path": "assets/background/pink-grid.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_8c913ec4da07",
+      "relative_path": "assets/background/spiral-blue.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_181e1d938d39",
+      "relative_path": "assets/background/spiral-notebook.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_77fb92a155cb",
+      "relative_path": "assets/background/spiral-pink.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_daf42ff18887",
+      "relative_path": "assets/background/spiral-yellow.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_a432d6801fa9",
+      "relative_path": "assets/background/sticky-notes.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_ce42523e7921",
+      "relative_path": "assets/background/vertical-ruled-paper.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_10d7f10fd35a",
+      "relative_path": "assets/background/vintage-paper.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_8eeb6d0fd016",
+      "relative_path": "assets/background/white-crumpled-paper.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_4eda7f93f7af",
+      "relative_path": "assets/background/white-grid.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_a832ff6be2fd",
+      "relative_path": "assets/background/white-notebook.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_140f0f9d12c6",
+      "relative_path": "assets/background/yellow-crumpled-paper.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_e70b3ee92ddf",
+      "relative_path": "assets/background/yellow-grid.png",
+      "category": "background",
+      "tags": [
+        "paper",
+        "scrapbook"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "alpha_channel": false,
+      "recommended_animation_presets": [
+        "pan",
+        "subtle-zoom"
+      ],
+      "compatible_caption_colors": [
+        "navy",
+        "black",
+        "white"
+      ]
+    },
+    {
+      "id": "asset_9ce8681459e3",
+      "relative_path": "assets/stickers/arrows.png",
+      "category": "sticker",
+      "tags": [
+        "arrows"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_895a4851c718",
+      "relative_path": "assets/stickers/books.png",
+      "category": "sticker",
+      "tags": [
+        "books"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_425deaf2a842",
+      "relative_path": "assets/stickers/bug.png",
+      "category": "sticker",
+      "tags": [
+        "bug"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_335a0ac2c808",
+      "relative_path": "assets/stickers/burger.png",
+      "category": "sticker",
+      "tags": [
+        "burger"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_146b0e01f87e",
+      "relative_path": "assets/stickers/calendar.png",
+      "category": "sticker",
+      "tags": [
+        "calendar"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_811b9e245fdb",
+      "relative_path": "assets/stickers/camera.png",
+      "category": "sticker",
+      "tags": [
+        "camera"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_89c6e5d43199",
+      "relative_path": "assets/stickers/check-mark.png",
+      "category": "sticker",
+      "tags": [
+        "check",
+        "mark"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_a390fbf59982",
+      "relative_path": "assets/stickers/clock.png",
+      "category": "sticker",
+      "tags": [
+        "clock"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_f9f022f33b35",
+      "relative_path": "assets/stickers/coffee-cup.png",
+      "category": "sticker",
+      "tags": [
+        "coffee",
+        "cup"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_0137fbd241c7",
+      "relative_path": "assets/stickers/cross-mark.png",
+      "category": "sticker",
+      "tags": [
+        "cross",
+        "mark"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_600f211e687a",
+      "relative_path": "assets/stickers/crown.png",
+      "category": "sticker",
+      "tags": [
+        "crown"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_75f7b0964fd9",
+      "relative_path": "assets/stickers/database.png",
+      "category": "sticker",
+      "tags": [
+        "database"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_130b5d045aad",
+      "relative_path": "assets/stickers/desktop-computer.png",
+      "category": "sticker",
+      "tags": [
+        "desktop",
+        "computer"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_231306ddc552",
+      "relative_path": "assets/stickers/error-window.png",
+      "category": "sticker",
+      "tags": [
+        "error",
+        "window"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_1f6872bbbb48",
+      "relative_path": "assets/stickers/exclamation-marks.png",
+      "category": "sticker",
+      "tags": [
+        "exclamation",
+        "marks"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_1590dfbce36f",
+      "relative_path": "assets/stickers/fire.png",
+      "category": "sticker",
+      "tags": [
+        "fire"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_308aac31fbf2",
+      "relative_path": "assets/stickers/graduation-cap.png",
+      "category": "sticker",
+      "tags": [
+        "graduation",
+        "cap"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_28234ca19d28",
+      "relative_path": "assets/stickers/headphones.png",
+      "category": "sticker",
+      "tags": [
+        "headphones"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_6fdb299b025a",
+      "relative_path": "assets/stickers/heart.png",
+      "category": "sticker",
+      "tags": [
+        "heart"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_0f4438cc3e19",
+      "relative_path": "assets/stickers/keyboard.png",
+      "category": "sticker",
+      "tags": [
+        "keyboard"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_b9b81711ee37",
+      "relative_path": "assets/stickers/laptop.png",
+      "category": "sticker",
+      "tags": [
+        "laptop"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_795a5b681e77",
+      "relative_path": "assets/stickers/light-bulb.png",
+      "category": "sticker",
+      "tags": [
+        "light",
+        "bulb"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_1e66c9e0226e",
+      "relative_path": "assets/stickers/lightning.png",
+      "category": "sticker",
+      "tags": [
+        "lightning"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_ff686f25f49f",
+      "relative_path": "assets/stickers/microphone.png",
+      "category": "sticker",
+      "tags": [
+        "microphone"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_c3a0d157da31",
+      "relative_path": "assets/stickers/money.png",
+      "category": "sticker",
+      "tags": [
+        "money"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_252b3314583a",
+      "relative_path": "assets/stickers/question-marks.png",
+      "category": "sticker",
+      "tags": [
+        "question",
+        "marks"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_a5e33d2c671b",
+      "relative_path": "assets/stickers/server.png",
+      "category": "sticker",
+      "tags": [
+        "server"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_1d39b8dba3eb",
+      "relative_path": "assets/stickers/smartphone.png",
+      "category": "sticker",
+      "tags": [
+        "smartphone"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_3e134d31ef3b",
+      "relative_path": "assets/stickers/stars.png",
+      "category": "sticker",
+      "tags": [
+        "stars"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_6c39cf73444b",
+      "relative_path": "assets/stickers/terminal-window.png",
+      "category": "sticker",
+      "tags": [
+        "terminal",
+        "window"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_3f076b9a78f5",
+      "relative_path": "assets/stickers/trophy.png",
+      "category": "sticker",
+      "tags": [
+        "trophy"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_80305972409a",
+      "relative_path": "assets/stickers/warning-sign.png",
+      "category": "sticker",
+      "tags": [
+        "warning",
+        "sign"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_51f7dc72acde",
+      "relative_path": "assets/memes/awkwardness.png",
+      "category": "meme",
+      "tags": [
+        "awkwardness"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        768,
+        768
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_d4671294da81",
+      "relative_path": "assets/memes/celebration.png",
+      "category": "meme",
+      "tags": [
+        "celebration"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        768,
+        768
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_2f1a4ee7cede",
+      "relative_path": "assets/memes/confusion.png",
+      "category": "meme",
+      "tags": [
+        "confusion"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        768,
+        768
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_0a9e5fc51367",
+      "relative_path": "assets/memes/disappointment.png",
+      "category": "meme",
+      "tags": [
+        "disappointment"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        768,
+        768
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_61e2432b71ae",
+      "relative_path": "assets/memes/frustration.png",
+      "category": "meme",
+      "tags": [
+        "frustration"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        768,
+        768
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_882027c04131",
+      "relative_path": "assets/memes/sarcasm.png",
+      "category": "meme",
+      "tags": [
+        "sarcasm"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        768,
+        768
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_83ca339809cc",
+      "relative_path": "assets/memes/shock.png",
+      "category": "meme",
+      "tags": [
+        "shock"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        768,
+        768
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_6e33a9d3975b",
+      "relative_path": "assets/memes/thinking.png",
+      "category": "meme",
+      "tags": [
+        "thinking"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        768,
+        768
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_7a7e4c85d6e6",
+      "relative_path": "assets/me/standing.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "standing"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "standing",
+      "emotion": null
+    },
+    {
+      "id": "asset_42a135f7baf6",
+      "relative_path": "assets/me/standing-casual.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "standing-casual"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "standing-casual",
+      "emotion": null
+    },
+    {
+      "id": "asset_d6c5ac36368d",
+      "relative_path": "assets/me/standing-confident.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "standing-confident"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "standing-confident",
+      "emotion": null
+    },
+    {
+      "id": "asset_996a39723b1c",
+      "relative_path": "assets/me/arms-crossed.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "arms-crossed"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "arms-crossed",
+      "emotion": null
+    },
+    {
+      "id": "asset_682d32d934b4",
+      "relative_path": "assets/me/sitting.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "sitting"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "sitting",
+      "emotion": null
+    },
+    {
+      "id": "asset_155828394069",
+      "relative_path": "assets/me/sitting-on-chair.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "sitting-on-chair"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "sitting-on-chair",
+      "emotion": null
+    },
+    {
+      "id": "asset_94163ebaa7ab",
+      "relative_path": "assets/me/sitting-on-floor.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "sitting-on-floor"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "sitting-on-floor",
+      "emotion": null
+    },
+    {
+      "id": "asset_bce5b6f59049",
+      "relative_path": "assets/me/coding-laptop.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "coding-laptop"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "coding-laptop",
+      "emotion": null
+    },
+    {
+      "id": "asset_52431265069c",
+      "relative_path": "assets/me/working-desktop.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "working-desktop"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "working-desktop",
+      "emotion": null
+    },
+    {
+      "id": "asset_de5ba1b764db",
+      "relative_path": "assets/me/holding-laptop.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "holding-laptop"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "holding-laptop",
+      "emotion": null
+    },
+    {
+      "id": "asset_42e61f98376a",
+      "relative_path": "assets/me/holding-phone.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "holding-phone"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "holding-phone",
+      "emotion": null
+    },
+    {
+      "id": "asset_f67cd4de50db",
+      "relative_path": "assets/me/thinking.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "thinking"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "thinking",
+      "emotion": "thinking"
+    },
+    {
+      "id": "asset_c10bae4db525",
+      "relative_path": "assets/me/confused.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "confused"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "confused",
+      "emotion": "confused"
+    },
+    {
+      "id": "asset_0ac7e0e05068",
+      "relative_path": "assets/me/shocked.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "shocked"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "shocked",
+      "emotion": "shocked"
+    },
+    {
+      "id": "asset_385718243588",
+      "relative_path": "assets/me/frustrated.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "frustrated"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "frustrated",
+      "emotion": "frustrated"
+    },
+    {
+      "id": "asset_404272aeb6da",
+      "relative_path": "assets/me/facepalm.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "facepalm"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "facepalm",
+      "emotion": null
+    },
+    {
+      "id": "asset_d5d291105740",
+      "relative_path": "assets/me/laughing.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "laughing"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "laughing",
+      "emotion": "laughing"
+    },
+    {
+      "id": "asset_99507eeee7ee",
+      "relative_path": "assets/me/smiling.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "smiling"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "smiling",
+      "emotion": "smiling"
+    },
+    {
+      "id": "asset_c3b56f373c62",
+      "relative_path": "assets/me/celebrating.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "celebrating"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "celebrating",
+      "emotion": "celebrating"
+    },
+    {
+      "id": "asset_62d734f70706",
+      "relative_path": "assets/me/pointing-left.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "pointing-left"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "pointing-left",
+      "emotion": null
+    },
+    {
+      "id": "asset_4c171c3b5685",
+      "relative_path": "assets/me/pointing-right.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "pointing-right"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "pointing-right",
+      "emotion": null
+    },
+    {
+      "id": "asset_a9b428d549a6",
+      "relative_path": "assets/me/pointing-up.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "pointing-up"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "pointing-up",
+      "emotion": null
+    },
+    {
+      "id": "asset_573c6a145810",
+      "relative_path": "assets/me/explaining.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "explaining"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "explaining",
+      "emotion": null
+    },
+    {
+      "id": "asset_3be69426a4b2",
+      "relative_path": "assets/me/presenting.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "presenting"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "presenting",
+      "emotion": null
+    },
+    {
+      "id": "asset_04c07480f6fe",
+      "relative_path": "assets/me/walking.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "walking"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "walking",
+      "emotion": null
+    },
+    {
+      "id": "asset_77ebf91ec3f0",
+      "relative_path": "assets/me/sleeping.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "sleeping"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "sleeping",
+      "emotion": null
+    },
+    {
+      "id": "asset_1829bdbd20d8",
+      "relative_path": "assets/me/tired.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "tired"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "tired",
+      "emotion": "tired"
+    },
+    {
+      "id": "asset_1ddb32702b8a",
+      "relative_path": "assets/me/drinking-coffee.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "drinking-coffee"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "drinking-coffee",
+      "emotion": null
+    },
+    {
+      "id": "asset_02f511b6c12d",
+      "relative_path": "assets/me/shrugging.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "shrugging"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "shrugging",
+      "emotion": null
+    },
+    {
+      "id": "asset_7a650401bc03",
+      "relative_path": "assets/me/portrait.png",
+      "category": "character",
+      "tags": [
+        "Swaraj",
+        "portrait"
+      ],
+      "availability": "unavailable",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "pose": "portrait",
+      "emotion": null
+    },
+    {
+      "id": "asset_7d68175aafe1",
+      "relative_path": "assets/sfx/Bruh.mp3",
+      "category": "sfx",
+      "tags": [
+        "Bruh"
+      ],
+      "availability": "available",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "audio": {
+        "available": false,
+        "error": "[WinError 5] Access is denied"
+      },
+      "recommended_animation_presets": [
+        "cue"
+      ]
+    },
+    {
+      "id": "asset_40fbe0e6599f",
+      "relative_path": "assets/sfx/play.mp3",
+      "category": "sfx",
+      "tags": [
+        "play"
+      ],
+      "availability": "available",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "audio": {
+        "available": false,
+        "error": "[WinError 5] Access is denied"
+      },
+      "recommended_animation_presets": [
+        "cue"
+      ]
+    },
+    {
+      "id": "asset_eac5c6f86466",
+      "relative_path": "assets/sfx/pop.mp3",
+      "category": "sfx",
+      "tags": [
+        "pop"
+      ],
+      "availability": "available",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "audio": {
+        "available": false,
+        "error": "[WinError 5] Access is denied"
+      },
+      "recommended_animation_presets": [
+        "cue"
+      ]
+    },
+    {
+      "id": "asset_1f1342059038",
+      "relative_path": "assets/sfx/slide-up.mp3",
+      "category": "sfx",
+      "tags": [
+        "slide-up"
+      ],
+      "availability": "available",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "audio": {
+        "available": false,
+        "error": "[WinError 5] Access is denied"
+      },
+      "recommended_animation_presets": [
+        "cue"
+      ]
+    },
+    {
+      "id": "asset_e5ee5e6a91dd",
+      "relative_path": "assets/sfx/wiggle.mp3",
+      "category": "sfx",
+      "tags": [
+        "wiggle"
+      ],
+      "availability": "available",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "audio": {
+        "available": false,
+        "error": "[WinError 5] Access is denied"
+      },
+      "recommended_animation_presets": [
+        "cue"
+      ]
+    },
+    {
+      "id": "asset_da509043d7b8",
+      "relative_path": "assets/sfx/zoom.mp3",
+      "category": "sfx",
+      "tags": [
+        "zoom"
+      ],
+      "availability": "available",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "audio": {
+        "available": false,
+        "error": "[WinError 5] Access is denied"
+      },
+      "recommended_animation_presets": [
+        "cue"
+      ]
+    },
+    {
+      "id": "asset_b42ea9629ec6",
+      "relative_path": "assets/music/music.mp3",
+      "category": "music",
+      "tags": [
+        "default-background-music"
+      ],
+      "availability": "available",
+      "license": "User-provided / not redistributed",
+      "source": "not supplied",
+      "audio": {
+        "available": false,
+        "error": "[WinError 5] Access is denied"
+      }
+    },
+    {
+      "id": "asset_f9154c94dca6",
+      "relative_path": "assets/fonts/Libre-Baskerville.ttf",
+      "category": "font",
+      "tags": [
+        "Libre-Baskerville"
+      ],
+      "availability": "unavailable",
+      "license": "not downloaded; source permission required",
+      "source": "not supplied"
+    },
+    {
+      "id": "asset_dbd7056255cf",
+      "relative_path": "assets/fonts/Caveat.ttf",
+      "category": "font",
+      "tags": [
+        "Caveat"
+      ],
+      "availability": "unavailable",
+      "license": "not downloaded; source permission required",
+      "source": "not supplied"
+    },
+    {
+      "id": "asset_5735ea45478f",
+      "relative_path": "assets/fonts/Patrick-Hand.ttf",
+      "category": "font",
+      "tags": [
+        "Patrick-Hand"
+      ],
+      "availability": "unavailable",
+      "license": "not downloaded; source permission required",
+      "source": "not supplied"
+    },
+    {
+      "id": "asset_a20192e19865",
+      "relative_path": "assets/fonts/Fredoka.ttf",
+      "category": "font",
+      "tags": [
+        "Fredoka"
+      ],
+      "availability": "unavailable",
+      "license": "not downloaded; source permission required",
+      "source": "not supplied"
+    },
+    {
+      "id": "asset_f44148e6e8bb",
+      "relative_path": "assets/fonts/Inter.ttf",
+      "category": "font",
+      "tags": [
+        "Inter"
+      ],
+      "availability": "unavailable",
+      "license": "not downloaded; source permission required",
+      "source": "not supplied"
+    },
+    {
+      "id": "asset_5a90a004ab48",
+      "relative_path": "assets/fonts/JetBrains-Mono.ttf",
+      "category": "font",
+      "tags": [
+        "JetBrains-Mono"
+      ],
+      "availability": "unavailable",
+      "license": "not downloaded; source permission required",
+      "source": "not supplied"
+    }
+  ]
+}

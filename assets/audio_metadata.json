@@ -1,0 +1,30 @@
+{
+  "assets/music/music.mp3": {
+    "available": false,
+    "error": "[WinError 5] Access is denied"
+  },
+  "assets/sfx/Bruh.mp3": {
+    "available": false,
+    "error": "[WinError 5] Access is denied"
+  },
+  "assets/sfx/play.mp3": {
+    "available": false,
+    "error": "[WinError 5] Access is denied"
+  },
+  "assets/sfx/pop.mp3": {
+    "available": false,
+    "error": "[WinError 5] Access is denied"
+  },
+  "assets/sfx/slide-up.mp3": {
+    "available": false,
+    "error": "[WinError 5] Access is denied"
+  },
+  "assets/sfx/wiggle.mp3": {
+    "available": false,
+    "error": "[WinError 5] Access is denied"
+  },
+  "assets/sfx/zoom.mp3": {
+    "available": false,
+    "error": "[WinError 5] Access is denied"
+  }
+}

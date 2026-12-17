@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+assets/me/*
+!assets/me/.gitkeep
+assets/voice/*
+tmp/
+generated/
+*.part
+

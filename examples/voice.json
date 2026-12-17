@@ -1,0 +1,9 @@
+{
+  "title": "Meet Swaraj",
+  "seed": 42,
+  "sentences": [
+    {"text": "This is Swaraj.", "highlight": ["Swaraj"]},
+    {"text": "He started coding at a young age.", "highlight": ["coding", "young age"]},
+    {"text": "And then everything crashed.", "highlight": ["everything crashed"], "character": "frustrated", "background": "blue-grid", "sfx": "bruh", "stickers": ["error-window", "warning-sign"]}
+  ]
+}
