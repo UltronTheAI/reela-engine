@@ -8,4 +8,4 @@ def test_manifest_ids_and_paths():
         if a['availability']=='available': assert (ROOT/a['relative_path']).exists()
 def test_character_unavailability_is_explicit():
     chars=[a for a in json.loads((ROOT/'assets/manifest.json').read_text())['assets'] if a['category']=='character']
-    assert len(chars)==30 and all(a['availability']=='unavailable' for a in chars)
+    assert len(chars)==30 and all(a['availability']=='available' for a in chars)

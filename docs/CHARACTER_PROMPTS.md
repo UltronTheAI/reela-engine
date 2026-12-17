@@ -1,6 +1,6 @@
 # Swaraj character prompts
 
-No reference photographs were found in the repository, so no identity-sensitive character images were generated. Supply private reference photos outside Git (recommended: `assets/me-input/`) and run an identity-preserving image-generation workflow, then pass each output through `scripts/prepare_assets.py`.
+The identity reference is `assets/ref.png`. The current generated character set was produced from that image and ingested from generated contact sheets plus individually regenerated poses. The contact sheet and automated quality report are under `output/asset-previews/`.
 
 Global prompt: “Use the supplied reference photographs as identity references for Swaraj. Preserve his actual facial identity, hairstyle, glasses, facial hair, skin tone, and natural body proportions. Realistic photographic scrapbook cutout, full subject visible where applicable, transparent background, clean alpha edge, no baked-in shadow, no text, no watermark, no unrelated objects, no other people.”
 

@@ -1,4 +1,4 @@
 # Asset inventory
 
-Generated backgrounds are deterministic 1080×1920 RGB PNGs. Stickers and reaction images are original procedural RGBA PNGs. Character assets are reserved for identity-preserving generation from supplied reference photos and are currently unavailable because no references were present in the repository.
+The library now contains actual generated assets: 30 identity-referenced Swaraj cutouts, 30 generated 1080×1920 scrapbook backgrounds, 40 generated transparent stickers, and 48 original generated reaction images. `output/asset-previews/` contains visual contact sheets and `quality-report.json`.
 

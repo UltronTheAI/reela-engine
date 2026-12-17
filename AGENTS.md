@@ -2,6 +2,8 @@
 
 - Keep user-supplied audio unchanged.
 - Character photos are private and must stay outside Git; place them in `assets/me-input/` when supplied.
+- `assets/ref.png` is the supplied identity reference and must never be modified or deleted.
+- Generated character, background, sticker, and meme PNGs are real deliverables; reject blank, fake-transparent, clipped, or duplicate outputs.
 - Use `--force` only when intentionally regenerating procedural assets.
 - Run generation, manifest, validation, and test commands before reporting completion.
 - Architecture boundaries: schemas validate input; planner selects semantically related assets; renderer streams RGBA frames to FFmpeg; audio mixing stays in FFmpeg.

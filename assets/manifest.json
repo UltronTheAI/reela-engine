@@ -824,6 +824,48 @@
       "recommended_sound_effect": "assets/sfx/pop.mp3"
     },
     {
+      "id": "asset_97fcedd373df",
+      "relative_path": "assets/stickers/brain.png",
+      "category": "sticker",
+      "tags": [
+        "brain"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_950f511151bf",
+      "relative_path": "assets/stickers/briefcase.png",
+      "category": "sticker",
+      "tags": [
+        "briefcase"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
       "id": "asset_425deaf2a842",
       "relative_path": "assets/stickers/bug.png",
       "category": "sticker",
@@ -935,6 +977,50 @@
       "category": "sticker",
       "tags": [
         "clock"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_f4b1a75f4a06",
+      "relative_path": "assets/stickers/cloud-computing.png",
+      "category": "sticker",
+      "tags": [
+        "cloud",
+        "computing"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_ab33e457829b",
+      "relative_path": "assets/stickers/code-editor.png",
+      "category": "sticker",
+      "tags": [
+        "code",
+        "editor"
       ],
       "availability": "available",
       "license": "Original procedural asset",
@@ -1315,12 +1401,75 @@
       "recommended_sound_effect": "assets/sfx/pop.mp3"
     },
     {
+      "id": "asset_59a2f7efd888",
+      "relative_path": "assets/stickers/mouse.png",
+      "category": "sticker",
+      "tags": [
+        "mouse"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_59f6468b5021",
+      "relative_path": "assets/stickers/pizza.png",
+      "category": "sticker",
+      "tags": [
+        "pizza"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
       "id": "asset_252b3314583a",
       "relative_path": "assets/stickers/question-marks.png",
       "category": "sticker",
       "tags": [
         "question",
         "marks"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_3b219422e9e4",
+      "relative_path": "assets/stickers/rocket.png",
+      "category": "sticker",
+      "tags": [
+        "rocket"
       ],
       "availability": "available",
       "license": "Original procedural asset",
@@ -1465,6 +1614,113 @@
       "recommended_sound_effect": "assets/sfx/pop.mp3"
     },
     {
+      "id": "asset_cdfbc1c57806",
+      "relative_path": "assets/stickers/wi-fi.png",
+      "category": "sticker",
+      "tags": [
+        "wi",
+        "fi"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "pop",
+        "wiggle"
+      ],
+      "recommended_sound_effect": "assets/sfx/pop.mp3"
+    },
+    {
+      "id": "asset_b4984450ad8f",
+      "relative_path": "assets/memes/angry-cat-laptop.png",
+      "category": "meme",
+      "tags": [
+        "angry",
+        "cat",
+        "laptop"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_a7192d38e41f",
+      "relative_path": "assets/memes/angry-cat.png",
+      "category": "meme",
+      "tags": [
+        "angry",
+        "cat"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_ffd90c21864e",
+      "relative_path": "assets/memes/awkward-meeting.png",
+      "category": "meme",
+      "tags": [
+        "awkward",
+        "meeting"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_c0c1e360e72c",
+      "relative_path": "assets/memes/awkward-reaction.png",
+      "category": "meme",
+      "tags": [
+        "awkward",
+        "reaction"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
       "id": "asset_51f7dc72acde",
       "relative_path": "assets/memes/awkwardness.png",
       "category": "meme",
@@ -1477,6 +1733,134 @@
       "dimensions": [
         768,
         768
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_b3b33cb3d613",
+      "relative_path": "assets/memes/broken-computer-reaction.png",
+      "category": "meme",
+      "tags": [
+        "broken",
+        "computer",
+        "reaction"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_2028d71d9b22",
+      "relative_path": "assets/memes/broken-laptop-reaction.png",
+      "category": "meme",
+      "tags": [
+        "broken",
+        "laptop",
+        "reaction"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_9b1dba2b4254",
+      "relative_path": "assets/memes/cat-glasses.png",
+      "category": "meme",
+      "tags": [
+        "cat",
+        "glasses"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_96db0491d623",
+      "relative_path": "assets/memes/cat-laptop.png",
+      "category": "meme",
+      "tags": [
+        "cat",
+        "laptop"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_d46b3c982095",
+      "relative_path": "assets/memes/celebrating-cat.png",
+      "category": "meme",
+      "tags": [
+        "celebrating",
+        "cat"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_e6e6e2c13e5a",
+      "relative_path": "assets/memes/celebrating-programmer.png",
+      "category": "meme",
+      "tags": [
+        "celebrating",
+        "programmer"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
       ],
       "alpha_channel": true,
       "recommended_animation_presets": [
@@ -1505,6 +1889,112 @@
       ]
     },
     {
+      "id": "asset_949725454042",
+      "relative_path": "assets/memes/confetti-cat.png",
+      "category": "meme",
+      "tags": [
+        "confetti",
+        "cat"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_b1d55f19d343",
+      "relative_path": "assets/memes/confused-cat-desk.png",
+      "category": "meme",
+      "tags": [
+        "confused",
+        "cat",
+        "desk"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_21e9ead51b35",
+      "relative_path": "assets/memes/confused-cat.png",
+      "category": "meme",
+      "tags": [
+        "confused",
+        "cat"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_1464cbf1d708",
+      "relative_path": "assets/memes/confused-monkey.png",
+      "category": "meme",
+      "tags": [
+        "confused",
+        "monkey"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_3764e82d6b1b",
+      "relative_path": "assets/memes/confused-programmer.png",
+      "category": "meme",
+      "tags": [
+        "confused",
+        "programmer"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
       "id": "asset_2f1a4ee7cede",
       "relative_path": "assets/memes/confusion.png",
       "category": "meme",
@@ -1517,6 +2007,91 @@
       "dimensions": [
         768,
         768
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_6afdefd39db8",
+      "relative_path": "assets/memes/crash-reaction.png",
+      "category": "meme",
+      "tags": [
+        "crash",
+        "reaction"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_ecaa64be02e3",
+      "relative_path": "assets/memes/crying-cat.png",
+      "category": "meme",
+      "tags": [
+        "crying",
+        "cat"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_ace76d49428e",
+      "relative_path": "assets/memes/crying-code-cat.png",
+      "category": "meme",
+      "tags": [
+        "crying",
+        "code",
+        "cat"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_c4b4d4500908",
+      "relative_path": "assets/memes/disappointed-cat.png",
+      "category": "meme",
+      "tags": [
+        "disappointed",
+        "cat"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
       ],
       "alpha_channel": true,
       "recommended_animation_presets": [
@@ -1545,6 +2120,134 @@
       ]
     },
     {
+      "id": "asset_116c5113adec",
+      "relative_path": "assets/memes/dramatic-failure-reaction.png",
+      "category": "meme",
+      "tags": [
+        "dramatic",
+        "failure",
+        "reaction"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_28d3a0692686",
+      "relative_path": "assets/memes/empty-mug-cat.png",
+      "category": "meme",
+      "tags": [
+        "empty",
+        "mug",
+        "cat"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_975a0c250052",
+      "relative_path": "assets/memes/exhausted-programmer.png",
+      "category": "meme",
+      "tags": [
+        "exhausted",
+        "programmer"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_5183e4747c24",
+      "relative_path": "assets/memes/facepalm-programmer.png",
+      "category": "meme",
+      "tags": [
+        "facepalm",
+        "programmer"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_f52588eb7d68",
+      "relative_path": "assets/memes/facepalm-reaction.png",
+      "category": "meme",
+      "tags": [
+        "facepalm",
+        "reaction"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_84107a7b2d43",
+      "relative_path": "assets/memes/frustrated-programmer.png",
+      "category": "meme",
+      "tags": [
+        "frustrated",
+        "programmer"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
       "id": "asset_61e2432b71ae",
       "relative_path": "assets/memes/frustration.png",
       "category": "meme",
@@ -1557,6 +2260,70 @@
       "dimensions": [
         768,
         768
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_6842703be717",
+      "relative_path": "assets/memes/lightbulb-cat.png",
+      "category": "meme",
+      "tags": [
+        "lightbulb",
+        "cat"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_0d835d703d2b",
+      "relative_path": "assets/memes/oversized-glasses-cat.png",
+      "category": "meme",
+      "tags": [
+        "oversized",
+        "glasses",
+        "cat"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_588004da159e",
+      "relative_path": "assets/memes/peeking-cat.png",
+      "category": "meme",
+      "tags": [
+        "peeking",
+        "cat"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
       ],
       "alpha_channel": true,
       "recommended_animation_presets": [
@@ -1585,6 +2352,48 @@
       ]
     },
     {
+      "id": "asset_20790b91df8e",
+      "relative_path": "assets/memes/sarcastic-programmer.png",
+      "category": "meme",
+      "tags": [
+        "sarcastic",
+        "programmer"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_1bdc8bcc991a",
+      "relative_path": "assets/memes/sarcastic-reaction.png",
+      "category": "meme",
+      "tags": [
+        "sarcastic",
+        "reaction"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
       "id": "asset_83ca339809cc",
       "relative_path": "assets/memes/shock.png",
       "category": "meme",
@@ -1597,6 +2406,154 @@
       "dimensions": [
         768,
         768
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_37fae3866c63",
+      "relative_path": "assets/memes/shocked-cat-paws.png",
+      "category": "meme",
+      "tags": [
+        "shocked",
+        "cat",
+        "paws"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_82658281f749",
+      "relative_path": "assets/memes/shocked-cat.png",
+      "category": "meme",
+      "tags": [
+        "shocked",
+        "cat"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_eec07cd1e57f",
+      "relative_path": "assets/memes/shocked-monkey.png",
+      "category": "meme",
+      "tags": [
+        "shocked",
+        "monkey"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_6bdcaa7cb91e",
+      "relative_path": "assets/memes/shocked-programmer.png",
+      "category": "meme",
+      "tags": [
+        "shocked",
+        "programmer"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_fb8f9c1a0674",
+      "relative_path": "assets/memes/shrugging-cat.png",
+      "category": "meme",
+      "tags": [
+        "shrugging",
+        "cat"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_503a0f15fbd3",
+      "relative_path": "assets/memes/suspicious-cat.png",
+      "category": "meme",
+      "tags": [
+        "suspicious",
+        "cat"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_b41d58ea862e",
+      "relative_path": "assets/memes/thinking-cat.png",
+      "category": "meme",
+      "tags": [
+        "thinking",
+        "cat"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
       ],
       "alpha_channel": true,
       "recommended_animation_presets": [
@@ -1625,6 +2582,69 @@
       ]
     },
     {
+      "id": "asset_1599d2e0a9fd",
+      "relative_path": "assets/memes/tired-programmer.png",
+      "category": "meme",
+      "tags": [
+        "tired",
+        "programmer"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_619f80b16868",
+      "relative_path": "assets/memes/trophy-programmer.png",
+      "category": "meme",
+      "tags": [
+        "trophy",
+        "programmer"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
+      "id": "asset_f459453fba25",
+      "relative_path": "assets/memes/victory-programmer.png",
+      "category": "meme",
+      "tags": [
+        "victory",
+        "programmer"
+      ],
+      "availability": "available",
+      "license": "Original procedural asset",
+      "source": "generated locally",
+      "dimensions": [
+        512,
+        512
+      ],
+      "alpha_channel": true,
+      "recommended_animation_presets": [
+        "zoom",
+        "wiggle"
+      ]
+    },
+    {
       "id": "asset_7a7e4c85d6e6",
       "relative_path": "assets/me/standing.png",
       "category": "character",
@@ -1632,9 +2652,14 @@
         "Swaraj",
         "standing"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_channel": true,
       "pose": "standing",
       "emotion": null
     },
@@ -1646,9 +2671,14 @@
         "Swaraj",
         "standing-casual"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_channel": true,
       "pose": "standing-casual",
       "emotion": null
     },
@@ -1660,9 +2690,14 @@
         "Swaraj",
         "standing-confident"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_channel": true,
       "pose": "standing-confident",
       "emotion": null
     },
@@ -1674,9 +2709,14 @@
         "Swaraj",
         "arms-crossed"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_channel": true,
       "pose": "arms-crossed",
       "emotion": null
     },
@@ -1688,9 +2728,14 @@
         "Swaraj",
         "sitting"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        1145,
+        1374
+      ],
+      "alpha_channel": true,
       "pose": "sitting",
       "emotion": null
     },
@@ -1702,9 +2747,14 @@
         "Swaraj",
         "sitting-on-chair"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_channel": true,
       "pose": "sitting-on-chair",
       "emotion": null
     },
@@ -1716,9 +2766,14 @@
         "Swaraj",
         "sitting-on-floor"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        1145,
+        1374
+      ],
+      "alpha_channel": true,
       "pose": "sitting-on-floor",
       "emotion": null
     },
@@ -1730,9 +2785,14 @@
         "Swaraj",
         "coding-laptop"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_channel": true,
       "pose": "coding-laptop",
       "emotion": null
     },
@@ -1744,9 +2804,14 @@
         "Swaraj",
         "working-desktop"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "alpha_channel": true,
       "pose": "working-desktop",
       "emotion": null
     },
@@ -1758,9 +2823,14 @@
         "Swaraj",
         "holding-laptop"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_channel": true,
       "pose": "holding-laptop",
       "emotion": null
     },
@@ -1772,9 +2842,14 @@
         "Swaraj",
         "holding-phone"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_channel": true,
       "pose": "holding-phone",
       "emotion": null
     },
@@ -1786,9 +2861,14 @@
         "Swaraj",
         "thinking"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        887,
+        1774
+      ],
+      "alpha_channel": true,
       "pose": "thinking",
       "emotion": "thinking"
     },
@@ -1800,9 +2880,14 @@
         "Swaraj",
         "confused"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_channel": true,
       "pose": "confused",
       "emotion": "confused"
     },
@@ -1814,9 +2899,14 @@
         "Swaraj",
         "shocked"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        887,
+        1774
+      ],
+      "alpha_channel": true,
       "pose": "shocked",
       "emotion": "shocked"
     },
@@ -1828,9 +2918,14 @@
         "Swaraj",
         "frustrated"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        1024,
+        1535
+      ],
+      "alpha_channel": true,
       "pose": "frustrated",
       "emotion": "frustrated"
     },
@@ -1842,9 +2937,14 @@
         "Swaraj",
         "facepalm"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_channel": true,
       "pose": "facepalm",
       "emotion": null
     },
@@ -1856,9 +2956,14 @@
         "Swaraj",
         "laughing"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_channel": true,
       "pose": "laughing",
       "emotion": "laughing"
     },
@@ -1870,9 +2975,14 @@
         "Swaraj",
         "smiling"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_channel": true,
       "pose": "smiling",
       "emotion": "smiling"
     },
@@ -1884,9 +2994,14 @@
         "Swaraj",
         "celebrating"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_channel": true,
       "pose": "celebrating",
       "emotion": "celebrating"
     },
@@ -1898,9 +3013,14 @@
         "Swaraj",
         "pointing-left"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_channel": true,
       "pose": "pointing-left",
       "emotion": null
     },
@@ -1912,9 +3032,14 @@
         "Swaraj",
         "pointing-right"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_channel": true,
       "pose": "pointing-right",
       "emotion": null
     },
@@ -1926,9 +3051,14 @@
         "Swaraj",
         "pointing-up"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_channel": true,
       "pose": "pointing-up",
       "emotion": null
     },
@@ -1940,9 +3070,14 @@
         "Swaraj",
         "explaining"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_channel": true,
       "pose": "explaining",
       "emotion": null
     },
@@ -1954,9 +3089,14 @@
         "Swaraj",
         "presenting"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_channel": true,
       "pose": "presenting",
       "emotion": null
     },
@@ -1968,9 +3108,14 @@
         "Swaraj",
         "walking"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_channel": true,
       "pose": "walking",
       "emotion": null
     },
@@ -1982,9 +3127,14 @@
         "Swaraj",
         "sleeping"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        1199,
+        1312
+      ],
+      "alpha_channel": true,
       "pose": "sleeping",
       "emotion": null
     },
@@ -1996,9 +3146,14 @@
         "Swaraj",
         "tired"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        887,
+        1774
+      ],
+      "alpha_channel": true,
       "pose": "tired",
       "emotion": "tired"
     },
@@ -2010,9 +3165,14 @@
         "Swaraj",
         "drinking-coffee"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        887,
+        1774
+      ],
+      "alpha_channel": true,
       "pose": "drinking-coffee",
       "emotion": null
     },
@@ -2024,9 +3184,14 @@
         "Swaraj",
         "shrugging"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "alpha_channel": true,
       "pose": "shrugging",
       "emotion": null
     },
@@ -2038,9 +3203,14 @@
         "Swaraj",
         "portrait"
       ],
-      "availability": "unavailable",
+      "availability": "available",
       "license": "User-provided / not redistributed",
-      "source": "not supplied",
+      "source": "generated from assets/ref.png",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "alpha_channel": true,
       "pose": "portrait",
       "emotion": null
     },

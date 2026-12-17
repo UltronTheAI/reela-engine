@@ -1,8 +1,7 @@
 __pycache__/
 .pytest_cache/
 *.pyc
-assets/me/*
-!assets/me/.gitkeep
+assets/ref.png
 assets/voice/*
 tmp/
 generated/
