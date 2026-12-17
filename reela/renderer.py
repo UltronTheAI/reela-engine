@@ -1,74 +1,122 @@
 from __future__ import annotations
-import subprocess,tempfile,time
+
+import subprocess
+import time
 from pathlib import Path
 from PIL import Image
+
 from .assets import AssetStore
 from .compositor import Compositor
-from .encoder import choose_encoder,ffmpeg_bin,probe_capabilities
+from .encoder import choose_encoder, ffmpeg_bin
 from .typography import Typography
-class EncoderFailure(RuntimeError): pass
+
+
+class EncoderFailure(RuntimeError):
+    pass
+
+
 class Renderer:
-    def __init__(self,config,store): self.config=config; self.store=store
-    def render(self,plan,output,voice_path=None):
-        requested=self.config.encoder; encoder,cap=choose_encoder(requested,self.config.root); fallback_reason=None
-        if requested == 'auto' and encoder == 'libx264' and cap.get('nvenc') and not cap['nvenc'].get('ok'):
-            fallback_reason=cap['nvenc'].get('reason')
-        try: info=self._render_once(plan,output,voice_path,encoder); info.update({'ffmpeg_version':cap.get('ffmpeg_version'),'driver_version':cap.get('driver_version'),'nvenc_status':cap.get('nvenc',{}),'fallback_reason':fallback_reason}); return info
-        except (EncoderFailure,BrokenPipeError,OSError,subprocess.SubprocessError) as first:
-            if encoder!='h264_nvenc' or requested=='nvenc': raise RuntimeError(str(first)) from first
-            fallback_reason=str(first); info=self._render_once(plan,output,voice_path,'libx264'); info.update({'ffmpeg_version':cap.get('ffmpeg_version'),'driver_version':cap.get('driver_version'),'nvenc_status':cap.get('nvenc',{}),'fallback_reason':fallback_reason}); return info
-    def _render_once(self,plan,output,voice_path,encoder):
-        exe=ffmpeg_bin('ffmpeg')
-        if not exe: raise RuntimeError('FFmpeg is not available on PATH')
-        w,h=self.config.output_size; fps=self.config.fps; output=Path(output); output.parent.mkdir(parents=True,exist_ok=True); temp=output.with_suffix('.partial.mp4')
-        if temp.exists(): temp.unlink()
-        cmd=[exe,'-hide_banner','-loglevel','error','-f','rawvideo','-pix_fmt','rgba','-s',f'{w}x{h}','-r',str(fps),'-i','-']; audio_inputs=[]
-        if voice_path: cmd += ['-i',str(voice_path)]; audio_inputs.append(('1:a',0))
-        music=self.config.root/'assets/music/music.mp3'; music_present=bool(voice_path and not self.config.no_music and music.exists())
-        if music_present: cmd += ['-stream_loop','-1','-i',str(music)]; audio_inputs.append((f'{len(audio_inputs)+1}:a',0))
+    def __init__(self, config, store: AssetStore):
+        self.config, self.store = config, store
+
+    def render(self, plan, output, voice_path=None):
+        """Legacy plan entry point retained for compatibility."""
+        scenes=[]
+        for i,item in enumerate(plan):
+            background=Path(item.get('background',''))
+            background=str(background.relative_to(self.config.root)).replace('\\','/') if background.is_absolute() and str(background).startswith(str(self.config.root)) else 'assets/background/minimal-white.png'
+            scenes.append({'id':f'legacy-{i}','start_frame':round(item['start']*self.config.fps),'end_frame':round(item['end']*self.config.fps),'background':{'asset':background},'characters':[],'captions':[{'id':f'caption-{i}','text':item.get('text',''),'style':'serif-classic','box':[70,650,850,420],'start_frame':round(item['start']*self.config.fps),'end_frame':round(item['end']*self.config.fps),'words':[]}],'stickers':[{'asset':str(Path(x).relative_to(self.config.root)).replace('\\','/') if Path(x).is_absolute() else str(x),'x':200+j*200,'y':400,'width':180,'start_frame':round(item['start']*self.config.fps),'end_frame':round(item['end']*self.config.fps),'animation':{'type':'pop'}} for j,x in enumerate(item.get('stickers',[]))],'memes':[],'sound_effects':[],'transitions':{'type':'hard-cut','duration_frames':0}})
+        bp={'video':{'width':self.config.width,'height':self.config.height,'fps':self.config.fps,'duration':max(x['end_frame'] for x in scenes)/self.config.fps,'total_frames':max(x['end_frame'] for x in scenes)},'audio':{},'scenes':scenes}
+        return self.render_blueprint(bp,output,voice_path)
+
+    def _asset(self, relative, size=None):
+        return self.store.image(self.config.root / str(relative).replace('\\','/'), size)
+
+    def _scene_frame(self, blueprint, frame, comp, typo):
+        scenes=blueprint['scenes']; active=next((s for s in scenes if s['start_frame']<=frame<s['end_frame']),scenes[-1])
+        def render(s): return comp.render_scene(s,frame, self._asset, typo, (blueprint['video']['width'],blueprint['video']['height']))
+        idx=scenes.index(active); transition=active.get('transitions',{}); duration=int(transition.get('duration_frames',0)); kind=transition.get('type','hard-cut')
+        if idx and duration and kind!='hard-cut' and frame-active['start_frame']<duration:
+            previous=scenes[idx-1]; old=comp.render_scene(previous,previous['end_frame']-1,self._asset,typo,(blueprint['video']['width'],blueprint['video']['height'])); new=render(active); p=(frame-active['start_frame'])/max(1,duration)
+            if kind=='white-flash':
+                out=ImageBlend(old,new,p); flash=max(0,1-abs(p-.5)*2); overlay=old.copy(); overlay.paste((255,255,255,255),(0,0,overlay.width,overlay.height)); return ImageBlend(out,overlay,flash*.55)
+            return ImageBlend(old,new,p)
+        return render(active)
+
+    def _audio_inputs(self, cmd, blueprint, voice_path):
+        inputs=[]; audio=blueprint.get('audio',{})
+        if voice_path and Path(voice_path).exists(): cmd += ['-i',str(voice_path)]; inputs.append(('1:a',0,audio.get('voice',{}).get('volume',self.config.voice_volume),{}))
+        music=audio.get('music',{}); music_path=self.config.root / str(music.get('file','assets/music/music.mp3'))
+        music_present=bool(voice_path and music_path.exists() and not self.config.no_music)
+        if music_present: cmd += ['-stream_loop','-1','-i',str(music_path)]; inputs.append((f'{len(inputs)+1}:a',0,music.get('volume',self.config.music_volume),{}))
         if voice_path and not self.config.no_sfx:
-            for scene in plan:
-                if not scene.get('sfx'): continue
-                sfx=next((p for p in (self.config.root/'assets/sfx').glob('*.mp3') if p.stem.lower()==str(scene['sfx']).lower()),None)
-                if sfx: cmd += ['-i',str(sfx)]; audio_inputs.append((f'{len(audio_inputs)+1}:a',int(scene['start']*1000)))
-        fc=None
-        if voice_path and audio_inputs:
-            filters=[f'[{audio_inputs[0][0]}]volume={self.config.voice_volume}[voice]']; mix=['[voice]']
-            if music_present: filters.append(f'[{audio_inputs[1][0]}]volume={self.config.music_volume}[music]'); mix.append('[music]')
-            for i,(src,delay) in enumerate(audio_inputs[2:],2): filters.append(f'[{src}]volume={self.config.sfx_volume},adelay={delay}|{delay}[s{i}]'); mix.append(f'[s{i}]')
-            filters.append(''.join(mix)+f'amix=inputs={len(mix)}:duration=first:dropout_transition=2:normalize=0,alimiter=limit=0.95[aout]'); fc=';'.join(filters)
+            for scene in blueprint.get('scenes',[]):
+                for event in scene.get('sound_effects',[]):
+                    path=self.config.root / str(event.get('asset',''))
+                    if not path.exists(): raise FileNotFoundError(f'missing sound effect: {event.get("asset")}')
+                    delay=round(event.get('start_frame',scene['start_frame'])*1000/blueprint['video']['fps']); cmd += ['-i',str(path)]; inputs.append((f'{len(inputs)+1}:a',delay,event.get('gain',audio.get('sfx_volume',self.config.sfx_volume)),event))
+        return inputs
+
+    def _command(self, blueprint, output, voice_path, encoder):
+        v=blueprint['video']; w,h=self.config.output_size; fps=v['fps']; temp=Path(output).with_suffix('.partial.mp4')
+        cmd=[ffmpeg_bin('ffmpeg'),'-hide_banner','-loglevel','error','-f','rawvideo','-pix_fmt','rgba','-s',f'{w}x{h}','-r',str(fps),'-i','-']; inputs=self._audio_inputs(cmd,blueprint,voice_path); filters=[]; mix=[]
+        if inputs:
+            for n,(source,delay,gain,event) in enumerate(inputs):
+                label=f'a{n}'; extra=[]
+                if event.get('trim_start') is not None: extra.append(f"atrim=start={float(event['trim_start'])}")
+                if event.get('trim_duration') is not None: extra.append(f"atrim=duration={float(event['trim_duration'])}")
+                if event.get('fade_in') is not None: extra.append(f"afade=t=in:st=0:d={float(event['fade_in'])}")
+                if event.get('fade_out') is not None and event.get('trim_duration') is not None: extra.append(f"afade=t=out:st={max(0,float(event['trim_duration'])-float(event['fade_out']))}:d={float(event['fade_out'])}")
+                label_expr=f'[{source}]volume={float(gain)}'+(','+','.join(extra) if extra else '')+(f',adelay={delay}|{delay}' if delay else '')+f'[{label}]'; filters.append(label_expr); mix.append(f'[{label}]')
+            filters.append(''.join(mix)+f'amix=inputs={len(mix)}:duration=first:dropout_transition=2:normalize=0,alimiter=limit=0.95[aout]')
         cmd += ['-map','0:v:0']
-        if fc: cmd += ['-filter_complex',fc,'-map','[aout]','-c:a','aac','-ar','48000','-ac','2']
+        if filters: cmd += ['-filter_complex',';'.join(filters),'-map','[aout]','-c:a','aac','-ar','48000','-ac','2']
         else: cmd += ['-an']
         cmd += ['-c:v',encoder,'-pix_fmt','yuv420p']
         if encoder=='libx264': cmd += ['-preset','ultrafast' if self.config.preview else 'veryfast','-crf','20']
-        duration=max(0.0,max(x['end'] for x in plan))
-        cmd += ['-t',f'{duration:.6f}','-movflags','+faststart','-y',str(temp)]
-        err_file=temp.with_suffix('.ffmpeg.stderr'); started=time.perf_counter()
+        cmd += ['-t',f'{v["duration"]:.6f}','-movflags','+faststart','-y',str(temp)]
+        return cmd,temp
+
+    def _render_once(self, blueprint, output, voice_path, encoder):
+        exe=ffmpeg_bin('ffmpeg')
+        if not exe: raise RuntimeError('FFmpeg is not available on PATH')
+        output=Path(output); output.parent.mkdir(parents=True,exist_ok=True); cmd,temp=self._command(blueprint,output,voice_path,encoder)
+        if temp.exists(): temp.unlink()
+        err_file=temp.with_suffix('.ffmpeg.stderr'); started=time.perf_counter(); proc=None
         try:
             with err_file.open('w+',encoding='utf-8',errors='replace') as err:
                 proc=subprocess.Popen(cmd,stdin=subprocess.PIPE,stderr=err)
-                typo=Typography(self.config.root); comp=Compositor((w,h)); bg_cache={}; sticker_cache={}; total=max(1,int(max(x['end'] for x in plan)*fps))
+                comp=Compositor(self.config.output_size); typo=Typography(self.config.root)
                 try:
-                    for frame in range(total):
-                        t=frame/fps; scene=next((x for x in plan if x['start']<=t<x['end']),plan[-1]); bg_cache.setdefault(scene['background'],self.store.image(scene['background'],(w,h))); bg=bg_cache[scene['background']].resize((w,h),Image.Resampling.LANCZOS); imgs=[]
-                        for p in scene['stickers']: sticker_cache.setdefault(p,self.store.image(p,(260,260))); imgs.append(sticker_cache[p].copy())
-                        proc.stdin.write(comp.frame(bg,imgs,typo,scene,t).tobytes())
+                    for frame in range(blueprint['video']['total_frames']):
+                        pixels=self._scene_frame(blueprint,frame,comp,typo).tobytes(); proc.stdin.write(pixels)
                     proc.stdin.close()
-                except (BrokenPipeError,OSError) as e:
+                except (BrokenPipeError,OSError) as exc:
                     try: proc.kill()
                     except OSError: pass
-                    proc.wait(); raise EncoderFailure(f'encoder pipe failed ({encoder}): {e}') from e
+                    proc.wait(); raise EncoderFailure(f'encoder pipe failed ({encoder}): {exc}') from exc
                 rc=proc.wait(); err.seek(0); stderr=err.read().strip()
             if rc!=0: raise EncoderFailure(f'{encoder} failed with exit {rc}: {stderr}')
             if not temp.exists() or temp.stat().st_size==0: raise EncoderFailure(f'{encoder} produced no output: {stderr}')
-            temp.replace(output); return {'encoder':encoder,'frames':total,'seconds':time.perf_counter()-started,'output':str(output),'output_bytes':output.stat().st_size}
+            temp.replace(output)
+            return {'encoder':encoder,'frames':blueprint['video']['total_frames'],'seconds':time.perf_counter()-started,'output':str(output),'output_bytes':output.stat().st_size}
         finally:
+            if proc and proc.stdin and not proc.stdin.closed:
+                try: proc.stdin.close()
+                except OSError: pass
             if err_file.exists(): err_file.unlink()
             if temp.exists(): temp.unlink()
-    def render_blueprint(self,blueprint,output,voice_path=None):
-        plan=[]
-        for s in blueprint['scenes']:
-            c=s['captions'][0] if s.get('captions') else {'text':''}; plan.append({'text':c['text'],'highlight':[],'start':s['start_frame']/blueprint['video']['fps'],'end':s['end_frame']/blueprint['video']['fps'],'background':str(self.config.root/cast_path(s['background']['asset'])),'stickers':[str(self.config.root/cast_path(x['asset'])) for x in s.get('stickers',[])],'animation':'pop','layout':'center'})
-        return self.render(plan,output,voice_path)
-def cast_path(value): return value.replace('\\','/')
+
+    def render_blueprint(self, blueprint, output, voice_path=None):
+        requested=self.config.encoder; encoder,cap=choose_encoder(requested,self.config.root)
+        fallback=cap.get('nvenc',{}).get('reason') if requested=='auto' and encoder=='libx264' and not cap.get('nvenc',{}).get('ok') else None
+        try:
+            result=self._render_once(blueprint,output,voice_path,encoder)
+        except (EncoderFailure,BrokenPipeError,OSError,subprocess.SubprocessError) as first:
+            if encoder!='h264_nvenc' or requested=='nvenc': raise RuntimeError(str(first)) from first
+            fallback=str(first); result=self._render_once(blueprint,output,voice_path,'libx264')
+        result.update({'ffmpeg_version':cap.get('ffmpeg_version'),'driver_version':cap.get('driver_version'),'nvenc_status':cap.get('nvenc',{}),'fallback_reason':fallback}); return result
+
+
+def ImageBlend(old,new,amount):
+    return Image.blend(old.convert('RGBA'),new.convert('RGBA'),max(0,min(1,float(amount))))

@@ -6,3 +6,5 @@ Before automatic NVENC selection, the engine runs a one-frame `h264_nvenc` smoke
 
 The video duration comes from FFprobe's narration duration. `total_frames = ceil(duration * fps)`, and `-t` bounds the encoded media to the blueprint duration. Music loops only as needed and all mixed audio is trimmed with the final output.
 
+`render_blueprint()` consumes scenes directly. Character, sticker and meme objects are positioned from their blueprint coordinates, transformed with local entrance/idle timelines, and composited in z-order. Captions use serialized word intervals and typography styles; they are laid out before reveal so already-visible words remain stable. Scene transitions blend outgoing and incoming scene frames at boundaries.
+

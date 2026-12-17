@@ -1,19 +1,19 @@
 from __future__ import annotations
 import re
 from pathlib import Path
-from PIL import Image,ImageDraw,ImageFont
+from PIL import Image,ImageDraw,ImageFont,ImageFilter
 from .typography_registry import registry
 class Typography:
     def __init__(self,root):
-        self.root=Path(root); self.cache={}
-        self.fonts=list((self.root/'assets/fonts').glob('*.ttf'))+list((self.root/'assets/fonts').glob('*.otf'))
-        self.styles=registry()
+        self.root=Path(root); self.cache={}; self.fonts=list((self.root/'assets/fonts').glob('*.ttf'))+list((self.root/'assets/fonts').glob('*.otf')); self.styles=json_registry(self.root)
     def font(self,size,style='normal'):
-        preferred={'normal':['Libre','Baskerville','serif'],'highlight':['Caveat','Patrick','Hand','Fredoka'],'mono':['JetBrains','Mono']}.get(style,['Inter'])
+        preferred={'normal':['LibreBaskerville','Baskerville','Georgia','Times'],'highlight':['Caveat','Patrick','Kalam','Permanent','Comic'],'mono':['JetBrains','Consolas','Courier'],'play':['Fredoka','ArialRounded','Comic'],'sans':['Inter','Segoe']}.get(style,['Segoe','Arial'])
         p=next((p for p in self.fonts if any(k.lower() in p.name.lower() for k in preferred)),None)
-        key=(str(p),size)
+        system_names={'serif':['times.ttf','georgiai.ttf','cambria.ttf'],'mono':['consola.ttf','cour.ttf'],'hand':['comic.ttf','segoepr.ttf'],'play':['segoeuib.ttf','arial.ttf'],'sans':['segoeui.ttf','arial.ttf']}.get(style,['segoeui.ttf','arial.ttf'])
+        system=next((Path('C:/Windows/Fonts')/n for n in system_names if (Path('C:/Windows/Fonts')/n).exists()),None)
+        key=(str(p or system),int(size))
         if key not in self.cache:
-            try: self.cache[key]=ImageFont.truetype(str(p),size) if p else ImageFont.truetype('arial.ttf',size)
+            try: self.cache[key]=ImageFont.truetype(str(p or system),int(size))
             except OSError: self.cache[key]=ImageFont.load_default()
         return self.cache[key]
     def highlights(self,text,terms):
@@ -46,30 +46,51 @@ class Typography:
             cy+=int(size*1.35)
         return im
     def style_font(self,style_id,size=None):
-        spec=self.styles.get(style_id,self.styles['serif-classic']); size=size or spec['font_size']; family=spec['font_family']
-        candidates={'serif':['LibreBaskerville-Regular.ttf','Georgia.ttf','times.ttf'],'sans':['Inter-Regular.ttf','arial.ttf','calibri.ttf'],'hand':['Caveat-Regular.ttf','comic.ttf'],'play':['Fredoka-Regular.ttf','arialrounded.ttf'],'mono':['JetBrainsMono-Regular.ttf','consola.ttf']}.get(family,['arial.ttf'])
-        local=next((p for p in self.fonts if any(c.lower().replace('.ttf','') in p.stem.lower().replace('-','') for c in candidates)),None)
-        system=next((Path('C:/Windows/Fonts')/c for c in candidates if (Path('C:/Windows/Fonts')/c).exists()),None)
-        try: return ImageFont.truetype(str(local or system or ''),int(size))
-        except OSError: return ImageFont.load_default()
-    def draw_rich(self,im,words,box=(70,500,850,480),layout='center'):
-        d=ImageDraw.Draw(im); x,y,w,h=box; runs=[]
-        for word in words:
-            spec=self.styles.get(word.get('style','serif-classic'),self.styles['serif-classic']); f=self.style_font(word.get('style'),spec['font_size']); runs.append((word['text'],f,spec))
-        # Greedy line layout is done before reveal so positions remain stable.
-        lines=[]; line=[]; width=0
-        for text,font,spec in runs:
-            measured=d.textlength(text+' ',font=font)
-            if line and width+measured>w: lines.append(line); line=[]; width=0
-            line.append((text,font,spec)); width+=measured
-        if line: lines.append(line)
+        spec=self.styles.get(style_id,self.styles['serif-classic']); size=size or spec['font_size']; return self.font(size,spec.get('font_family','serif'))
+    def draw_rich(self,im,words,box=(70,500,850,480),layout='center',frame=0,default_start=0,default_end=1):
+        d=ImageDraw.Draw(im); x,y,w,h=box; scale_factor=1.0
+        for _ in range(6):
+            runs=[]
+            for word in words:
+                spec=self.styles.get(word.get('style','serif-classic'),self.styles['serif-classic']); f=self.style_font(word.get('style'),max(18,int(spec['font_size']*scale_factor))); runs.append((word['text'],f,spec,word))
+            lines=[]; line=[]; width=0
+            for text,font,spec,word in runs:
+                measured=d.textlength(text+' ',font=font)+spec.get('word_spacing',0)
+                if line and width+measured>w: lines.append(line); line=[]; width=0
+                line.append((text,font,spec,word)); width+=measured
+            if line: lines.append(line)
+            widest=max((sum(d.textlength(t+' ',font=f)+sp.get('word_spacing',0) for t,f,sp,_ in ln) for ln in lines),default=0)
+            height=sum(max((f.size for _,f,_,_ in ln),default=18)*1.25 for ln in lines)
+            if widest<=w and height<=h: break
+            scale_factor*=.84
         cy=y
         for line in lines:
-            total=sum(d.textlength(t+' ',font=f) for t,f,_ in line); cx=x+(w-total)/2 if layout=='center' else x
-            for t,f,spec in line:
-                fill=spec['fill_color']; outline=spec['outline_color']; ow=spec['outline_width']
-                d.text((cx+spec['rotation']*.0,cy),t,font=f,fill=fill,stroke_width=ow,stroke_fill=outline)
-                if spec.get('underline'): d.line((cx,cy+f.size+4,cx+d.textlength(t,font=f),cy+f.size+4),fill=fill,width=2)
-                cx+=d.textlength(t+' ',font=f)
-            cy+=int(max(f.size for _,f,_ in line)*1.25)
+            total=sum(d.textlength(t+' ',font=f)+sp.get('word_spacing',0) for t,f,sp,_ in line); cx=x+(w-total)/2 if layout=='center' else x
+            line_h=max(f.size for _,f,_,_ in line)*1.25
+            for t,f,spec,word in line:
+                a=word.get('start_frame',default_start); b=word.get('end_frame',default_end); reveal=1 if frame>=b else max(0,min(1,(frame-a)/max(1,b-a)))
+                if reveal<=0: cx+=d.textlength(t+' ',font=f)+spec.get('word_spacing',0); continue
+                visible=t if reveal>=1 else t[:max(1,int(len(t)*reveal))]
+                fill=spec.get('fill_color','#2b2d33'); outline=spec.get('outline_color','#ffffff'); ow=int(spec.get('outline_width',0));
+                if spec.get('marker_highlight') or spec.get('background_color'):
+                    pad=spec.get('background_padding',[8,5]); bw=d.textlength(t,font=f)+2*pad[0]; bh=f.size+2*pad[1]; color=spec.get('background_color') or '#f9dc5c'; d.rounded_rectangle((cx-pad[0],cy-pad[1],cx+bw-pad[0],cy+bh-pad[1]),radius=spec.get('background_corner_radius',8),fill=color)
+                rotation=float(spec.get('rotation',0))
+                if rotation:
+                    bbox=d.textbbox((0,0),visible,font=f,stroke_width=ow); tw=bbox[2]-bbox[0]+16; th=bbox[3]-bbox[1]+16; token=Image.new('RGBA',(tw,th),(0,0,0,0)); td=ImageDraw.Draw(token)
+                    if spec.get('shadow',{}).get('enabled'): td.text((10,10),visible,font=f,fill='#777777',stroke_width=ow,stroke_fill='#777777')
+                    td.text((8,8),visible,font=f,fill=fill,stroke_width=ow,stroke_fill=outline); token=token.rotate(rotation,resample=Image.Resampling.BICUBIC,expand=True); im.alpha_composite(token,(int(cx-4),int(cy-4)))
+                else:
+                    if spec.get('shadow',{}).get('enabled'): d.text((cx+3,cy+3),visible,font=f,fill='#777777',stroke_width=ow,stroke_fill='#777777')
+                    d.text((cx,cy),visible,font=f,fill=fill,stroke_width=ow,stroke_fill=outline)
+                if spec.get('underline'):
+                    uy=cy+f.size+4; d.line((cx,uy,cx+d.textlength(visible,font=f),uy),fill=fill,width=3)
+                    if spec['underline']=='double': d.line((cx,uy+6,cx+d.textlength(visible,font=f),uy+6),fill=fill,width=2)
+                cx+=d.textlength(t+' ',font=f)+spec.get('word_spacing',0)
+            cy+=int(line_h)
         return im
+
+def json_registry(root):
+    try:
+        import json
+        data=json.loads((Path(root)/'typography.json').read_text(encoding='utf-8')); return data['styles']
+    except (OSError,ValueError,KeyError): return registry()

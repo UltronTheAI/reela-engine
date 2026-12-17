@@ -17,4 +17,6 @@
 - NVENC selection requires an actual one-frame smoke test, not only `ffmpeg -encoders`; automatic failure must restart from frame zero with libx264.
 - Capture FFmpeg diagnostics without a pipe deadlock and never report an empty or partial MP4 as successful.
 - Never commit `output/`, caches, blueprint history, generated videos, staging/backups, personal media, narration, music, credentials, IDE files or Python caches. Keep private assets local and verify `.gitignore` before staging.
+- The renderer must consume the complete `reel.json` blueprint. Do not convert it to a lossy legacy plan or make creative selections during rendering.
+- Every generated scene must provide a character layer; characters, stickers, memes, captions and sound effects are frame-timed and must be covered by pixel-level tests.
 

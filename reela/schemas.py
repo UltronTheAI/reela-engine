@@ -21,6 +21,7 @@ class KeywordStyle(BaseModel):
     text: str = Field(min_length=1); style: str='auto'; animation: Optional[str]=None; sfx: Optional[str]=None; occurrence: Optional[int]=None; start: Optional[int]=None; end: Optional[int]=None
 class Caption(BaseModel):
     text: str=Field(min_length=1); style: str='auto'; keywords: list[KeywordStyle]=[]; highlight: list[str]=[]; start: Optional[float]=None; end: Optional[float]=None
+    character: Optional[str]=None; background: Optional[str]=None; animation: Optional[str]=None; sfx: Optional[str]=None; stickers: list[str]=[]; layout: str='center'
     @model_validator(mode='after')
     def valid(self):
         if self.start is not None and self.start<0 or self.end is not None and self.end<0: raise ValueError('caption timestamps must be nonnegative')
@@ -47,4 +48,4 @@ class VoiceDocument(BaseModel):
         return self
     def normalized_captions(self):
         if self.captions is not None: return self.captions
-        return [Caption(text=s.text,highlight=s.highlight,start=s.start,end=s.end,style='auto') for s in self.sentences]
+        return [Caption(text=s.text,highlight=s.highlight,start=s.start,end=s.end,style='auto',character=s.character,background=s.background,animation=s.animation,sfx=s.sfx,stickers=s.stickers,layout=s.layout) for s in self.sentences]

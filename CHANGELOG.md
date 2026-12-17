@@ -15,3 +15,11 @@
 - Made narration duration authoritative and removed implicit reading-speed duration estimates.
 - Added bounded audio/video duration, explicit encoder diagnostics, and regression coverage.
 
+## 0.4.0
+
+- Connected complete blueprint scenes to the compositor instead of the lossy legacy plan adapter.
+- Added animated character, sticker and meme layers with deterministic frame transforms.
+- Added scene-boundary transition compositing and progressive mixed-style word captions.
+- Added per-event blueprint SFX mixing, gain, trim/fade support and `--inspect-reel` diagnostics.
+- Added pixel-level render regression tests.
+

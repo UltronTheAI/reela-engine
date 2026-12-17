@@ -1,17 +1,49 @@
 from __future__ import annotations
 import math
+from dataclasses import asdict, dataclass
+
+ANIMATION_NAMES={'pop','elastic-pop','bounce','slide-up','slide-down','slide-left','slide-right','zoom-in','zoom-out','fade-in','fade-out','shake','wiggle','float','breathing','rotate-in','rotate-out','squash-stretch','typewriter','word-reveal','character-reveal','marker-swipe','underline-draw','circle-draw','glitch','hard-cut'}
+
+@dataclass(frozen=True)
+class Transform:
+    x: float=0.0; y: float=0.0; scale_x: float=1.0; scale_y: float=1.0
+    rotation: float=0.0; opacity: float=1.0; progress: float=1.0
+    def to_dict(self): return asdict(self)
+
 def ease(t, kind='ease-out'):
-    t=max(0,min(1,t))
+    t=max(0.0,min(1.0,float(t)))
     if kind=='linear': return t
-    if kind=='ease-in': return t*t
-    if kind=='ease-in-out': return t*t*(3-2*t)
-    if kind in ('back','spring'): return min(1,max(0,t*t*(2.7*t-1.7)+.02*math.sin(t*math.pi*8)))
+    if kind in ('ease-in','cubic-in'): return t*t*t
+    if kind in ('ease-in-out','cubic'): return 4*t*t*t if t<.5 else 1-pow(-2*t+2,3)/2
+    if kind=='back': return t*t*(2.70158*t-1.70158)
+    if kind=='elastic': return 0 if t==0 else 1 if t==1 else pow(2,-10*t)*math.sin((t*10-.75)*(2*math.pi)/3)+1
+    if kind=='spring': return 1-math.exp(-7*t)*math.cos(10*t)
     return 1-(1-t)*(1-t)
+
+def evaluate(name,frame,start_frame=0,end_frame=1,intensity=1.0,direction=None):
+    span=max(1,end_frame-start_frame); t=max(0.0,min(1.0,(frame-start_frame)/span)); i=float(intensity); p=ease(t)
+    if name=='hard-cut': return Transform(progress=1.0)
+    if name in ('fade-in','marker-swipe','underline-draw','circle-draw'): return Transform(opacity=p,progress=p)
+    if name=='fade-out': return Transform(opacity=1-p,progress=1-p)
+    if name=='pop': s=.75+.25*p; return Transform(scale_x=s,scale_y=s,opacity=p,progress=p)
+    if name=='elastic-pop': s=.65+.35*ease(t,'elastic'); return Transform(scale_x=s,scale_y=s,opacity=p,progress=p)
+    if name=='bounce': return Transform(y=-35*i*math.sin(t*math.pi)*(1-t),progress=p)
+    if name=='slide-up': return Transform(y=100*i*(1-p),opacity=p,progress=p)
+    if name=='slide-down': return Transform(y=-100*i*(1-p),opacity=p,progress=p)
+    if name=='slide-left': return Transform(x=180*i*(1-p),opacity=p,progress=p)
+    if name=='slide-right': return Transform(x=-180*i*(1-p),opacity=p,progress=p)
+    if name=='zoom-in': s=.8+.2*p; return Transform(scale_x=s,scale_y=s,opacity=p,progress=p)
+    if name=='zoom-out': s=1.2-.2*p; return Transform(scale_x=s,scale_y=s,opacity=p,progress=p)
+    if name=='shake': return Transform(x=10*i*math.sin(t*math.pi*12),rotation=2*i*math.sin(t*math.pi*16),progress=p)
+    if name=='wiggle': return Transform(rotation=5*i*math.sin(t*math.pi*4),x=4*i*math.sin(t*math.pi*8),progress=p)
+    if name=='float': return Transform(y=8*i*math.sin(frame*.08),progress=p)
+    if name=='breathing': s=1+.018*i*math.sin(frame*.12); return Transform(scale_x=s,scale_y=s,progress=p)
+    if name=='rotate-in': return Transform(rotation=-12*(1-p),opacity=p,progress=p)
+    if name=='rotate-out': return Transform(rotation=12*p,opacity=1-p,progress=1-p)
+    if name=='squash-stretch': q=1+.08*i*math.sin(t*math.pi*2); return Transform(scale_x=1/q,scale_y=q,progress=p)
+    if name in ('typewriter','word-reveal','character-reveal'): return Transform(progress=p)
+    if name=='glitch': return Transform(x=(3 if frame%3==0 else -2)*i,y=(2 if frame%5==0 else 0)*i,progress=p)
+    return Transform(progress=p)
+
 def transform(name,t,intensity=1.0):
-    t=max(0,min(1,t)); i=intensity
-    if name in ('pop','bounce'): return 1+i*(.10*math.sin(t*math.pi*2)*(1-t))
-    if name=='zoom-in': return .82+.18*ease(t)
-    if name=='zoom-out': return 1.12-.12*ease(t)
-    if name in ('shake','wiggle'): return 1, i*8*math.sin(t*math.pi*10)*(1-t)
-    if name=='float': return 1, i*6*math.sin(t*math.pi*2)
-    return 1.0
+    tr=evaluate(name,t*100,0,100,intensity); return tr.scale_x,tr.y
