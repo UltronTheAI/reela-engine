@@ -1,5 +1,9 @@
 # Layout engine
 
+<p><img src="../assets/memes/confused-cat.png" alt="Reaction: The layout solver is the traffic cop. Captions have right of way." width="104"> <img src="../assets/stickers/arrows.png" alt="Related scrapbook sticker" width="64"></p>
+
+> **Meme translation:** The layout solver is the traffic cop. Captions have right of way.
+
 `reela.layout.LayoutEngine` receives each blueprint scene, the design canvas size, asset loader and `Typography` instance. It produces a deterministic solved scene copy and a machine-readable report before frame streaming begins.
 
 ## Geometry and priority

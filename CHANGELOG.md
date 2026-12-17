@@ -1,5 +1,9 @@
 # Changelog
 
+<p><img src="assets/memes/celebrating-cat.png" alt="Reaction: Release notes: fewer surprises than a dependency upgrade on Friday." width="104"> <img src="assets/stickers/stars.png" alt="Related scrapbook sticker" width="64"></p>
+
+> **Meme translation:** Release notes: fewer surprises than a dependency upgrade on Friday.
+
 ## Unreleased
 
 - Fixed narration timing by decoding voice audio through PyAV before faster-whisper, avoiding the unsupported `metadata_errors` argument.

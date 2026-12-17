@@ -1,5 +1,9 @@
 # Asset repair report
 
+<p><img src="../assets/memes/broken-computer-reaction.png" alt="Reaction: The old fragments are a cautionary tale, not runtime assets." width="104"> <img src="../assets/stickers/bug.png" alt="Related scrapbook sticker" width="64"></p>
+
+> **Meme translation:** The old fragments are a cautionary tale, not runtime assets.
+
 ## Pre-repair audit
 
 The affected sticker and meme files were created by splitting AI-generated contact/sprite sheets with fixed coordinates. The model returned different layouts and some one-row strips, so cells contain neighboring fragments, separator lines, or narrow slices. Backgrounds also inherited collage-panel seams from fixed-grid extraction.

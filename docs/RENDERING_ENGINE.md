@@ -1,5 +1,9 @@
 # Rendering engine
 
+<p><img src="../assets/memes/cat-laptop.png" alt="Reaction: Frames stream to FFmpeg; the RAM does not need to adopt 130,000 roommates." width="104"> <img src="../assets/stickers/desktop-computer.png" alt="Related scrapbook sticker" width="64"></p>
+
+> **Meme translation:** Frames stream to FFmpeg; the RAM does not need to adopt 130,000 roommates.
+
 Frames are composed in memory and written sequentially to FFmpeg over stdin. The output uses H.264, yuv420p, AAC when narration is present, 48 kHz stereo, and fast-start metadata. Partial output files are removed on failure.
 
 Before automatic NVENC selection, the engine runs a one-frame `h264_nvenc` smoke test. This catches driver/API mismatches that encoder listing cannot detect. If that test or a live render fails, the failed process and partial output are cleaned up and rendering restarts from frame zero with libx264. Explicit `--encoder nvenc` fails with the captured diagnostic instead of silently falling back.

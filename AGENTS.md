@@ -1,5 +1,9 @@
 # Agent notes
 
+<p><img src="assets/memes/angry-cat.png" alt="Reaction: Rules are still rules; the cat is just here to supervise the pull request." width="104"> <img src="assets/stickers/bug.png" alt="Related scrapbook sticker" width="64"></p>
+
+> **Meme translation:** Rules are still rules; the cat is just here to supervise the pull request.
+
 - Keep user-supplied audio unchanged.
 - Character photos are private and must stay outside Git; place them in `assets/me-input/` when supplied.
 - `assets/ref.png` is the supplied identity reference and must never be modified or deleted.

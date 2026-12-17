@@ -1,5 +1,9 @@
 # Troubleshooting
 
+<p><img src="../assets/memes/broken-computer-reaction.png" alt="Reaction: Read the traceback before moving every scene three seconds to the left." width="104"> <img src="../assets/stickers/warning-sign.png" alt="Related scrapbook sticker" width="64"></p>
+
+> **Meme translation:** Read the traceback before moving every scene three seconds to the left.
+
 - `Missing narration`: add `assets/voice/voice.mp3` and `voice.json`.
 - `Reliable narration alignment failed`: install the pinned local transcription dependencies, confirm the narration is decodable, and rerun `python main.py --plan-only --strict-alignment`. Do not use approximate timings for production; `--approximate-timing` is an explicit opt-in.
 - If logs show `open() got an unexpected keyword argument 'metadata_errors'`, the failure is the faster-whisper path decoder calling a PyAV-incompatible keyword. This engine decodes with PyAV directly to 16 kHz mono PCM before transcription.
