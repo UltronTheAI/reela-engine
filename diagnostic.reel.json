@@ -1,0 +1,713 @@
+{
+  "schema_version": "1.0",
+  "title": "Meet Swaraj",
+  "seed": 42,
+  "narration_duration": 10.0,
+  "ending_padding": 0.0,
+  "alignment": {
+    "mode": "approximate",
+    "warnings": []
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 10.0,
+    "total_frames": 300
+  },
+  "asset_manifest_hash": "2fd573cdee36c1ec416c28a16ee7d16414ec79994f97d53349920c78e60329a3",
+  "audio": {
+    "voice": {
+      "file": "assets/voice/voice.mp3",
+      "volume": 1.0
+    },
+    "music": {
+      "file": "assets/music/music.mp3",
+      "volume": 0.12,
+      "loop": true
+    },
+    "sfx_volume": 0.3
+  },
+  "typography": {
+    "registry": "typography.json",
+    "safe_areas": {
+      "top": 80,
+      "right": 160,
+      "bottom": 320,
+      "left": 70
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene-001",
+      "start_frame": 0,
+      "end_frame": 100,
+      "start_seconds": 0.0,
+      "end_seconds": 3.3333333333333335,
+      "background": {
+        "asset": "assets/background/spiral-pink.png",
+        "animation": {
+          "type": "float"
+        }
+      },
+      "characters": [
+        {
+          "id": "character-001",
+          "asset": "assets/me/portrait.png",
+          "x": 540,
+          "y": 1280,
+          "height": 820,
+          "anchor": "center",
+          "start_frame": 0,
+          "end_frame": 100,
+          "z_index": 10,
+          "animation": {
+            "type": "pop",
+            "duration_frames": 15
+          },
+          "idle_animation": "breathing"
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption-001",
+          "text": "This is Swaraj.",
+          "style": "serif-classic",
+          "layout": "center",
+          "box": [
+            70,
+            560,
+            850,
+            470
+          ],
+          "start_frame": 3,
+          "end_frame": 100,
+          "animation": {
+            "type": "word-reveal"
+          },
+          "words": [
+            {
+              "text": "This",
+              "start_frame": 0,
+              "end_frame": 33,
+              "style": "serif-classic"
+            },
+            {
+              "text": "is",
+              "start_frame": 33,
+              "end_frame": 67,
+              "style": "serif-classic"
+            },
+            {
+              "text": "Swaraj.",
+              "start_frame": 67,
+              "end_frame": 100,
+              "style": "serif-classic"
+            }
+          ]
+        }
+      ],
+      "stickers": [
+        {
+          "id": "sticker-001-0",
+          "asset": "assets/stickers/error-window.png",
+          "x": 150,
+          "y": 360,
+          "width": 180,
+          "anchor": "center",
+          "z_index": 25,
+          "start_frame": 0,
+          "end_frame": 100,
+          "animation": {
+            "type": "pop",
+            "duration_frames": 12
+          },
+          "idle_animation": "float"
+        }
+      ],
+      "memes": [],
+      "sound_effects": [
+        {
+          "id": "sfx-001",
+          "asset": "assets/sfx/play.mp3",
+          "start_frame": 8,
+          "gain": 0.3
+        }
+      ],
+      "animation_tracks": [],
+      "transitions": {
+        "type": "hard-cut",
+        "duration_frames": 12
+      }
+    },
+    {
+      "id": "scene-002",
+      "start_frame": 100,
+      "end_frame": 200,
+      "start_seconds": 3.3333333333333335,
+      "end_seconds": 6.666666666666667,
+      "background": {
+        "asset": "assets/background/cream-grid.png",
+        "animation": {
+          "type": "float"
+        }
+      },
+      "characters": [
+        {
+          "id": "character-002",
+          "asset": "assets/me/coding-laptop.png",
+          "x": 760,
+          "y": 1280,
+          "height": 820,
+          "anchor": "center",
+          "start_frame": 100,
+          "end_frame": 200,
+          "z_index": 10,
+          "animation": {
+            "type": "slide-up",
+            "duration_frames": 15
+          },
+          "idle_animation": "breathing"
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption-002",
+          "text": "He started coding at a young age.",
+          "style": "serif-editorial",
+          "layout": "center",
+          "box": [
+            70,
+            560,
+            850,
+            470
+          ],
+          "start_frame": 103,
+          "end_frame": 200,
+          "animation": {
+            "type": "word-reveal"
+          },
+          "words": [
+            {
+              "text": "He",
+              "start_frame": 100,
+              "end_frame": 114,
+              "style": "serif-editorial"
+            },
+            {
+              "text": "started",
+              "start_frame": 114,
+              "end_frame": 129,
+              "style": "serif-editorial"
+            },
+            {
+              "text": "coding",
+              "start_frame": 129,
+              "end_frame": 143,
+              "style": "serif-editorial"
+            },
+            {
+              "text": "at",
+              "start_frame": 143,
+              "end_frame": 157,
+              "style": "serif-editorial"
+            },
+            {
+              "text": "a",
+              "start_frame": 157,
+              "end_frame": 171,
+              "style": "serif-editorial"
+            },
+            {
+              "text": "young",
+              "start_frame": 171,
+              "end_frame": 186,
+              "style": "serif-editorial"
+            },
+            {
+              "text": "age.",
+              "start_frame": 186,
+              "end_frame": 200,
+              "style": "serif-editorial"
+            }
+          ]
+        }
+      ],
+      "stickers": [
+        {
+          "id": "sticker-002-0",
+          "asset": "assets/stickers/laptop.png",
+          "x": 150,
+          "y": 360,
+          "width": 180,
+          "anchor": "center",
+          "z_index": 25,
+          "start_frame": 100,
+          "end_frame": 200,
+          "animation": {
+            "type": "pop",
+            "duration_frames": 12
+          },
+          "idle_animation": "float"
+        },
+        {
+          "id": "sticker-002-1",
+          "asset": "assets/stickers/keyboard.png",
+          "x": 330,
+          "y": 470,
+          "width": 180,
+          "anchor": "center",
+          "z_index": 25,
+          "start_frame": 106,
+          "end_frame": 200,
+          "animation": {
+            "type": "pop",
+            "duration_frames": 12
+          },
+          "idle_animation": "float"
+        },
+        {
+          "id": "sticker-002-2",
+          "asset": "assets/stickers/terminal-window.png",
+          "x": 510,
+          "y": 580,
+          "width": 180,
+          "anchor": "center",
+          "z_index": 25,
+          "start_frame": 112,
+          "end_frame": 200,
+          "animation": {
+            "type": "pop",
+            "duration_frames": 12
+          },
+          "idle_animation": "float"
+        }
+      ],
+      "memes": [
+        {
+          "id": "meme-002",
+          "asset": "assets/memes/cat-laptop.png",
+          "x": 850,
+          "y": 850,
+          "width": 260,
+          "anchor": "center",
+          "z_index": 30,
+          "start_frame": 135,
+          "end_frame": 175,
+          "animation": {
+            "type": "elastic-pop",
+            "duration_frames": 12
+          }
+        }
+      ],
+      "sound_effects": [
+        {
+          "id": "sfx-002",
+          "asset": "assets/sfx/pop.mp3",
+          "start_frame": 108,
+          "gain": 0.3
+        }
+      ],
+      "animation_tracks": [],
+      "transitions": {
+        "type": "crossfade",
+        "duration_frames": 12
+      }
+    },
+    {
+      "id": "scene-003",
+      "start_frame": 200,
+      "end_frame": 300,
+      "start_seconds": 6.666666666666667,
+      "end_seconds": 10.0,
+      "background": {
+        "asset": "assets/background/blue-grid.png",
+        "animation": {
+          "type": "float"
+        }
+      },
+      "characters": [
+        {
+          "id": "character-003",
+          "asset": "assets/me/frustrated.png",
+          "x": 340,
+          "y": 1280,
+          "height": 820,
+          "anchor": "center",
+          "start_frame": 200,
+          "end_frame": 300,
+          "z_index": 10,
+          "animation": {
+            "type": "bounce",
+            "duration_frames": 15
+          },
+          "idle_animation": "breathing"
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption-003",
+          "text": "And then everything crashed.",
+          "style": "serif-classic",
+          "layout": "center",
+          "box": [
+            540,
+            560,
+            470,
+            470
+          ],
+          "start_frame": 203,
+          "end_frame": 300,
+          "animation": {
+            "type": "word-reveal"
+          },
+          "words": [
+            {
+              "text": "And",
+              "start_frame": 200,
+              "end_frame": 225,
+              "style": "serif-classic"
+            },
+            {
+              "text": "then",
+              "start_frame": 225,
+              "end_frame": 250,
+              "style": "serif-classic"
+            },
+            {
+              "text": "everything",
+              "start_frame": 250,
+              "end_frame": 275,
+              "style": "error-red"
+            },
+            {
+              "text": "crashed.",
+              "start_frame": 275,
+              "end_frame": 300,
+              "style": "error-red"
+            }
+          ]
+        }
+      ],
+      "stickers": [
+        {
+          "id": "sticker-003-0",
+          "asset": "assets/stickers/error-window.png",
+          "x": 800,
+          "y": 360,
+          "width": 180,
+          "anchor": "center",
+          "z_index": 25,
+          "start_frame": 200,
+          "end_frame": 300,
+          "animation": {
+            "type": "pop",
+            "duration_frames": 12
+          },
+          "idle_animation": "float"
+        },
+        {
+          "id": "sticker-003-1",
+          "asset": "assets/stickers/warning-sign.png",
+          "x": 620,
+          "y": 470,
+          "width": 180,
+          "anchor": "center",
+          "z_index": 25,
+          "start_frame": 206,
+          "end_frame": 300,
+          "animation": {
+            "type": "pop",
+            "duration_frames": 12
+          },
+          "idle_animation": "float"
+        }
+      ],
+      "memes": [
+        {
+          "id": "meme-003",
+          "asset": "assets/memes/broken-computer-reaction.png",
+          "x": 850,
+          "y": 850,
+          "width": 260,
+          "anchor": "center",
+          "z_index": 30,
+          "start_frame": 235,
+          "end_frame": 275,
+          "animation": {
+            "type": "elastic-pop",
+            "duration_frames": 12
+          }
+        }
+      ],
+      "sound_effects": [
+        {
+          "id": "sfx-003",
+          "asset": "assets/sfx/Bruh.mp3",
+          "start_frame": 208,
+          "gain": 0.3
+        }
+      ],
+      "animation_tracks": [],
+      "transitions": {
+        "type": "paper-slide",
+        "duration_frames": 12
+      }
+    }
+  ],
+  "seconds": [
+    {
+      "second": 0,
+      "start_frame": 0,
+      "end_frame": 30,
+      "active_scenes": [
+        "scene-001"
+      ],
+      "active_captions": [
+        "caption-001"
+      ],
+      "active_characters": [
+        "character-001"
+      ],
+      "active_stickers": [
+        "sticker-001-0"
+      ],
+      "active_memes": [],
+      "active_sound_effects": [
+        "sfx-001"
+      ]
+    },
+    {
+      "second": 1,
+      "start_frame": 30,
+      "end_frame": 60,
+      "active_scenes": [
+        "scene-001"
+      ],
+      "active_captions": [
+        "caption-001"
+      ],
+      "active_characters": [
+        "character-001"
+      ],
+      "active_stickers": [
+        "sticker-001-0"
+      ],
+      "active_memes": [],
+      "active_sound_effects": [
+        "sfx-001"
+      ]
+    },
+    {
+      "second": 2,
+      "start_frame": 60,
+      "end_frame": 90,
+      "active_scenes": [
+        "scene-001"
+      ],
+      "active_captions": [
+        "caption-001"
+      ],
+      "active_characters": [
+        "character-001"
+      ],
+      "active_stickers": [
+        "sticker-001-0"
+      ],
+      "active_memes": [],
+      "active_sound_effects": [
+        "sfx-001"
+      ]
+    },
+    {
+      "second": 3,
+      "start_frame": 90,
+      "end_frame": 120,
+      "active_scenes": [
+        "scene-001",
+        "scene-002"
+      ],
+      "active_captions": [
+        "caption-001",
+        "caption-002"
+      ],
+      "active_characters": [
+        "character-001",
+        "character-002"
+      ],
+      "active_stickers": [
+        "sticker-001-0",
+        "sticker-002-0",
+        "sticker-002-1",
+        "sticker-002-2"
+      ],
+      "active_memes": [
+        "meme-002"
+      ],
+      "active_sound_effects": [
+        "sfx-001",
+        "sfx-002"
+      ]
+    },
+    {
+      "second": 4,
+      "start_frame": 120,
+      "end_frame": 150,
+      "active_scenes": [
+        "scene-002"
+      ],
+      "active_captions": [
+        "caption-002"
+      ],
+      "active_characters": [
+        "character-002"
+      ],
+      "active_stickers": [
+        "sticker-002-0",
+        "sticker-002-1",
+        "sticker-002-2"
+      ],
+      "active_memes": [
+        "meme-002"
+      ],
+      "active_sound_effects": [
+        "sfx-002"
+      ]
+    },
+    {
+      "second": 5,
+      "start_frame": 150,
+      "end_frame": 180,
+      "active_scenes": [
+        "scene-002"
+      ],
+      "active_captions": [
+        "caption-002"
+      ],
+      "active_characters": [
+        "character-002"
+      ],
+      "active_stickers": [
+        "sticker-002-0",
+        "sticker-002-1",
+        "sticker-002-2"
+      ],
+      "active_memes": [
+        "meme-002"
+      ],
+      "active_sound_effects": [
+        "sfx-002"
+      ]
+    },
+    {
+      "second": 6,
+      "start_frame": 180,
+      "end_frame": 210,
+      "active_scenes": [
+        "scene-002",
+        "scene-003"
+      ],
+      "active_captions": [
+        "caption-002",
+        "caption-003"
+      ],
+      "active_characters": [
+        "character-002",
+        "character-003"
+      ],
+      "active_stickers": [
+        "sticker-002-0",
+        "sticker-002-1",
+        "sticker-002-2",
+        "sticker-003-0",
+        "sticker-003-1"
+      ],
+      "active_memes": [
+        "meme-002",
+        "meme-003"
+      ],
+      "active_sound_effects": [
+        "sfx-002",
+        "sfx-003"
+      ]
+    },
+    {
+      "second": 7,
+      "start_frame": 210,
+      "end_frame": 240,
+      "active_scenes": [
+        "scene-003"
+      ],
+      "active_captions": [
+        "caption-003"
+      ],
+      "active_characters": [
+        "character-003"
+      ],
+      "active_stickers": [
+        "sticker-003-0",
+        "sticker-003-1"
+      ],
+      "active_memes": [
+        "meme-003"
+      ],
+      "active_sound_effects": [
+        "sfx-003"
+      ]
+    },
+    {
+      "second": 8,
+      "start_frame": 240,
+      "end_frame": 270,
+      "active_scenes": [
+        "scene-003"
+      ],
+      "active_captions": [
+        "caption-003"
+      ],
+      "active_characters": [
+        "character-003"
+      ],
+      "active_stickers": [
+        "sticker-003-0",
+        "sticker-003-1"
+      ],
+      "active_memes": [
+        "meme-003"
+      ],
+      "active_sound_effects": [
+        "sfx-003"
+      ]
+    },
+    {
+      "second": 9,
+      "start_frame": 270,
+      "end_frame": 300,
+      "active_scenes": [
+        "scene-003"
+      ],
+      "active_captions": [
+        "caption-003"
+      ],
+      "active_characters": [
+        "character-003"
+      ],
+      "active_stickers": [
+        "sticker-003-0",
+        "sticker-003-1"
+      ],
+      "active_memes": [
+        "meme-003"
+      ],
+      "active_sound_effects": [
+        "sfx-003"
+      ]
+    }
+  ],
+  "rendering": {
+    "encoder": "auto",
+    "preview": false,
+    "no_music": false,
+    "no_sfx": false
+  }
+}
