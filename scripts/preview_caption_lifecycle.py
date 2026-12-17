@@ -17,7 +17,7 @@ from reela.config import RenderConfig
 from reela.schemas import VoiceDocument
 from reela.typography import Typography
 
-OUT = ROOT / "output" / "caption-diagnostics"
+OUT = ROOT / "output" / "caption-lifecycle-diagnostics"
 FPS = 30
 
 
@@ -28,12 +28,17 @@ def main() -> None:
     typo = Typography(ROOT)
     cases = [
         ("introduction", "This is Swaraj.", "portrait", "cream-grid"),
+        ("curiosity", "Curiosity took over.", "thinking", "blue-grid"),
+        ("parents-pc", "His parents bought him a new PC.", "holding-laptop", "yellow-grid"),
         ("windows-7", "In 2019, he moved into a new house with an old Windows 7 computer.", "standing", "white-notebook"),
         ("java", "Then he built Java applications and his own calculator.", "coding-laptop", "blue-grid"),
         ("technical", "He learned databases, Python, web development, and Rust.", "explaining", "pink-notebook"),
     ]
     thumbs = []
     animation_frames = []
+    replacement_frames = []
+    replacement_frame_numbers = []
+    lifecycle_rows = []
     for case_id, text, character_name, background_name in cases:
         bg = store.resolve(background_name, "background") or store.paths("background")[0]
         words = text.split()
@@ -55,21 +60,33 @@ def main() -> None:
             return store.image(p, size)
         selected = []
         for caption in scene["captions"]:
+            lifecycle_rows.append({"case":case_id,"caption":caption["id"],"text":caption["text"],
+                "speech_start_frame":caption.get("speech_start_frame"),"speech_end_frame":caption.get("speech_end_frame"),
+                "visible_start_frame":caption.get("visible_start_frame",caption["start_frame"]),
+                "reveal_complete_frame":caption.get("reveal_complete_frame"),
+                "hold_end_frame":caption.get("hold_end_frame"),"visible_end_frame":caption.get("visible_end_frame",caption["end_frame"]),
+                "hold_frames":caption.get("hold_duration_frames",0)})
             frame = min(scene["end_frame"]-1, max(caption["start_frame"], caption["reveal_completion_frame"]))
             image = comp.render_scene(scene, frame, loader, typo, (1080, 1920))
             image.save(OUT / "frames" / f"{case_id}-{caption['id']}-{frame:04d}.png")
             normalized = caption["text"].lower()
-            wanted = ({"introduction": "swaraj", "windows-7": "windows 7", "java": "java", "technical": "web development"}[case_id])
+            wanted = ({"introduction":"swaraj","curiosity":"curiosity","parents-pc":"new pc",
+                       "windows-7":"windows 7","java":"java","technical":"web development"}[case_id])
             if wanted in normalized or not selected:
                 selected = [image.copy()]
             if case_id == "introduction":
                 animation_frames.extend(comp.render_scene(scene, f, loader, typo, (1080, 1920)).convert("RGB")
                                         for f in range(min(30, scene["end_frame"])))
+            if case_id=="windows-7" and caption.get("replacement_from") and not replacement_frames:
+                boundary=int(caption.get("visible_start_frame",caption["start_frame"]))
+                replacement_frame_numbers=list(range(max(0,boundary-3),min(scene["end_frame"],boundary+12)))
+                replacement_frames.extend(comp.render_scene(scene,f,loader,typo,(1080,1920)).convert("RGB")
+                    for f in replacement_frame_numbers)
         report=comp.layout_reports.get(case_id)
         if report:
             (OUT / f"{case_id}-layout.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
         thumbs.append((case_id, selected[0] if selected else image.copy()))
-    sheet = Image.new("RGB", (1080, 1200), "#eee9df")
+    sheet = Image.new("RGB", (1080, 1800), "#eee9df")
     draw = ImageDraw.Draw(sheet)
     for i, (label, image) in enumerate(thumbs):
         x = (i % 2) * 540; y = (i // 2) * 600
@@ -80,6 +97,17 @@ def main() -> None:
     if animation_frames:
         animation_frames[0].save(OUT / "caption-reveal.gif", save_all=True,
                                  append_images=animation_frames[1:], duration=100, loop=0, optimize=False)
+    if replacement_frames:
+        replacement_frames[0].save(OUT / "phrase-replacement.gif",save_all=True,
+            append_images=replacement_frames[1:],duration=100,loop=0,optimize=False)
+        contact=Image.new('RGB',(1080,((len(replacement_frames)+3)//4)*480),'#eee9df')
+        d=ImageDraw.Draw(contact)
+        for index,frame in enumerate(replacement_frames):
+            x=(index%4)*270; y=(index//4)*480
+            contact.paste(frame.resize((270,480),Image.Resampling.LANCZOS),(x,y))
+            d.text((x+4,y+4),f'frame {replacement_frame_numbers[index]}',fill='#d00000')
+        contact.save(OUT/'consecutive-replacement-frames.png')
+    (OUT/'caption-lifecycle-report.json').write_text(json.dumps(lifecycle_rows,indent=2),encoding='utf-8')
     print(f"Rendered {len(thumbs)} production-compositor diagnostics to {OUT}")
 
 

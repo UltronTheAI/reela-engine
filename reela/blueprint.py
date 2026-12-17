@@ -28,7 +28,7 @@ def _phrase_ranges(tokens):
             spans.append((i,i+1)); i+=1
     return spans
 
-def _caption_groups(text,word_items,min_words=3,max_words=5,target_words=4):
+def _caption_groups(text,word_items,min_words=3,max_words=6,target_words=5):
     """Split text into balanced caption phrases without breaking named/style spans."""
     tokens=[match.group() for match in re.finditer(r'\S+',text)]
     if len(tokens)<=max_words: return [(0,len(tokens))]
@@ -49,7 +49,7 @@ def _caption_groups(text,word_items,min_words=3,max_words=5,target_words=4):
         units.append((index,index+size)); index+=size
 
     # Dynamic partitioning avoids awkward one-word tails and balances phrases
-    # around the preferred 5-word beat while preserving all atomic spans.
+    # around a five-word narration beat while preserving all atomic spans.
     best={len(units):(0.0,[])}
     for start in range(len(units)-1,-1,-1):
         chosen=None; count=0
@@ -57,7 +57,7 @@ def _caption_groups(text,word_items,min_words=3,max_words=5,target_words=4):
             count+=units[end-1][1]-units[end-1][0]
             if count>max_words and end>start+1: break
             if end not in best: continue
-            cost=(count-target_words)**2 + (8 if count<min_words and len(units)>1 else 0) + max(0,count-6)*4
+            cost=(count-target_words)**2 + (8 if count<min_words and len(units)>1 else 0) + max(0,count-7)*4
             last_token=tokens[units[end-1][1]-1]
             if re.search(r'[,;:]$',last_token): cost-=1.25
             total=cost+best[end][0]
@@ -146,7 +146,7 @@ def build_blueprint(doc,store,seed,duration,config,ending_padding=0.0,aligned_wo
         layout_names=['headline-character-center','character-left-text-right','character-right-text-left','year-hero','technical-illustration','meme-reaction','keyword-hero','achievement','editorial','final-portrait']; layout=layout_names[i%len(layout_names)]
         # Prefer a full-width stacked caption region. Narrow side columns force
         # the typography fitter to shrink otherwise readable narration.
-        char_x,caption_box=(540,[70,150,850,760])
+        char_x,caption_box=(540,[70,160,850,490])
         char_height=1080 if layout not in ('final-portrait',) else 980; char_y=1320
         character={'id':f'character-{i+1:03d}','asset':Path(char_path).relative_to(store.root).as_posix(),'x':char_x,'y':char_y,'height':char_height,'anchor':'center','start_frame':sf,'end_frame':scene_ef,'z_index':10,'animation':{'type':('slide-up' if i%3 else 'fade-in'),'duration_frames':max(7,round(.45*fps)),'intensity':.45},'idle_animation':'breathing'}
         word_items=_words(c.text,start,end,style,kw,fps,(aligned_words or {}).get(i))
@@ -174,11 +174,14 @@ def build_blueprint(doc,store,seed,duration,config,ending_padding=0.0,aligned_wo
             caption_end=phrase_starts[group_index+1] if group_index+1<len(caption_groups) else scene_ef
             caption_end=max(caption_start+1,caption_end)
             entrance=min(max(1,round(.25*fps)),max(1,caption_end-caption_start))
-            reveal_complete=max((min(w['start_frame']+entrance,w['end_frame']) for w in phrase_words),default=caption_start)
-            exit_frames=min(round(.16*fps),max(0,caption_end-reveal_complete-1)) if group_index+1<len(caption_groups) else 0
+            # A word's speech interval controls reveal timing only. Its visible
+            # pixels persist as part of this phrase until replacement.
             for word in phrase_words:
                 word['animation']='word-reveal'
-                word['animation_duration_frames']=min(entrance,max(1,word['end_frame']-word['start_frame']))
+                word['animation_duration_frames']=min(max(1,round(.24*fps)),max(1,word['end_frame']-word['start_frame']))
+            reveal_complete=min(caption_end,max((w['start_frame']+w['animation_duration_frames'] for w in phrase_words),default=caption_start))
+            exit_frames=min(round(.20*fps),max(0,caption_end-reveal_complete-1)) if group_index+1<len(caption_groups) else 0
+            for word in phrase_words:
                 word['emphasis']=word['style']!=style
                 minimum,preferred=_font_limits(word['style'],word['text'],word['emphasis'],output_scale)
                 word['minimum_font_size']=minimum
@@ -188,15 +191,33 @@ def build_blueprint(doc,store,seed,duration,config,ending_padding=0.0,aligned_wo
                 'layout':'center','composition':layout,'box':caption_box,
                 'start_frame':caption_start,'end_frame':caption_end,
                 'speech_start_frame':speech_start,'speech_end_frame':speech_end,
+                'visible_start_frame':caption_start,'visible_end_frame':caption_end,
+                'reveal_complete_frame':reveal_complete,
+                'hold_end_frame':max(reveal_complete,min(caption_end,caption_end-exit_frames)),
+                'entrance_duration_frames':entrance,'exit_duration_frames':exit_frames,
+                'replacement_duration_frames':min(round(.25*fps),max(1,caption_end-caption_start-1)) if group_index>0 else 0,
+                'replacement_track':f'scene-{i+1:03d}-captions',
                 'caption_start_frame':caption_start,'reveal_completion_frame':reveal_complete,
                 'hold_end_frame':max(reveal_complete,caption_end-exit_frames),
-                'caption_end_frame':caption_end,'hold_duration_frames':max(0,caption_end-reveal_complete-exit_frames),
+                'caption_end_frame':caption_end,'hold_duration_frames':max(0,min(caption_end,caption_end-exit_frames)-reveal_complete),
                 'minimum_font_size':max((w['minimum_font_size'] for w in phrase_words),default=80),
                 'resolved_font_size':max((w['resolved_font_size'] for w in phrase_words),default=96),
                 'semantic_word_groups':[[w['text'] for w in phrase_words]],
                 'entrance_duration_frames':entrance,'exit_duration_frames':exit_frames,
                 'exit_start_frame':caption_end-exit_frames,'animation':{'type':'word-reveal','duration_frames':entrance},
                 'words':phrase_words})
+        for group_index, item in enumerate(captions_for_scene):
+            if group_index:
+                item['replacement_from']=captions_for_scene[group_index-1]['id']
+                item['replacement_duration_frames']=min(round(.25*fps), max(1,item['end_frame']-item['start_frame']))
+        for group_index,item in enumerate(captions_for_scene[:-1]):
+            boundary=int(captions_for_scene[group_index+1]['visible_start_frame'])
+            transition=int(captions_for_scene[group_index+1]['replacement_duration_frames'])
+            visible_end=min(scene_ef,boundary+transition)
+            item.update({'end_frame':visible_end,'visible_end_frame':visible_end,
+                         'caption_end_frame':visible_end,'hold_end_frame':boundary,
+                         'exit_start_frame':boundary,'exit_duration_frames':transition,
+                         'hold_duration_frames':max(0,boundary-item['reveal_complete_frame'])})
         sticker_objs=[{'id':f'sticker-{i+1:03d}-{j}','asset':Path(p).relative_to(store.root).as_posix(),'x':char_x+(-360 if char_x>540 else 360),'y':char_y-180+j*170,'width':260 if j==0 else 190,'anchor':'center','z_index':25,'start_frame':min(scene_ef-1,sf+round(.4*fps)+j*5),'end_frame':scene_ef,'animation':{'type':'pop','duration_frames':10,'intensity':.3},'idle_animation':None} for j,p in enumerate(sticker_paths[:2])]
         meme_objs=[]
         if use_meme and meme_path is not None:
@@ -236,6 +257,20 @@ def validate_blueprint(b, root=None):
         for c in s['captions']:
             if not 0 <= int(c.get('start_frame',s['start_frame'])) < int(c.get('end_frame',s['end_frame'])) <= s['end_frame']:
                 raise ValueError(f"invalid caption visibility interval in {s['id']}: {c.get('id','caption')}")
+            lifecycle=('speech_start_frame','speech_end_frame','visible_start_frame','reveal_complete_frame',
+                       'hold_end_frame','visible_end_frame','entrance_duration_frames','exit_duration_frames')
+            present=[key for key in lifecycle if key in c]
+            if present and len(present)!=len(lifecycle):
+                raise ValueError(f"incomplete caption lifecycle in {s['id']}: {c.get('id','caption')} missing {sorted(set(lifecycle)-set(present))}")
+            if present:
+                if not s['start_frame']<=c['speech_start_frame']<c['speech_end_frame']<=total:
+                    raise ValueError(f"invalid caption speech interval in {s['id']}: {c.get('id','caption')}")
+                if not s['start_frame']<=c['visible_start_frame']<c['visible_end_frame']<=s['end_frame']:
+                    raise ValueError(f"invalid caption visual interval in {s['id']}: {c.get('id','caption')}")
+                if not c['visible_start_frame']<=c['reveal_complete_frame']<=c['hold_end_frame']<=c['visible_end_frame']:
+                    raise ValueError(f"invalid caption reveal/hold lifecycle in {s['id']}: {c.get('id','caption')}")
+                if c['entrance_duration_frames']<0 or c['exit_duration_frames']<0:
+                    raise ValueError(f"invalid caption animation duration in {s['id']}: {c.get('id','caption')}")
             if c.get('minimum_font_size') is not None and c.get('resolved_font_size') is not None and c['resolved_font_size'] < c['minimum_font_size']:
                 raise ValueError(f"caption font is below its readable minimum in {s['id']}: {c.get('id','caption')}")
             if c.get('style') not in registry(): raise ValueError(f'unsupported typography style: {c.get("style")}')

@@ -36,6 +36,7 @@ class LayoutElement:
     start_frame: int
     end_frame: int
     anchor: str
+    composition_track: str | None = None
 
 
 def _intervals_overlap(a: LayoutElement, b: LayoutElement) -> bool:
@@ -153,13 +154,15 @@ class LayoutEngine:
         for caption in scene.get('captions',[]):
             words=caption.get('words',[])
             tokens=list(re.finditer(r'\S+',caption.get('text','')))
-            if len(tokens)<=7 or len(tokens)!=len(words):
+            if len(tokens)<=6 or len(tokens)!=len(words):
                 expanded.append(caption); continue
             groups=_caption_groups(caption.get('text',''),words)
             if len(groups)<=1:
                 expanded.append(caption); continue
             source_start=int(caption.get('start_frame',scene.get('start_frame',0)))
-            source_end=int(caption.get('end_frame',scene.get('end_frame',source_start+1)))
+            # Legacy files often ended the final caption at speech end. The
+            # scene interval, not the final word interval, owns visual hold.
+            source_end=int(scene.get('end_frame',caption.get('end_frame',source_start+1)))
             starts=[source_start]
             for first,last in groups[1:]:
                 candidate=int(words[first].get('start_frame',source_start))
@@ -185,12 +188,48 @@ class LayoutEngine:
                              'semantic_word_groups':[[w.get('text','') for w in item['words']]],
                              'minimum_font_size':max((w.get('minimum_font_size',80) for w in item['words']),default=80),
                              'resolved_font_size':max((w.get('resolved_font_size',96) for w in item['words']),default=96)})
+                item.update({'visible_start_frame':item['start_frame'],'visible_end_frame':item['end_frame'],
+                             'reveal_complete_frame':max((int(w.get('start_frame',item['start_frame']))+
+                                 int(w.get('animation_duration_frames',6)) for w in item['words']),default=item['start_frame']),
+                             'hold_end_frame':item['end_frame'],'entrance_duration_frames':8,
+                             'exit_duration_frames':0,'replacement_duration_frames':8 if group_index>0 else 0})
+                item['replacement_track']=caption.get('replacement_track',f"{scene.get('id','scene')}-captions")
+                if group_index:
+                    item['replacement_from']=f"{caption.get('id','caption')}-phrase-{group_index:02d}"
                 # Avoid retaining an obsolete side-column region from the old plan.
                 if float(item.get('box',[0,0,850,0])[2])<760:
-                    item['box']=[70,150,850,760]
+                    item['box']=[70,160,850,490]
                     item['composition']='stacked-caption-fallback'
                 expanded.append(item)
         scene['captions']=expanded
+
+    def _resolve_caption_lifecycles(self, scene):
+        """Normalize old and new plans to persistent, half-open visual intervals."""
+        captions=scene.get('captions',[])
+        scene_start=int(scene.get('start_frame',0))
+        scene_end=int(scene.get('end_frame',max((int(c.get('end_frame',scene_start+1)) for c in captions),default=scene_start+1)))
+        captions.sort(key=lambda item:(int(item.get('visible_start_frame',item.get('start_frame',scene_start)),),str(item.get('id',''))))
+        for index,caption in enumerate(captions):
+            start=int(caption.get('visible_start_frame',caption.get('start_frame',scene_start)))
+            next_caption=captions[index+1] if index+1<len(captions) else None
+            next_start=(int(next_caption.get('visible_start_frame',next_caption.get('start_frame',scene_end)))
+                        if next_caption is not None else scene_end)
+            replacement=int(next_caption.get('replacement_duration_frames',0)) if next_caption is not None else 0
+            end=max(start+1,min(scene_end,next_start+replacement))
+            words=caption.get('words',[])
+            speech_start=int(caption.get('speech_start_frame',min((int(w.get('start_frame',start)) for w in words),default=start)))
+            speech_end=int(caption.get('speech_end_frame',max((int(w.get('end_frame',end)) for w in words),default=end)))
+            reveal=int(caption.get('reveal_complete_frame',max((int(w.get('start_frame',start))+int(w.get('animation_duration_frames',6)) for w in words),default=start)))
+            entrance=int(caption.get('entrance_duration_frames',caption.get('animation',{}).get('duration_frames',8) if isinstance(caption.get('animation'),dict) else 8))
+            exit_duration=replacement if next_caption is not None else int(caption.get('exit_duration_frames',0))
+            hold_end=max(reveal,min(end,next_start)) if next_caption is not None else max(reveal,end)
+            caption.update({'start_frame':start,'end_frame':end,'speech_start_frame':speech_start,
+                'speech_end_frame':speech_end,'visible_start_frame':start,'visible_end_frame':end,
+                'reveal_complete_frame':reveal,'hold_end_frame':hold_end,
+                'entrance_duration_frames':entrance,'exit_duration_frames':exit_duration,
+                'exit_start_frame':hold_end if next_caption is not None and exit_duration else caption.get('exit_start_frame'),
+                'caption_start_frame':start,'caption_end_frame':end,
+                'hold_duration_frames':max(0,hold_end-reveal)})
 
     def _rect_for(self, obj, kind, asset=None, typography=None):
         if kind == 'caption':
@@ -225,30 +264,38 @@ class LayoutEngine:
             rotation=float(obj.get('rotation', 0)), scale=_animation_envelope(obj)['scale'] if kind!='caption' else 1.0,
             animation_envelope=_animation_envelope(obj) if kind != 'caption' else {'x': 0, 'y': 0, 'scale': 1},
             priority=priority, z_index=int(obj.get('z_index', 10)),
-            min_spacing=float(obj.get('min_spacing', 40)), safe_area=self.safe,
+            min_spacing=float(obj.get('min_spacing', 64 if kind in ('caption','character') else 40)), safe_area=self.safe,
             start_frame=int(obj.get('start_frame', 0)), end_frame=int(obj.get('end_frame', 10**12)),
             anchor=str(obj.get('anchor', 'region' if kind == 'caption' else 'center')),
+            composition_track=obj.get('replacement_track'),
         )
 
     def _candidate_rects(self, element, obj, kind, current):
         x, y, w, h = current
         if kind == 'caption':
             x=min(max(x,self.safe[0]),self.safe[0]+self.safe[2]-w)
-            candidates = [(x, self.safe[1], w, h), current,
-                          (x, self.safe[1]+self.safe[3]*.42, w, h)]
+            region_top=160.0*(self.height/1920); region_bottom=650.0*(self.height/1920)
+            high=min(max(region_top,y),region_bottom-h)
+            candidates = [(x, high, w, h), current, (x, region_top, w, h)]
         else:
             centers = [(.25,.62),(.75,.62),(.5,.72),(.22,.34),(.78,.34),(.5,.26),(.5,.82)]
             candidates = [(self.safe[0]+u*self.safe[2]-w/2,
                            self.safe[1]+v*self.safe[3]-h/2,w,h) for u,v in centers]
             if kind=='character':
-                candidates.append((self.safe[0]+(self.safe[2]-w)/2,
-                                   self.safe[1]+self.safe[3]-h,w,h))
+                # Hard character region starts below the caption/separation
+                # band. Reposition within that region before considering scale.
+                region_top=750.0*(self.height/1920)
+                region_bottom=min(self.safe[1]+self.safe[3],1620.0*(self.height/1920))
+                if h <= region_bottom-region_top:
+                    candidates.insert(0,(self.safe[0]+(self.safe[2]-w)/2,
+                                         region_top+(region_bottom-region_top-h)/2,w,h))
         return candidates
 
     def _conflicts(self, candidate, element, others):
         spacing = element.min_spacing
         inflated = _inflate(candidate, spacing)
         return [other for other in others if other.id != element.id and
+                not (element.kind=='caption' and other.kind=='caption' and element.composition_track and element.composition_track==other.composition_track) and
                 _intervals_overlap(element, other) and
                 _overlap(inflated, _inflate(other.visible_rect, max(spacing, other.min_spacing)/2))]
 
@@ -257,6 +304,7 @@ class LayoutEngine:
             raise ValueError('typography instance is required for measured caption layout')
         resolved = deepcopy(scene)
         self._segment_legacy_captions(resolved)
+        self._resolve_caption_lifecycles(resolved)
         sets = [('captions','caption'),('characters','character'),('stickers','sticker'),('memes','meme')]
         element_refs=[]
         for key, kind in sets:
@@ -272,13 +320,11 @@ class LayoutEngine:
                     # columns that cannot carry narration at the readable minimum.
                     # Switch those to a deterministic stacked region before layout.
                     if float(box[2]) < min(760.0, safe_width*.88):
-                        box=[safe_left, max(safe_top, min(150.0, safe_top+safe_height*.1)), safe_width, 760.0]
+                        box=[safe_left, max(safe_top, min(160.0, safe_top+safe_height*.1)), safe_width, 490.0]
                         obj['composition']='stacked-caption-fallback'
-                    elif float(box[3]) < 760.0:
-                        # Keep legacy 500px caption boxes from becoming too short
-                        # after minimum font enforcement, especially in previews.
-                        box[1]=max(safe_top,min(float(box[1]),150.0))
-                        box[3]=760.0
+                    elif float(box[3]) < 490.0:
+                        box[1]=max(safe_top,min(float(box[1]),160.0))
+                        box[3]=490.0
                     box_x=max(safe_left,min(float(box[0]),safe_right-1))
                     box_right=min(safe_right,float(box[0])+float(box[2]))
                     box[0]=round(box_x)
@@ -290,6 +336,11 @@ class LayoutEngine:
         initial=[]; resolved_hits=[]; iterations=1
         for i,(left,*_) in enumerate(element_refs):
             for right,*_ in element_refs[i+1:]:
+                if left.kind=='caption' and right.kind=='caption' and left.id!=right.id:
+                    left_obj=next(row[3] for row in element_refs if row[0].id==left.id)
+                    right_obj=next(row[3] for row in element_refs if row[0].id==right.id)
+                    if left_obj.get('replacement_track') and left_obj.get('replacement_track')==right_obj.get('replacement_track'):
+                        continue
                 if _intervals_overlap(left,right) and _overlap(_inflate(left.visible_rect,left.min_spacing/2),_inflate(right.visible_rect,right.min_spacing/2)):
                     initial.append({'a':left.id,'b':right.id,'scene':scene.get('id')})
         # Place higher-priority regions first. Lower-priority layers adapt around them.
@@ -301,7 +352,7 @@ class LayoutEngine:
             candidates=alternatives+[original] if key=='captions' else [original]+alternatives
             chosen=None
             for candidate in candidates:
-                if _inside(candidate,self.safe) and not self._conflicts(candidate,element,placed):
+                if (kind!='character' or candidate[1]>=750.0*(self.height/1920)) and _inside(candidate,self.safe) and not self._conflicts(candidate,element,placed):
                     chosen=candidate; break
             if chosen is None and key in ('stickers','memes'):
                 # Scale decorative art gradually; remove only when every bounded
@@ -309,7 +360,7 @@ class LayoutEngine:
                 for factor in (.9,.8,.7,.6,.55,.5,.45):
                     smaller=(original[0]+original[2]*(1-factor)/2,original[1]+original[3]*(1-factor)/2,original[2]*factor,original[3]*factor)
                     for candidate in ([smaller]+self._candidate_rects(element,obj,'sticker',smaller))[:self.max_iterations]:
-                        if _inside(candidate,self.safe) and not self._conflicts(candidate,element,placed):
+                        if candidate[1]>=750.0*(self.height/1920) and _inside(candidate,self.safe) and not self._conflicts(candidate,element,placed):
                             chosen=candidate; obj['width']=float(obj.get('width',original[2]))*factor; break
                     if chosen: break
             if chosen is None and key=='characters':
@@ -328,6 +379,8 @@ class LayoutEngine:
                 resolved_hits.append({'element':element.id,'action':'removed','reason':'no collision-free safe-area placement'}); obj['_layout_hidden']=True
                 continue
             if chosen is None:
+                if key=='characters':
+                    raise ValueError(f"scene {scene.get('id')} character {element.id} cannot fit protected lower composition region")
                 chosen=original
             else:
                 if chosen != original:
@@ -347,12 +400,23 @@ class LayoutEngine:
                         elif anchor=='right': x+=w
                         obj['x'],obj['y']=round(x,2),round(y,2)
             element.visible_rect=chosen
+            obj['resolved_bounds']=[round(float(value),2) for value in chosen]
+            if key=='characters':
+                # No face metadata is shipped for these personal cutouts, so
+                # conservatively protect the complete transformed visible PNG.
+                obj['protected_bounds']=list(obj['resolved_bounds'])
+                obj['minimum_caption_clearance']=64.0*(self.width/1080)
             placed.append(element)
         remaining=[]
         for i,left in enumerate(placed):
             if not _inside(left.visible_rect,self.safe):
                 remaining.append({'scene_id':scene.get('id'),'element':left.id,'reason':'outside safe area','bounds':left.visible_rect})
             for right in placed[i+1:]:
+                if left.kind=='caption' and right.kind=='caption':
+                    left_obj=next(row[3] for row in element_refs if row[0].id==left.id)
+                    right_obj=next(row[3] for row in element_refs if row[0].id==right.id)
+                    if left_obj.get('replacement_track') and left_obj.get('replacement_track')==right_obj.get('replacement_track'):
+                        continue
                 if _intervals_overlap(left,right) and _overlap(_inflate(left.visible_rect,left.min_spacing/2),_inflate(right.visible_rect,right.min_spacing/2)):
                     remaining.append({'scene_id':scene.get('id'),'a':left.id,'b':right.id,'reason':'unresolved collision'})
         report={
@@ -362,6 +426,9 @@ class LayoutEngine:
             'detected_collisions':initial,'resolved_collisions':resolved_hits,'remaining_violations':remaining,
             'elements':[asdict(row[0]) for row in element_refs if not row[3].get('_layout_hidden')],
         }
+        resolved['resolved_layout_template']=report['template']
+        resolved['collision_validation']={'valid':not remaining,'remaining_violations':remaining,
+                                          'resolved_collisions':resolved_hits}
         resolved['stickers']=[item for item in resolved.get('stickers',[]) if not item.get('_layout_hidden')]
         resolved['memes']=[item for item in resolved.get('memes',[]) if not item.get('_layout_hidden')]
         for item in resolved.get('stickers',[]): item.pop('_layout_hidden',None)

@@ -114,7 +114,17 @@ def main(argv=None):
                 raise RuntimeError(f"Reliable narration alignment failed ({alignment_error}). Fix the transcript/audio or explicitly opt in to --approximate-timing.") from alignment_error
             sentence_timings={}; aligned_words={}; alignment_mode='approximate-explicit-opt-in'; alignment_warnings=[str(alignment_error)]
         print(f'Alignment: {alignment_mode} | narration duration={narration_duration:.6f}s ({duration_source})' + (f' | warnings={len(alignment_warnings)}' if alignment_warnings else ''))
-        bp=build_blueprint(doc,store,seed,narration_duration,cfg,aligned_words=aligned_words,alignment_mode=alignment_mode,alignment_warnings=alignment_warnings,sentence_timings=sentence_timings); validate_blueprint(bp,root)
+        bp=build_blueprint(doc,store,seed,narration_duration,cfg,aligned_words=aligned_words,alignment_mode=alignment_mode,alignment_warnings=alignment_warnings,sentence_timings=sentence_timings)
+        # Resolve the complete caption/character composition before serializing
+        # so reel.json contains the same bounds and corrected positions used by
+        # the production compositor.
+        from .compositor import Compositor
+        from .typography import Typography
+        preflight=Compositor((bp['video']['width'],bp['video']['height']))
+        preflight.prepare_blueprint(bp,lambda path,size=None:store.image(root/str(path).replace('\\','/'),size),Typography(root),(bp['video']['width'],bp['video']['height']))
+        bp['scenes']=[preflight._prepared[scene['id']] for scene in bp['scenes']]
+        bp['layout_validation']={scene_id:report for scene_id,report in preflight.layout_reports.items()}
+        validate_blueprint(bp,root)
     except Exception as e:
         print(f'Input processing failed: {e}',file=sys.stderr); return 2
     if reel.exists():

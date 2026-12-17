@@ -2,7 +2,7 @@ from __future__ import annotations
 import copy
 from PIL import Image
 from PIL import ImageDraw
-from .animations import evaluate
+from .animations import evaluate, ease
 from .layout import LayoutEngine
 from .contrast import resolve_color
 from .typography import role_for
@@ -74,18 +74,40 @@ class Compositor:
             path=obj.get('asset')
             if not obj.get('_layout_hidden'):
                 self._place(canvas,assets(path,None),obj,frame,scale)
-        for caption in scene.get('captions',[]):
-            if caption.get('start_frame',0)<=frame<caption.get('end_frame',10**12):
-                box=caption.get('box',[70,650,850,420]); box=[int(box[0]*scale),int(box[1]*scale),int(box[2]*scale),int(box[3]*scale)]
-                # Keep the complete measured word list so visible words retain their
-                # positions while later words reveal.
-                words=caption.get('words',[])
-                opacity=1.0
-                exit_start=caption.get('exit_start_frame')
-                exit_duration=int(caption.get('exit_duration_frames',0))
-                if exit_start is not None and exit_duration and frame>=int(exit_start):
-                    opacity=max(0.0,min(1.0,(int(caption['end_frame'])-frame)/exit_duration))
-                typography.draw_rich(canvas,words,box=box,layout=caption.get('layout','center'),frame=frame,default_start=caption.get('start_frame',0),default_end=caption.get('end_frame',frame+1),global_opacity=opacity)
+        captions=scene.get('captions',[])
+        by_id={item.get('id'):item for item in captions}
+        active=[item for item in captions if int(item.get('visible_start_frame',item.get('start_frame',0)))<=frame<int(item.get('visible_end_frame',item.get('end_frame',10**12)))]
+
+        def draw_caption(caption,opacity=1.0,offset_y=0.0,apply_exit=True):
+            box=caption.get('box',[70,160,850,490]); box=[int(box[0]*scale),int(box[1]*scale),int(box[2]*scale),int(box[3]*scale)]
+            exit_start=caption.get('exit_start_frame')
+            exit_duration=int(caption.get('exit_duration_frames',0))
+            visible_end=int(caption.get('visible_end_frame',caption.get('end_frame',10**12)))
+            if apply_exit and exit_start is not None and exit_duration and frame>=int(exit_start):
+                opacity*=max(0.0,min(1.0,(visible_end-frame)/exit_duration))
+            typography.draw_rich(canvas,caption.get('words',[]),box=box,layout=caption.get('layout','center'),
+                frame=frame,default_start=caption.get('visible_start_frame',caption.get('start_frame',0)),
+                default_end=visible_end,global_opacity=opacity,global_offset_y=offset_y*scale)
+
+        # Phrase replacement is a paired global-timeline transition. Draw the
+        # outgoing group first, then the incoming group; absolute word starts
+        # remain authoritative and revealed words are never removed.
+        outgoing_ids={item.get('replacement_from') for item in active
+            if item.get('replacement_from') and int(item.get('replacement_duration_frames',0))>0
+            and int(item.get('visible_start_frame',item.get('start_frame',0)))<=frame<
+                int(item.get('visible_start_frame',item.get('start_frame',0)))+int(item.get('replacement_duration_frames',0))}
+        for caption in active:
+            if caption.get('id') in outgoing_ids:
+                continue
+            previous=by_id.get(caption.get('replacement_from'))
+            duration=int(caption.get('replacement_duration_frames',0))
+            start=int(caption.get('visible_start_frame',caption.get('start_frame',0)))
+            if previous and duration>0 and start<=frame<start+duration:
+                progress=ease((frame-start+1)/duration,'smooth-out')
+                draw_caption(previous,1.0-progress,-20.0*progress,False)
+                draw_caption(caption,progress,24.0*(1.0-progress))
+            else:
+                draw_caption(caption)
         if debug_layout:
             self._draw_layout_debug(canvas,self.layout_reports[scene['id']],scale)
         return canvas

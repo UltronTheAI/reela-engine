@@ -162,7 +162,7 @@ class Typography:
         # Layout fitting may reduce toward the requested size, but never below
         # the role minimum for this output resolution.
         return max(minimum,int(size*scale))
-    def draw_rich(self,im,words,box=(70,500,850,480),layout='center',frame=0,default_start=0,default_end=1,global_opacity=1.0):
+    def draw_rich(self,im,words,box=(70,500,850,480),layout='center',frame=0,default_start=0,default_end=1,global_opacity=1.0,global_offset_y=0.0):
         d=ImageDraw.Draw(im); box_x,box_y,box_w,box_h=map(float,box); scale_factor=1.0
         # Width is the canonical scale axis: diagnostics and unit-test canvases
         # may use non-9:16 crops, while actual preview/final frames are 720/1080px.
@@ -356,7 +356,7 @@ class Typography:
                 rotation=float(items[0]['word'].get('rotation',spec.get('rotation',0) if sid in ('tilted-text','ransom-note','retro-pop') else 0))
                 if rotation: layer=layer.rotate(rotation,resample=Image.Resampling.BICUBIC,expand=True)
                 center_x=(gx0+gx1)/2; center_y=(gy0+gy1+decoration_extra)/2
-                im.alpha_composite(layer,(round(center_x-layer.width/2),round(center_y-layer.height/2)))
+                im.alpha_composite(layer,(round(center_x-layer.width/2),round(center_y-layer.height/2+global_offset_y)))
             cy+=line_h
         return im
 
