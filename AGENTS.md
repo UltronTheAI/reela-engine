@@ -31,3 +31,17 @@
 - `--debug-layout` writes a separate debug MP4 and `output/layout-report.json`; debug overlays must never enter a normal render.
 - Keep the FFmpeg child reaping, unique temporary paths, stderr-handle closure, bounded Windows lock retries and atomic validated publication intact.
 
+## Project-local Agent Skills
+
+Reusable Reela skills live under `.agents/skills/` and must remain repository-local; do not install them globally or modify global agent configuration.
+
+- `reela-scriptwriter`: factual, spoken scripts, hooks, beats and duration-aware narrative.
+- `reela-voice-director`: schema-valid `voice.json` and narration performance guidance; this repository consumes prerecorded audio and has no TTS provider.
+- `reela-visual-director`: semantic scrapbook scene direction using verified assets and supported motion.
+- `reela-json-writer`: compile and validate executable `voice.json`/`reel.json` against actual registries and schemas.
+- `reela-retention-analyst`: map supplied analytics to scenes and propose controlled experiments without causal overclaiming.
+- `reela-quality-reviewer`: deterministic validation plus bounded creative/visual/audio review.
+- `reela-production`: end-to-end orchestration of the above skills.
+
+Read only the relevant skill and its linked shared references. The production source of truth is the Python schemas, registries, asset manifest, alignment code and renderer—not an imagined future format. For complete reel work use the production workflow; for a single-stage request invoke only that specialist skill. Preserve approved narration and artifacts unless the user explicitly requests a change. Run planning/validation, contact-sheet or QA checks, and tests before reporting completion.
+

@@ -6,6 +6,8 @@ from .planner import semantics
 from .typography_registry import registry
 from .animations import ANIMATION_NAMES
 from .contrast import resolve_color
+from .director import direct_scenes
+from .hooks import generate_candidates, select_hook
 
 _LOCKED_PHRASES=(
     'visual studio code','computer science','web development','blue lizard',
@@ -120,6 +122,7 @@ def build_blueprint(doc,store,seed,duration,config,ending_padding=0.0,aligned_wo
             raise ValueError(f'caption {index+1} has no reliable narration timestamps')
         timing_rows.append((start,end,row))
     scene_start_frames=[round(start*fps) for start,_,_ in timing_rows]
+    directions=direct_scenes([c.text for c in captions], [max(0.1, end-start) for start,end,_ in timing_rows], getattr(doc, 'profile', 'personal_branding'))
     # Each visual scene holds through the following natural pause, then changes exactly
     # at the next sentence's absolute timestamp. No scene duration is accumulated.
     scene_end_frames=scene_start_frames[1:]+[math.ceil((duration+ending_padding)*fps)]
@@ -144,11 +147,22 @@ def build_blueprint(doc,store,seed,duration,config,ending_padding=0.0,aligned_wo
             if sticker_path is not None: sticker_paths.append(sticker_path)
         meme_path=next((path for n in meme_map.get(semantic,[]) if (path:=store.resolve(n,'meme')) is not None),None)
         use_meme=meme_path is not None and (i%3==1 or semantic in ('failure','achievement'))
-        layout_names=['headline-character-center','character-left-text-right','character-right-text-left','year-hero','technical-illustration','meme-reaction','keyword-hero','achievement','editorial','final-portrait']; layout=layout_names[i%len(layout_names)]
-        # Prefer a full-width stacked caption region. Narrow side columns force
-        # the typography fitter to shrink otherwise readable narration.
-        char_x,caption_box=(540,[70,160,850,490])
-        char_height=1080 if layout not in ('final-portrait',) else 980; char_y=1320
+        direction=directions[i]
+        layout=direction.layout_preset
+        # Semantic presets change the actual composition. The solver still owns
+        # final collision-safe placement, but the director chooses the intent.
+        composition_positions={
+            'character-left-text-right': (300,[560,360,620,520]),
+            'character-right-text-left': (780,[70,360,620,520]),
+            'split_composition': (780,[70,360,620,520]),
+            'evidence_showcase': (760,[60,220,800,430]),
+            'newspaper_collage': (760,[60,240,800,420]),
+            'oversized_number': (540,[70,240,850,540]),
+            'full_screen_typography': (820,[70,430,850,520]),
+            'minimal_reflective': (540,[70,380,850,430]),
+        }
+        char_x,caption_box=composition_positions.get(layout,(540,[70,160,850,490]))
+        char_height=1220 if direction.visual_intensity > .8 else 980; char_y=1370 if char_x==540 else 1320
         character={'id':f'character-{i+1:03d}','asset':Path(char_path).relative_to(store.root).as_posix(),'x':char_x,'y':char_y,'height':char_height,'anchor':'center','start_frame':sf,'end_frame':scene_ef,'z_index':10,'animation':{'type':('slide-up' if i%3 else 'fade-in'),'duration_frames':max(7,round(.45*fps)),'intensity':.45},'idle_animation':'breathing'}
         word_items=_words(c.text,start,end,style,kw,fps,(aligned_words or {}).get(i))
         color_roles={'handwritten-blue':'blue','handwritten-red':'red','error-red':'red','success-green':'green','terminal-green':'code','code-inline':'code','highlight-yellow':'yellow','handwritten-purple':'purple'}
@@ -228,7 +242,8 @@ def build_blueprint(doc,store,seed,duration,config,ending_padding=0.0,aligned_wo
         sfx_obj=[]
         if sfx_file is not None:
             sfx_obj=[{'id':f'sfx-{i+1:03d}','asset':sfx_file.relative_to(store.root).as_posix(),'start_frame':sf+min(8,ef-sf-1),'gain':config.sfx_volume}]
-        scene={'id':f'scene-{i+1:03d}','layout':layout,'start_frame':sf,'end_frame':scene_ef,'start_seconds':start,'end_seconds':scene_ef/fps,'narration_start':start,'narration_end':end,'alignment_confidence':timing_row.get('confidence') if timing_row else None,'unmatched_words':timing_row.get('unmatched_words',[]) if timing_row else [],'background':{'asset':Path(bg).relative_to(store.root).as_posix()},'characters':[character],'captions':captions_for_scene,'stickers':sticker_objs,'memes':meme_objs,'sound_effects':sfx_obj,'animation_tracks':[],'transitions':{'type':'hard-cut' if i==0 else ('crossfade' if i%2 else 'paper-slide'),'duration_frames':round(.27*fps)}}
+        transition=direction.transition if i else 'hard-cut'
+        scene={'id':f'scene-{i+1:03d}','layout':layout,'start_frame':sf,'end_frame':scene_ef,'start_seconds':start,'end_seconds':scene_ef/fps,'narration_start':start,'narration_end':end,'alignment_confidence':timing_row.get('confidence') if timing_row else None,'unmatched_words':timing_row.get('unmatched_words',[]) if timing_row else [],'background':{'asset':Path(bg).relative_to(store.root).as_posix()},'characters':[character],'captions':captions_for_scene,'stickers':sticker_objs,'memes':meme_objs,'sound_effects':sfx_obj,'animation_tracks':[], 'narrative':direction.as_dict(), 'camera':{'effect':direction.camera_effect,'strength':round(.10 + direction.intensity*.12,3),'easing':'ease-in-out'}, 'editing':{'strategy':direction.editing_strategy,'re_hook':direction.role in {'primary_hook','re_hook','revelation'},'composition_track':layout}, 'transitions':{'type':transition,'duration_frames':0 if transition=='hard-cut' else round(.20*fps)}}
         scenes.append(scene)
     narration_duration=float(duration); final_duration=narration_duration+float(ending_padding); total=math.ceil(final_duration*fps)
     if scenes:
@@ -239,7 +254,10 @@ def build_blueprint(doc,store,seed,duration,config,ending_padding=0.0,aligned_wo
     for sec in range((total+fps-1)//fps):
         a=sec*fps;b=min(total,(sec+1)*fps); active=[s for s in scenes if s['start_frame']<b and s['end_frame']>a]; seconds.append({'second':sec,'start_frame':a,'end_frame':b,'active_scenes':[s['id'] for s in active],'active_captions':[c['id'] for s in active for c in s['captions']],'active_characters':[x['id'] for s in active for x in s['characters']],'active_stickers':[x['id'] for s in active for x in s['stickers']],'active_memes':[x['id'] for s in active for x in s['memes']],'active_sound_effects':[x['id'] for s in active for x in s['sound_effects']]})
     manifest_hash=hashlib.sha256((store.root/'assets/manifest.json').read_bytes()).hexdigest()
-    return {'schema_version':'1.0','title':doc.title,'seed':seed,'narration_duration':narration_duration,'ending_padding':float(ending_padding),'alignment':{'mode':alignment_mode,'warnings':alignment_warnings or []},'video':{'width':config.width if not config.preview else 720,'height':config.height if not config.preview else 1280,'fps':fps,'duration':final_duration,'total_frames':total},'asset_manifest_hash':manifest_hash,'audio':{'voice':{'file':'assets/voice/voice.mp3','volume':doc.voice_volume if doc.voice_volume is not None else config.voice_volume},'music':{'file':'assets/music/music.mp3','volume':doc.music_volume if doc.music_volume is not None else config.music_volume,'loop':True},'sfx_volume':doc.sfx_volume if doc.sfx_volume is not None else config.sfx_volume},'typography':{'registry':'typography.json','safe_areas':{'top':80,'right':160,'bottom':320,'left':70}},'scenes':scenes,'seconds':seconds,'rendering':{'encoder':config.encoder,'preview':config.preview,'no_music':config.no_music,'no_sfx':config.no_sfx}}
+    hook_facts=list(getattr(doc,'hook_candidates',[]) or []) or [c.text for c in captions[:2]]
+    hooks=generate_candidates(hook_facts)
+    selected=select_hook(hooks) if hooks else None
+    return {'schema_version':'1.1','title':doc.title,'seed':seed,'narration_duration':narration_duration,'ending_padding':float(ending_padding),'alignment':{'mode':alignment_mode,'warnings':alignment_warnings or []},'direction':{'profile':getattr(doc,'profile','personal_branding'),'duration_strategy':getattr(doc,'duration_strategy','source'),'target_duration':getattr(doc,'target_duration',None),'hook_candidates':[h.as_dict() for h in hooks],'selected_hook':selected.as_dict() if selected else None},'video':{'width':config.width if not config.preview else 720,'height':config.height if not config.preview else 1280,'fps':fps,'duration':final_duration,'total_frames':total},'asset_manifest_hash':manifest_hash,'audio':{'voice':{'file':'assets/voice/voice.mp3','volume':doc.voice_volume if doc.voice_volume is not None else config.voice_volume},'music':{'file':'assets/music/music.mp3','volume':doc.music_volume if doc.music_volume is not None else config.music_volume,'loop':True},'sfx_volume':doc.sfx_volume if doc.sfx_volume is not None else config.sfx_volume},'typography':{'registry':'typography.json','safe_areas':getattr(doc,'safe_areas',{'top':80,'right':160,'bottom':320,'left':70})},'scenes':scenes,'seconds':seconds,'rendering':{'encoder':config.encoder,'preview':config.preview,'no_music':config.no_music,'no_sfx':config.no_sfx}}
 def validate_blueprint(b, root=None):
     v=b['video']; total=v['total_frames']
     if v['fps']<=0 or total<=0: raise ValueError('invalid video timing')

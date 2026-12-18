@@ -1,0 +1,15 @@
+{
+  "views": 1174,
+  "unique_viewers": 977,
+  "average_watch_time": 13,
+  "duration": 71,
+  "skip_rate": 0.573,
+  "retention": {"3s": 0.47, "5s": 0.36, "10s": 0.24, "71s": 0.08},
+  "likes": 44,
+  "comments": 10,
+  "shares": 13,
+  "saves": 13,
+  "reposts": 5,
+  "profile_visits": 38,
+  "follows": 3
+}

@@ -1,0 +1,20 @@
+{
+  "title": "From Windows 7 to LioranDB",
+  "profile": "documentary_storytelling",
+  "duration_strategy": "target",
+  "target_duration": 30,
+  "hook_candidates": [
+    "At 18, he built his own database",
+    "He started programming on an old Windows 7 computer"
+  ],
+  "sentences": [
+    {"text": "At 18, he built his own database."},
+    {"text": "But the story started on an old Windows 7 computer."},
+    {"text": "He watched his brother learn C, then began experimenting with Java calculators."},
+    {"text": "Game development came next: Unreal Engine and Blender."},
+    {"text": "Then he moved into web development."},
+    {"text": "A newspaper later recognized his work."},
+    {"text": "He explored Rust and database development, and built LioranDB."},
+    {"text": "The journey is still continuing."}
+  ]
+}

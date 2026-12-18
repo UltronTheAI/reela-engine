@@ -133,7 +133,9 @@ class Renderer:
 
     def _scene_frame(self, blueprint, frame, comp, typo):
         scenes=blueprint['scenes']; active=select_scene(scenes,frame)
-        def render(s): return comp.render_scene(s,frame, self._asset, typo, (blueprint['video']['width'],blueprint['video']['height']),self.config.debug_layout)
+        def render(s):
+            image=comp.render_scene(s,frame, self._asset, typo, (blueprint['video']['width'],blueprint['video']['height']),self.config.debug_layout)
+            return self._apply_camera(image,s,frame)
         idx=scenes.index(active); transition=active.get('transitions',{}); duration=int(transition.get('duration_frames',0)); kind=transition.get('type','hard-cut')
         if idx and duration and kind!='hard-cut' and frame-active['start_frame']<duration:
             previous=scenes[idx-1]; old=comp.render_scene(previous,previous['end_frame']-1,self._asset,typo,(blueprint['video']['width'],blueprint['video']['height']),self.config.debug_layout); new=render(active); p=min(1.0,(frame-active['start_frame']+1)/max(1,duration))
@@ -150,6 +152,19 @@ class Renderer:
         if self.config.debug_sync:
             result=self._draw_sync_overlay(result,blueprint,active,frame)
         return result
+
+    def _apply_camera(self, image, scene, frame):
+        """Apply the pre-directed, deterministic camera envelope after composition."""
+        camera=scene.get('camera') or {}; effect=str(camera.get('effect','none')); strength=max(0.0,min(.35,float(camera.get('strength',0))))
+        if effect in ('none','static') or strength == 0: return image
+        span=max(1,scene['end_frame']-scene['start_frame']); p=max(0.0,min(1.0,(frame-scene['start_frame'])/span))
+        if effect in ('push_in','punch_in','slow_zoom','zoom_in'): zoom=1.0+strength*(.35 if effect in ('punch_in','zoom_in') else p)
+        elif effect in ('pull_out','zoom_out'): zoom=1.0+strength*(1.0-p)
+        else: zoom=1.0
+        if zoom == 1.0: return image
+        w,h=image.size; nw,nh=max(w+2,round(w/zoom)),max(h+2,round(h/zoom)); left=(w-nw)//2; top=(h-nh)//2
+        crop=image.crop((left,top,left+nw,top+nh)).resize((w,h),Image.Resampling.LANCZOS)
+        return crop
 
     def _draw_sync_overlay(self,image,blueprint,scene,frame):
         fps=blueprint['video']['fps']; caption=next((c for c in scene.get('captions',[]) if c['start_frame']<=frame<c['end_frame']),None)

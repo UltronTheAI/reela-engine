@@ -86,6 +86,10 @@ python -m pytest
 
 `--render-only` does not rewrite `reel.json`. Preview output is 720x1280; final output defaults to 1080x1920. Diagnostics and generated videos live under ignored `output/`.
 
+### Narrative direction and QA
+
+Voice JSON may set `profile`, `hook_candidates`, `target_duration`, and `duration_strategy`. Planning writes a selected hook plus per-scene narrative roles, curiosity loops, semantic layout presets, camera direction and editing strategy into `reel.json`. Run `python scripts/inspect_reel_frames.py --video output/reel.mp4 --reel reel.json` for a visual contact sheet. `examples/demo_30s.voice.json` is the factual short-form demonstration configuration; it needs local narration at `assets/voice/voice.mp3` to render.
+
 ## Docs, but make it readable
 
 | Topic | Guides |
