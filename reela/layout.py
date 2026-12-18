@@ -57,7 +57,7 @@ def _inside(rect, safe):
     return x >= safe[0] and y >= safe[1] and x+w <= safe[0]+safe[2] and y+h <= safe[1]+safe[3]
 
 
-def _animation_envelope(obj: dict[str, Any]) -> dict[str, float]:
+def _animation_envelope(obj: dict[str, Any], kind: str | None = None) -> dict[str, float]:
     anim = obj.get('animation') or {}
     if isinstance(anim, dict):
         name = str(anim.get('type') or 'hard-cut')
@@ -77,8 +77,17 @@ def _animation_envelope(obj: dict[str, Any]) -> dict[str, float]:
     scale = 1.0
     if name in ('elastic-pop', 'pop', 'zoom-in', 'zoom-out'):
         scale = 1.35 if name == 'elastic-pop' else 1.2
+    rotation = {'shake': 2.0, 'wiggle': 5.0,
+                'rotate-in': 12.0, 'rotate-out': 12.0}.get(name, 0.0) * intensity
     if idle == 'breathing': scale *= 1.005
-    return {'x': offset[0]*intensity, 'y': offset[1]*intensity, 'scale': scale}
+    if kind == 'character':
+        # Reserve the complete implicit idle and reaction envelope before any
+        # pixels are rendered. This keeps motion inside the solved safe area.
+        offset = (offset[0] + 6.0, offset[1] + 4.5)
+        scale = max(scale, 1.015)
+        rotation = max(rotation, 0.5)
+    return {'x': offset[0]*intensity, 'y': offset[1]*intensity,
+            'scale': scale, 'rotation': rotation}
 
 
 class LayoutEngine:
@@ -359,9 +368,13 @@ class LayoutEngine:
         rotation = abs(float(obj.get('rotation', 0)))
         rad = math.radians(rotation)
         rw, rh = abs(w*math.cos(rad))+abs(h*math.sin(rad)), abs(h*math.cos(rad))+abs(w*math.sin(rad))
-        envelope = _animation_envelope(obj)
+        envelope = _animation_envelope(obj, kind)
         ex, ey = envelope['x'], envelope['y']
         rw*=envelope['scale']; rh*=envelope['scale']
+        if envelope.get('rotation'):
+            motion_rotation = math.radians(envelope['rotation'])
+            rw, rh = (abs(rw*math.cos(motion_rotation))+abs(rh*math.sin(motion_rotation)),
+                      abs(rh*math.cos(motion_rotation))+abs(rw*math.sin(motion_rotation)))
         rect = (x+w/2-rw/2-ex, y+h/2-rh/2-ey, rw+2*ex, rh+2*ey)
         return rect, alpha, (w, h)
 
@@ -374,8 +387,8 @@ class LayoutEngine:
         return LayoutElement(
             id=str(obj.get('id', f'{kind}-anonymous')), kind=kind, rect=rect,
             visible_rect=visible, alpha_bounds=alpha,
-            rotation=float(obj.get('rotation', 0)), scale=_animation_envelope(obj)['scale'] if kind!='caption' else 1.0,
-            animation_envelope=_animation_envelope(obj) if kind != 'caption' else {'x': 0, 'y': 0, 'scale': 1},
+            rotation=float(obj.get('rotation', 0)), scale=_animation_envelope(obj, kind)['scale'] if kind!='caption' else 1.0,
+            animation_envelope=_animation_envelope(obj, kind) if kind != 'caption' else {'x': 0, 'y': 0, 'scale': 1},
             priority=priority, z_index=int(obj.get('z_index', 10)),
             min_spacing=float(obj.get('min_spacing', 64 if kind in ('caption','character') else 40)), safe_area=self.safe,
             start_frame=int(obj.get('start_frame', 0)), end_frame=int(obj.get('end_frame', 10**12)),
@@ -465,7 +478,7 @@ class LayoutEngine:
             candidates=alternatives+[original] if key=='captions' else [original]+alternatives
             chosen=None
             for candidate in candidates:
-                if (kind!='character' or candidate[1]>=750.0*(self.height/1920)) and _inside(candidate,self.safe) and not self._conflicts(candidate,element,placed):
+                if (key!='characters' or candidate[1]>=750.0*(self.height/1920)) and _inside(candidate,self.safe) and not self._conflicts(candidate,element,placed):
                     chosen=candidate; break
             if chosen is None and key in ('stickers','memes'):
                 # Scale decorative art gradually; remove only when every bounded

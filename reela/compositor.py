@@ -2,7 +2,7 @@ from __future__ import annotations
 import copy
 from PIL import Image
 from PIL import ImageDraw
-from .animations import evaluate, ease
+from .animations import character_idle, character_reaction, evaluate, ease
 from .layout import LayoutEngine
 from .contrast import resolve_color
 from .typography import role_for
@@ -29,7 +29,7 @@ class Compositor:
         violations=[v for r in self.layout_reports.values() for v in r['remaining_violations']]
         return {'scenes':self.layout_reports,'remaining_violations':violations}
 
-    def _place(self,canvas,asset,obj,frame,scale):
+    def _place(self,canvas,asset,obj,frame,scale,kind='illustration',sound_effects=None):
         if asset is None: return
         asset=trim_visible(asset)
         x=float(obj.get('x',self.size[0]/2))*scale; y=float(obj.get('y',self.size[1]/2))*scale
@@ -44,8 +44,16 @@ class Compositor:
         if object_scale!=1.0:
             layer=layer.resize((max(1,round(layer.width*object_scale)),max(1,round(layer.height*object_scale))),Image.Resampling.LANCZOS)
         anim=obj.get('animation') or {}; name=anim.get('type','hard-cut'); a=int(obj.get('start_frame',0)); duration=int(anim.get('duration_frames',max(1,round(.3*30)))); tr=evaluate(name,frame,a,a+duration,anim.get('intensity',1.0))
-        if obj.get('idle_animation') and frame>=obj.get('start_frame',0):
+        if obj.get('idle_animation') and frame>=obj.get('start_frame',0) and not (kind == 'character' and obj['idle_animation'] in ('float','breathing')):
             idle=evaluate(obj['idle_animation'],frame,a,a+max(1,int(4*30)),.7); tr=tr.__class__(tr.x+idle.x,tr.y+idle.y,tr.scale_x*idle.scale_x,tr.scale_y*idle.scale_y,tr.rotation+idle.rotation,min(tr.opacity,idle.opacity),tr.progress)
+        if kind == 'character' and frame >= a:
+            idle = character_idle(frame, obj.get('id', 'character'))
+            reaction = character_reaction(frame, obj.get('id', 'character'), sound_effects or [])
+            tr=tr.__class__(tr.x+idle.x+reaction.x,tr.y+idle.y+reaction.y,
+                            tr.scale_x*idle.scale_x*reaction.scale_x,
+                            tr.scale_y*idle.scale_y*reaction.scale_y,
+                            tr.rotation+idle.rotation+reaction.rotation,
+                            min(tr.opacity,idle.opacity,reaction.opacity),tr.progress)
         if obj.get('rotation'):
             tr=tr.__class__(tr.x,tr.y,tr.scale_x,tr.scale_y,tr.rotation+float(obj['rotation']),tr.opacity,tr.progress)
         if keyfade(obj,frame): tr=tr.__class__(tr.x,tr.y,tr.scale_x,tr.scale_y,tr.rotation,tr.opacity*keyfade(obj,frame),tr.progress)
@@ -73,7 +81,7 @@ class Compositor:
         for _,obj,key in sorted(layers,key=lambda x:x[0]):
             path=obj.get('asset')
             if not obj.get('_layout_hidden'):
-                self._place(canvas,assets(path,None),obj,frame,scale)
+                self._place(canvas,assets(path,None),obj,frame,scale,key[:-1],scene.get('sound_effects',[]))
         captions=scene.get('captions',[])
         by_id={item.get('id'):item for item in captions}
         active=[item for item in captions if int(item.get('visible_start_frame',item.get('start_frame',0)))<=frame<int(item.get('visible_end_frame',item.get('end_frame',10**12)))]

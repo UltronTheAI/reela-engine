@@ -1,5 +1,6 @@
 from __future__ import annotations
 import math
+import zlib
 from dataclasses import asdict, dataclass
 
 ANIMATION_NAMES={'pop','elastic-pop','bounce','slide-up','slide-down','slide-left','slide-right','zoom-in','zoom-out','fade-in','fade-out','shake','wiggle','float','breathing','rotate-in','rotate-out','squash-stretch','typewriter','word-reveal','character-reveal','marker-swipe','underline-draw','circle-draw','glitch','hard-cut'}
@@ -56,3 +57,48 @@ def evaluate(name,frame,start_frame=0,end_frame=1,intensity=1.0,direction=None):
 
 def transform(name,t,intensity=1.0):
     tr=evaluate(name,t*100,0,100,intensity); return tr.scale_x,tr.y
+
+
+def _stable_phase(identifier: str) -> float:
+    """Return a repeatable per-character phase without using process-randomized hash()."""
+    digest = zlib.crc32(str(identifier).encode('utf-8')) & 0xffffffff
+    return (digest / 0xffffffff) * math.tau
+
+
+def character_idle(frame: int, identifier: str = 'character') -> Transform:
+    """Natural, continuous idle motion for character layers.
+
+    The motion is deliberately bounded and uses incommensurate, low-frequency
+    sine waves so it remains alive without looking like a repeating bounce.
+    """
+    phase = _stable_phase(identifier)
+    y = 4.5 * math.sin(frame * 0.035 + phase)
+    x = 3.0 * math.sin(frame * 0.023 + phase * 0.71)
+    scale = 1.0 + 0.0075 * (1.0 + math.sin(frame * 0.031 + phase * 0.53))
+    rotation = 0.5 * math.sin(frame * 0.027 + phase * 1.17)
+    return Transform(x=x, y=y, scale_x=scale, scale_y=scale, rotation=rotation)
+
+
+def character_reaction(frame: int, identifier: str, sound_effects: list[dict]) -> Transform:
+    """Add a small, eased reaction around sound-effect cue frames."""
+    strongest = None
+    for event in sound_effects or []:
+        cue = int(event.get('start_frame', 0))
+        age = frame - cue
+        if age < 0 or age > 12:
+            continue
+        targets = event.get('character_ids') or event.get('characters')
+        if targets and identifier not in targets:
+            continue
+        # sin(pi*t) starts and ends at rest; the exponential keeps it subtle.
+        envelope = math.sin(math.pi * age / 12.0) * math.exp(-age / 5.0)
+        phase = _stable_phase(f'{identifier}:{event.get("id", cue)}')
+        candidate = Transform(
+            x=3.0 * envelope * math.sin(age * 1.35 + phase),
+            rotation=0.5 * envelope * math.sin(age * 1.55 + phase),
+        )
+        # One cue at a time prevents overlapping SFX from accumulating into
+        # an unsafe displacement or a conspicuous shake.
+        if strongest is None or envelope > strongest[0]:
+            strongest = (envelope, candidate)
+    return strongest[1] if strongest is not None else Transform()
